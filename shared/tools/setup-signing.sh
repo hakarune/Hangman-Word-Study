@@ -12,6 +12,11 @@ set -euo pipefail
 
 KEYSTORE="${1:-}"
 REPO="${2:-$(gh repo view --json nameWithOwner --jq .nameWithOwner)}"
+# Accept a bare repo name; gh needs owner/repo and silently 404s without it.
+case "$REPO" in
+    */*) ;;
+    *) REPO="$(gh api user --jq .login)/$REPO" ;;
+esac
 
 if [ -z "$KEYSTORE" ] || [ ! -f "$KEYSTORE" ]; then
     echo "usage: $0 <keystore-file> [owner/repo]" >&2
