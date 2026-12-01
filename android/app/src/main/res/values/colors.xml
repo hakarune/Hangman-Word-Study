@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="ic_launcher_background">#E8E4DA</color>
+
+    <color name="background">#FFFBF5</color>
+    <color name="ink">#1A1A1A</color>
+    <color name="primary">#4A5B6A</color>
+    <color name="primary_dark">#32404B</color>
+    <color name="accent">#B5553F</color>
+
+    <color name="key_fill">#FFFFFF</color>
+    <color name="key_fill_disabled">#E4E0D8</color>
+    <color name="key_stroke">#4A5B6A</color>
+    <color name="key_text">#1A1A1A</color>
+    <color name="key_text_disabled">#9A958B</color>
+</resources>

@@ -1,0 +1,118 @@
+plugins {
+    id 'com.android.application'
+}
+
+// The word lists are shared with the other platforms, so they live in shared/ and
+// are copied into a generated resource directory at build time rather than being
+// duplicated into the Android tree. One file on disk, one source of truth.
+def sharedWordlists = file("$rootDir/../shared/wordlists")
+def generatedRaw = layout.buildDirectory.dir("generated/res/shared")
+
+tasks.register('syncSharedWordlists', Copy) {
+    from sharedWordlists
+    into generatedRaw.map { it.dir("raw") }
+    include '**/*.dat'
+}
+tasks.named('preBuild') { dependsOn 'syncSharedWordlists' }
+
+android {
+    namespace 'io.github.hakarune.hangman'
+    compileSdk 36
+
+    defaultConfig {
+        applicationId "io.github.hakarune.hangman"
+        minSdk 21
+        targetSdk 36
+        versionCode 9
+        versionName "2.3.0"
+
+        // The gallows art and the launcher icon are all vectors. Keeping them as
+        // vectors on API 21+ instead of letting AGP rasterise PNG fallbacks is what
+        // makes them sharp on 4K TVs and clean on e-ink.
+        vectorDrawables.useSupportLibrary false
+    }
+
+    // Release signing is driven entirely by environment variables so that nothing
+    // secret is ever committed. CI exports these after decoding the keystore from a
+    // repository secret; locally they are simply unset and the block is skipped.
+    def keystorePath = System.getenv("KEYSTORE_PATH")
+    if (keystorePath) {
+        signingConfigs {
+            release {
+                storeFile file(keystorePath)
+                storePassword System.getenv("KEYSTORE_PASSWORD")
+                keyAlias System.getenv("KEY_ALIAS")
+                keyPassword System.getenv("KEY_PASSWORD")
+            }
+        }
+    }
+
+    buildTypes {
+        debug {
+            minifyEnabled false
+            // No PNGs left to crunch, but this also skips the check itself.
+            crunchPngs false
+        }
+        release {
+            minifyEnabled true
+            shrinkResources true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+            if (keystorePath) {
+                signingConfig signingConfigs.release
+            }
+        }
+    }
+
+    sourceSets {
+        main {
+            res.srcDirs += generatedRaw
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    lint {
+        // A malformed or mis-qualified resource silently shipped broken translations
+        // in this app for years. Fail the build on that class of error instead.
+        warningsAsErrors false
+        abortOnError true
+    }
+}
+
+dependencies {
+    // AppCompat is here for Theme.AppCompat.DayNight, which is the only way to get
+    // app-controlled dark mode on API 21-28, where the platform has no system dark
+    // mode at all.
+    //
+    // Pinned to the 1.7.x line on purpose: appcompat 1.8.0 raised its own minSdk to
+    // 23, and this project targets 21 so that older e-ink readers stay supported.
+    // Do not bump this without also raising minSdk.
+    implementation 'androidx.appcompat:appcompat:1.7.1'
+
+    // No Kotlin is written here, but appcompat is, so its stdlib comes along. It
+    // pulls kotlin-stdlib 1.8.22 alongside older kotlin-stdlib-jdk7/jdk8 1.6.21
+    // shims, and since Kotlin 1.8 folded those shims into the main artifact that
+    // is a duplicate-class failure at dex time. The BOM aligns all three.
+    implementation platform('org.jetbrains.kotlin:kotlin-bom:1.8.22')
+
+    // Settings screen. Brings recyclerview and fragment with it; taken on for its
+    // well-tested D-pad and TalkBack behaviour, which matters on TV and e-readers.
+    implementation 'androidx.preference:preference:1.2.1'
+
+    // Both of these arrive transitively via AppCompat anyway, but are declared
+    // because this project imports from them directly - HtmlCompat from core, and
+    // the @Nullable/@NonNull/@RawRes annotations from annotation. Depending on a
+    // class you import reaching you through someone else's transitive graph works
+    // right up until that graph changes.
+    //
+    // core is pinned at 1.17.0 deliberately: it is the NEWEST release that still
+    // supports minSdk 21. From 1.18.0 onward androidx.core requires minSdk 23, so
+    // bumping it means raising the floor and dropping older e-ink readers.
+    implementation 'androidx.core:core:1.17.0'
+    implementation 'androidx.annotation:annotation:1.11.0'
+
+    testImplementation 'junit:junit:4.13.2'
+}

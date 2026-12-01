@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="screen_margin_h">12dp</dimen>
+    <dimen name="screen_margin_v">12dp</dimen>
+    <dimen name="key_margin">2dp</dimen>
+    <dimen name="key_min_height">44dp</dimen>
+    <dimen name="key_text_size">18sp</dimen>
+    <dimen name="word_text_size">30sp</dimen>
+    <dimen name="wrong_text_size">16sp</dimen>
+    <dimen name="status_text_size">20sp</dimen>
+</resources>

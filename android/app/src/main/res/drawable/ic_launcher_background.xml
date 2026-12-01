@@ -1,0 +1,7 @@
+<!-- Flat fallback. VectorDrawable gradients need API 24, and minSdk is 21;
+     drawable-v24 carries the gradient version. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <path android:fillColor="#FF0491D7" android:pathData="M0,0h108v108h-108z" />
+</vector>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Lets the one set of layouts and drawables serve both the normal theme and
+         the high-contrast e-ink theme without duplicating either. -->
+    <attr name="hangmanInk" format="color" />
+    <attr name="hangmanKeyFill" format="color" />
+    <attr name="hangmanKeyFillDisabled" format="color" />
+    <attr name="hangmanKeyStroke" format="color" />
+    <!-- Key text is driven by attributes rather than a ColorStateList referencing
+         them, because ?attr in a colour selector only works from API 23 and minSdk
+         is 21. MainActivity builds the state list in code instead. -->
+    <attr name="hangmanKeyText" format="color" />
+    <attr name="hangmanKeyTextUsed" format="color" />
+</resources>

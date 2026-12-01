@@ -1,0 +1,33 @@
+<!-- Leanback requires every TV app to declare a banner. 320x180 is the spec size.
+     Same mark as the launcher icon so the two read as one app. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="320dp"
+    android:height="180dp"
+    android:viewportWidth="320"
+    android:viewportHeight="180">
+    <path
+        android:fillColor="#FF1B1B1B"
+        android:pathData="M0,0 H320 V180 H0 Z" />
+    <group
+        android:scaleX="1.5"
+        android:scaleY="1.5"
+        android:translateX="94"
+        android:translateY="-15">
+        <path android:fillColor="#FFF3F1EA" android:pathData="M26,20 H36 V88 H26 Z" />
+        <path android:fillColor="#FFF3F1EA" android:pathData="M26,20 H74 V30 H26 Z" />
+        <path android:fillColor="#FFF3F1EA" android:pathData="M62,30 H68 V40 H62 Z" />
+        <path android:fillColor="#FFF3F1EA" android:pathData="M57,48 a8,8 0 1,0 16,0 a8,8 0 1,0 -16,0 Z" />
+        <path android:fillColor="#FFF3F1EA" android:pathData="M62,56 H68 V70 H62 Z" />
+        <path android:fillColor="#FFF3F1EA" android:pathData="M51,59 H79 V64 H51 Z" />
+        <path
+            android:strokeColor="#FFF3F1EA"
+            android:strokeWidth="5"
+            android:strokeLineCap="butt"
+            android:pathData="M65,70 L55,84" />
+        <path
+            android:strokeColor="#FFF3F1EA"
+            android:strokeWidth="5"
+            android:strokeLineCap="butt"
+            android:pathData="M65,70 L75,84" />
+    </group>
+</vector>

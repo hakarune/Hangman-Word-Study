@@ -1,0 +1,174 @@
+name: Build APK
+
+on:
+  push:
+    # This repository's default branch is master, not main.
+    branches: [master]
+    tags: ['v*']
+  # No branch filter: stacked PRs (one feature branch based on another) must build
+  # too, and they do not target master.
+  pull_request:
+  workflow_dispatch: {}
+
+permissions:
+  contents: write  # needed to attach the APK to a GitHub Release on v* tags
+
+jobs:
+  test:
+    name: Unit tests and lint
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Setup Java (Temurin 17)
+        uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      # The runner image already ships the Android SDK, so only the specific
+      # platform and build-tools this project pins need installing.
+      # android-actions/setup-android is deliberately not used: it tries to install
+      # the retired "tools" package and fails.
+      - name: Install Android SDK packages
+        run: |
+          SDKMANAGER="$(ls "$ANDROID_HOME"/cmdline-tools/*/bin/sdkmanager | head -1)"
+          yes | "$SDKMANAGER" --licenses > /dev/null 2>&1 || true
+          "$SDKMANAGER" "platforms;android-36" "build-tools;36.0.0" > /dev/null
+          echo "Installed platforms:"; ls "$ANDROID_HOME/platforms"
+
+      - uses: gradle/actions/setup-gradle@v6
+
+      # The graded word lists are generated, not hand-maintained. This fails if the
+      # committed .dat files no longer match what the generator produces, which is
+      # how a hand-edit or a stale run gets caught.
+      #
+      # Needs network: the frequency ranking it bands against is kept out of the
+      # working tree (its upstream terms discourage commercial use - see CREDITS.md,
+      # which also notes it is still present in pre-removal commits). The
+      # fetch is pinned to a commit and checksum-verified, so it either returns the
+      # exact expected bytes or fails loudly rather than silently regrading words.
+      - name: Check generated word lists are current
+        run: python3 shared/tools/generate_wordlists.py --check
+
+      # The themed lists are curated but still generated, and every word is checked
+      # against the shipped dictionary. This catches a hand-edit or a typo in a list.
+      - name: Check generated category lists are current
+        run: python3 shared/tools/generate_categories.py --check
+
+      # Definitions are extracted from WordNet, which is downloaded on demand and
+      # not committed. Skipped on PRs from forks, where the 16 MB fetch is wasted.
+      - name: Check generated definitions are current
+        run: python3 shared/tools/generate_definitions.py --check
+
+      - name: Run JVM unit tests
+        working-directory: android
+        run: |
+          chmod +x ./gradlew
+          ./gradlew test --no-daemon
+
+      # Lint is what catches a mis-named resource qualifier. A translation in this
+      # app sat in values-pt-BR instead of values-pt-rBR and silently never loaded.
+      - name: Run Android lint
+        working-directory: android
+        run: ./gradlew lint --no-daemon
+
+      - name: Upload reports on failure
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: reports
+          path: android/app/build/reports/
+          if-no-files-found: ignore
+
+  build:
+    name: Build APK
+    runs-on: ubuntu-latest
+    needs: test
+    # GitHub's docs say secrets cannot be referenced directly in `if:`
+    # conditionals - the documented pattern is to mirror the secret into a
+    # job-level env var first, then branch on that instead.
+    env:
+      HAS_KEYSTORE: ${{ secrets.KEYSTORE_BASE64 != '' }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Setup Java (Temurin 17)
+        uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      # The runner image already ships the Android SDK, so only the specific
+      # platform and build-tools this project pins need installing.
+      # android-actions/setup-android is deliberately not used: it tries to install
+      # the retired "tools" package and fails.
+      - name: Install Android SDK packages
+        run: |
+          SDKMANAGER="$(ls "$ANDROID_HOME"/cmdline-tools/*/bin/sdkmanager | head -1)"
+          yes | "$SDKMANAGER" --licenses > /dev/null 2>&1 || true
+          "$SDKMANAGER" "platforms;android-36" "build-tools;36.0.0" > /dev/null
+          echo "Installed platforms:"; ls "$ANDROID_HOME/platforms"
+
+      - uses: gradle/actions/setup-gradle@v6
+
+      - name: Decode release keystore (only if signing secrets are configured)
+        if: ${{ env.HAS_KEYSTORE == 'true' }}
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+        run: |
+          KEYSTORE_OUT="${GITHUB_WORKSPACE}/release.keystore"
+          echo "$KEYSTORE_BASE64" | base64 -d > "$KEYSTORE_OUT"
+          echo "Keystore written ($(wc -c < "$KEYSTORE_OUT") bytes)"
+
+      - name: Build signed release APK
+        if: ${{ env.HAS_KEYSTORE == 'true' }}
+        env:
+          KEYSTORE_PATH: ${{ github.workspace }}/release.keystore
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+        working-directory: android
+        run: |
+          chmod +x ./gradlew
+          ./gradlew assembleRelease --no-daemon
+          find app/build/outputs/apk/release -name '*.apk' -exec ls -la {} \;
+
+      - name: Build debug APK (no release signing secrets configured)
+        if: ${{ env.HAS_KEYSTORE != 'true' }}
+        run: |
+          echo "No KEYSTORE_BASE64 secret configured - building a debug-signed APK instead."
+          echo "NOTE: Android's debug keystore is regenerated per CI runner, so installing a"
+          echo "newer debug APK over an older one may require uninstalling first. See README.md"
+          echo "for how to set up release signing."
+          cd android
+          chmod +x ./gradlew
+          ./gradlew assembleDebug --no-daemon
+          find app/build/outputs/apk/debug -name '*.apk' -exec ls -la {} \;
+
+      - name: Upload APK as workflow artifact
+        uses: actions/upload-artifact@v7
+        with:
+          name: hangman-apk
+          path: |
+            android/app/build/outputs/apk/release/*.apk
+            android/app/build/outputs/apk/debug/*.apk
+          if-no-files-found: error
+
+      - name: Attach APK to GitHub Release (v* tags only)
+        if: startsWith(github.ref, 'refs/tags/v')
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          APK=$(find android/app/build/outputs/apk -name '*.apk' | head -1)
+          if [ -z "$APK" ]; then
+            echo "No APK found to attach to the release!" >&2
+            exit 1
+          fi
+          echo "Attaching $APK to release ${{ github.ref_name }}..."
+          if gh release view "${{ github.ref_name }}" >/dev/null 2>&1; then
+            gh release upload "${{ github.ref_name }}" "$APK" --clobber
+          else
+            gh release create "${{ github.ref_name }}" "$APK" \
+              --title "${{ github.ref_name }}" --generate-notes
+          fi

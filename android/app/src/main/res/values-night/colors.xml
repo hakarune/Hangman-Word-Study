@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="background">#121212</color>
+    <color name="ink">#ECECEC</color>
+    <color name="primary">#9FB3C8</color>
+    <color name="primary_dark">#0B0B0B</color>
+    <color name="accent">#E08E76</color>
+
+    <color name="key_fill">#1E1E1E</color>
+    <color name="key_fill_disabled">#2A2A2A</color>
+    <color name="key_stroke">#9FB3C8</color>
+    <color name="key_text">#ECECEC</color>
+    <color name="key_text_disabled">#6B6B6B</color>
+</resources>

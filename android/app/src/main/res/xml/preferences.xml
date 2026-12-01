@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <PreferenceCategory app:title="@string/settings_words">
+
+        <!-- Entries are filled in at runtime by SettingsActivity.SettingsFragment,
+             because an imported list has to appear alongside the bundled ones. -->
+        <MultiSelectListPreference
+            app:key="pref_lists"
+            app:title="@string/settings_lists"
+            app:summary="@string/settings_lists_summary" />
+
+        <Preference
+            app:key="pref_manage_lists"
+            app:title="@string/settings_manage_lists"
+            app:summary="@string/settings_manage_lists_summary" />
+
+        <ListPreference
+            app:key="pref_guess_tier"
+            app:title="@string/settings_guesses"
+            app:summary="@string/settings_guesses_summary"
+            app:defaultValue="auto"
+            app:entries="@array/guess_tier_entries"
+            app:entryValues="@array/guess_tier_values"
+            app:useSimpleSummaryProvider="true" />
+
+        <SwitchPreferenceCompat
+            app:key="pref_hints"
+            app:title="@string/settings_hints"
+            app:summary="@string/settings_hints_summary"
+            app:defaultValue="true" />
+
+        <SwitchPreferenceCompat
+            app:key="pref_limit_length"
+            app:title="@string/settings_limit_length"
+            app:summary="@string/settings_limit_length_summary"
+            app:defaultValue="false" />
+
+        <!-- Depends on the switch above, so it greys out when no cap is wanted. -->
+        <SeekBarPreference
+            app:key="pref_max_length"
+            app:title="@string/settings_max_length"
+            app:defaultValue="8"
+            android:min="3"
+            app:seekBarIncrement="1"
+            app:showSeekBarValue="true"
+            app:dependency="pref_limit_length"
+            android:max="15" />
+    </PreferenceCategory>
+
+    <PreferenceCategory app:title="@string/settings_hints_group">
+
+        <SwitchPreferenceCompat
+            app:key="pref_show_category"
+            app:title="@string/settings_show_category"
+            app:summary="@string/settings_show_category_summary"
+            app:defaultValue="true" />
+
+        <SwitchPreferenceCompat
+            app:key="pref_show_definition"
+            app:title="@string/settings_show_definition"
+            app:summary="@string/settings_show_definition_summary"
+            app:defaultValue="true" />
+    </PreferenceCategory>
+
+    <PreferenceCategory
+        app:key="pref_speech_group"
+        app:title="@string/settings_speech">
+
+        <SwitchPreferenceCompat
+            app:key="pref_tts"
+            app:title="@string/settings_tts"
+            app:summary="@string/settings_tts_summary" />
+
+        <SwitchPreferenceCompat
+            app:key="pref_tts_auto"
+            app:title="@string/settings_tts_auto"
+            app:summary="@string/settings_tts_auto_summary"
+            app:defaultValue="false"
+            app:dependency="pref_tts" />
+    </PreferenceCategory>
+
+    <PreferenceCategory app:title="@string/settings_flashcards">
+
+        <SwitchPreferenceCompat
+            app:key="pref_card_word_first"
+            app:title="@string/settings_card_word_first"
+            app:summary="@string/settings_card_word_first_summary"
+            app:defaultValue="true" />
+
+        <SwitchPreferenceCompat
+            app:key="pref_card_shuffle"
+            app:title="@string/settings_card_shuffle"
+            app:defaultValue="true" />
+    </PreferenceCategory>
+
+    <PreferenceCategory app:title="@string/settings_display">
+        <ListPreference
+            app:key="pref_gallows"
+            app:title="@string/settings_gallows"
+            app:defaultValue="auto"
+            app:entries="@array/gallows_entries"
+            app:entryValues="@array/gallows_values"
+            app:useSimpleSummaryProvider="true" />
+
+        <SwitchPreferenceCompat
+            app:key="pref_eink"
+            app:title="@string/action_eink"
+            app:summary="@string/settings_eink_summary" />
+    </PreferenceCategory>
+
+</PreferenceScreen>

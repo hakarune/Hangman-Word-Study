@@ -1,0 +1,17 @@
+.gradle/
+build/
+local.properties
+.idea/
+*.iml
+.DS_Store
+.kotlin/
+
+# Signing material must never be committed.
+*.keystore
+*.jks
+*.b64
+
+# Build-time inputs fetched on demand. Neither ships in any build, and neither has
+# terms that belong in a GPLv3 repository - see CREDITS.md.
+shared/tools/frequency-list.txt
+shared/tools/wordnet/

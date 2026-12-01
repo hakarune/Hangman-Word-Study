@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Landscape, and therefore also Android TV, which is always landscape. Sharing
+     this file with TV is deliberate: the TV differences are all sizes, and those
+     come from values-sw600dp-television/dimens.xml rather than a third layout. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="horizontal"
+    android:background="?android:attr/colorBackground"
+    android:paddingLeft="@dimen/screen_margin_h"
+    android:paddingRight="@dimen/screen_margin_h"
+    android:paddingTop="@dimen/screen_margin_v"
+    android:paddingBottom="@dimen/screen_margin_v">
+
+    <io.github.hakarune.hangman.RobotView
+        android:id="@+id/robot"
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:layout_weight="1"
+        android:focusable="true"
+        android:clickable="true" />
+
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:layout_weight="1"
+        android:orientation="vertical"
+        android:gravity="center_vertical">
+
+        <TextView
+            android:id="@+id/category"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:letterSpacing="0.15"
+            android:textAllCaps="true"
+            android:textColor="?attr/hangmanInk"
+            android:textSize="@dimen/wrong_text_size"
+            android:visibility="gone" />
+
+        <TextView
+            android:id="@+id/the_word"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:textColor="?attr/hangmanInk"
+            android:textSize="@dimen/word_text_size"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/status"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:textColor="?attr/hangmanInk"
+            android:textSize="@dimen/status_text_size" />
+
+        <TextView
+            android:id="@+id/wrongletters"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:paddingBottom="8dp"
+            android:textColor="?attr/hangmanInk"
+            android:textSize="@dimen/wrong_text_size"
+            android:contentDescription="@string/wrong_letters_description" />
+
+    <Button
+            android:id="@+id/hint"
+            style="@style/KeyButton"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginBottom="4dp"
+            android:minWidth="140dp"
+            android:paddingLeft="16dp"
+            android:paddingRight="16dp"
+            android:text="@string/action_hint" />
+
+        <include layout="@layout/game_over_panel" />
+
+        <GridLayout
+            android:id="@+id/keyboard"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content" />
+    </LinearLayout>
+
+</LinearLayout>

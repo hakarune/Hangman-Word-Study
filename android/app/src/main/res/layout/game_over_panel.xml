@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Win/lose feedback. A result the player can miss is a result they have to infer
+     from the drawing, which is no good for a five-year-old or across a living room. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/game_over_panel"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:gravity="center"
+    android:visibility="gone"
+    android:padding="8dp">
+
+    <TextView
+        android:id="@+id/game_over_text"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:textColor="?attr/hangmanInk"
+        android:textSize="@dimen/status_text_size"
+        android:textStyle="bold" />
+
+    <TextView
+        android:id="@+id/definition"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:paddingLeft="12dp"
+        android:paddingRight="12dp"
+        android:paddingTop="4dp"
+        android:textColor="?attr/hangmanInk"
+        android:textSize="@dimen/wrong_text_size"
+        android:textStyle="italic"
+        android:visibility="gone" />
+
+    <Button
+        android:id="@+id/retry"
+        style="@style/KeyButton"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:minWidth="160dp"
+        android:paddingLeft="24dp"
+        android:paddingRight="24dp"
+        android:text="@string/action_retry" />
+</LinearLayout>

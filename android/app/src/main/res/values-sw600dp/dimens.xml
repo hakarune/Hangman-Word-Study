@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Tablets. Replaces the old values-w820dp, which only ever matched in landscape. -->
+<resources>
+    <dimen name="screen_margin_h">32dp</dimen>
+    <dimen name="screen_margin_v">24dp</dimen>
+    <dimen name="key_margin">4dp</dimen>
+    <dimen name="key_min_height">60dp</dimen>
+    <dimen name="key_text_size">24sp</dimen>
+    <dimen name="word_text_size">48sp</dimen>
+    <dimen name="wrong_text_size">22sp</dimen>
+    <dimen name="status_text_size">28sp</dimen>
+</resources>

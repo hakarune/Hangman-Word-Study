@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!--
+      Neither a touchscreen nor Leanback is required, which is what lets one APK
+      install on phones, tablets, Android TV and e-readers alike. Declaring
+      touchscreen as not-required is mandatory for Play to offer the app on TV.
+    -->
+    <uses-feature
+        android:name="android.hardware.touchscreen"
+        android:required="false" />
+    <uses-feature
+        android:name="android.software.leanback"
+        android:required="false" />
+
+    <!--
+      No storage permission. Custom word lists come in through the Storage Access
+      Framework, which needs none; the old READ_EXTERNAL_STORAGE grant stopped
+      giving access to /sdcard/wordlist.dat when scoped storage arrived in
+      Android 10 anyway.
+    -->
+
+    <!-- Android 11 package visibility: without this the TTS engine is invisible and
+         speech silently never starts. -->
+    <queries>
+        <intent>
+            <action android:name="android.intent.action.TTS_SERVICE" />
+        </intent>
+    </queries>
+
+    <application
+        android:allowBackup="true"
+        android:banner="@drawable/tv_banner"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:resizeableActivity="true"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.Hangman">
+
+        <!--
+          No screenOrientation lock: Android TV is landscape-only, so pinning the
+          app to portrait made it unusable there. Orientation changes recreate the
+          activity so the land/ layout can be picked up; game state is carried
+          across in onSaveInstanceState.
+        -->
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:label="@string/app_name">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+                <!-- Puts the app on the Android TV home screen. -->
+                <category android:name="android.intent.category.LEANBACK_LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".AboutActivity"
+            android:exported="false"
+            android:label="@string/action_about"
+            android:parentActivityName=".MainActivity" />
+
+        <activity
+            android:name=".FlashcardActivity"
+            android:exported="false"
+            android:label="@string/action_flashcards"
+            android:parentActivityName=".MainActivity" />
+
+        <activity
+            android:name=".ListsActivity"
+            android:exported="false"
+            android:label="@string/settings_manage_lists"
+            android:parentActivityName=".SettingsActivity" />
+
+        <activity
+            android:name=".ListEditorActivity"
+            android:exported="false"
+            android:parentActivityName=".ListsActivity" />
+
+        <activity
+            android:name=".SettingsActivity"
+            android:exported="false"
+            android:label="@string/action_settings"
+            android:parentActivityName=".MainActivity" />
+    </application>
+
+</manifest>

@@ -1,0 +1,180 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  This translation previously lived in values-pt-BR, which is not a valid resource
+  qualifier (a region needs the "r" prefix), so Android never loaded it. The file
+  was also missing its closing tag.
+-->
+<resources>
+    <string name="app_name">Forca</string>
+
+    <string name="loading">Carregando lista de palavras…</string>
+    <string name="game_over">Fim de jogo</string>
+    <string name="game_win">Você ganhou!</string>
+
+    <string name="wrong_letters_description">Letras já tentadas que não estão na palavra</string>
+    <string name="guess_letter">Tentar a letra %1$s</string>
+
+    <string name="action_new_game">Novo jogo</string>
+    <string name="action_import_wordlist">Importar lista de palavras…</string>
+    <string name="action_reset_wordlist">Usar a lista interna</string>
+    <string name="action_eink">Modo e-ink</string>
+
+    <plurals name="wordlist_imported">
+        <item quantity="one">%1$d palavra importada</item>
+        <item quantity="other">%1$d palavras importadas</item>
+    </plurals>
+    <string name="wordlist_import_failed">Não foi possível importar esse arquivo: %1$s</string>
+    <string name="wordlist_reset">Usando a lista de palavras interna</string>
+    <string name="import_no_picker">Nenhum seletor de arquivos disponível neste dispositivo</string>
+
+    <string name="action_settings">Configurações</string>
+    <string name="settings_words">Palavras</string>
+    <string name="settings_display">Exibição</string>
+    <string name="settings_difficulty">Lista de palavras</string>
+    <string name="settings_limit_length">Limitar o tamanho da palavra</string>
+    <string name="settings_limit_length_summary">Ignorar palavras maiores que o limite abaixo</string>
+    <string name="settings_max_length">Máximo de letras</string>
+    <string name="settings_eink_summary">Alto contraste em preto e branco, sem animações</string>
+
+    <string name="list_sight">Palavras de uso frequente</string>
+    <string name="list_beginner">Iniciante</string>
+    <string name="list_elementary">Fundamental I</string>
+    <string name="list_middle">Fundamental II</string>
+    <string name="list_high">Ensino médio</string>
+    <string name="list_college">Superior</string>
+    <string name="list_all">Todas as palavras</string>
+    <string name="list_random">Surpreenda-me</string>
+
+    <string name="length_cap_too_strict">Nenhuma palavra com %1$d letras ou menos nesta lista — usando a lista completa.</string>
+
+    <string name="action_about">Sobre</string>
+    <string name="about_version">Forca %1$s</string>
+    <string name="about_body">&lt;p&gt;Um jogo da forca livre e de código aberto para celulares, tablets, Android TV e leitores de tinta eletrônica.&lt;/p&gt;
+&lt;p&gt;&lt;b&gt;Licença&lt;/b&gt;&lt;br/&gt;Copyright © 2026 hakarune. Este programa é software livre, licenciado sob a Licença Pública Geral GNU versão 3 ou posterior. Ele vem SEM NENHUMA GARANTIA. Você pode redistribuí-lo e modificá-lo sob os termos dessa licença; quem distribuir uma versão modificada também deve disponibilizar o código-fonte.&lt;/p&gt;
+&lt;p&gt;Código-fonte: &lt;a href="https://github.com/hakarune/Hangman-Android"&gt;github.com/hakarune/Hangman-Android&lt;/a&gt;&lt;br/&gt;Texto da licença: &lt;a href="https://www.gnu.org/licenses/gpl-3.0.html"&gt;gnu.org/licenses/gpl-3.0.html&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;&lt;b&gt;Listas de palavras&lt;/b&gt;&lt;br/&gt;2of12, das listas 12dicts de Alan Beale (domínio público). Palavras de uso frequente de Dolch (domínio público). A classificação por nível deriva do ranking de frequência google-10000-english, de Josh Kaufman.&lt;/p&gt;
+&lt;p&gt;&lt;b&gt;Componentes de terceiros&lt;/b&gt;&lt;br/&gt;AndroidX AppCompat, Preference, Core, Annotation, Fragment e RecyclerView — Copyright © The Android Open Source Project, Licença Apache 2.0. Biblioteca padrão do Kotlin — Copyright © JetBrains s.r.o., Licença Apache 2.0. Texto da licença: &lt;a href="https://www.apache.org/licenses/LICENSE-2.0"&gt;apache.org/licenses/LICENSE-2.0&lt;/a&gt;&lt;/p&gt;</string>
+
+    <string name="robot_description">O robô. Uma peça é adicionada a cada erro. Toque para começar um novo jogo.</string>
+    <string name="action_retry">Jogar de novo</string>
+    <string name="game_over_word">Acabaram as tentativas — a palavra era %1$s</string>
+    <string name="guesses_left">%1$d tentativas restantes</string>
+    <string name="settings_guesses">Erros permitidos</string>
+    <string name="settings_guesses_summary">Quanto do robô é montado antes de você perder</string>
+
+    <string-array name="guess_tier_entries">
+        <item>Acompanhar a lista de palavras</item>
+        <item>Clássico — 6</item>
+        <item>Mãos e pés — 10</item>
+        <item>Olhos — 12</item>
+        <item>Boca — 13</item>
+        <item>Nariz — 14</item>
+        <item>Orelhas — 16</item>
+    </string-array>
+    <string-array name="guess_tier_values">
+        <item>auto</item>
+        <item>CLASSIC</item>
+        <item>HANDS_FEET</item>
+        <item>EYES</item>
+        <item>MOUTH</item>
+        <item>NOSE</item>
+        <item>EARS</item>
+    </string-array>
+
+    <string name="action_hint">Dica</string>
+    <string name="settings_hints">Botão de dica</string>
+    <string name="settings_hints_summary">Oferecer uma letra grátis por rodada</string>
+    <string name="settings_gallows">Mostrar a forca</string>
+    <string name="cat_group">Temas</string>
+    <string name="cat_animals">Animais</string>
+    <string name="cat_body">Corpo</string>
+    <string name="cat_clothing">Roupas</string>
+    <string name="cat_colors">Cores</string>
+    <string name="cat_food">Comida</string>
+    <string name="cat_house">Pela casa</string>
+    <string name="cat_jobs">Profissões</string>
+    <string name="cat_nature">Natureza</string>
+    <string name="cat_school">Escola</string>
+    <string name="cat_space">Espaço</string>
+    <string name="cat_sports">Esportes</string>
+    <string name="cat_transport">Transporte</string>
+
+    <string-array name="gallows_entries">
+        <item>Acompanhar a dificuldade</item>
+        <item>Sempre</item>
+        <item>Nunca</item>
+    </string-array>
+    <string-array name="gallows_values">
+        <item>auto</item>
+        <item>always</item>
+        <item>never</item>
+    </string-array>
+
+    <string name="settings_lists">Listas de palavras</string>
+    <string name="settings_lists_summary">Escolha uma ou várias para estudar juntas</string>
+    <string name="settings_manage_lists">Minhas listas</string>
+    <string name="settings_manage_lists_summary">Criar, importar, exportar e excluir as suas</string>
+    <string name="settings_hints_group">Dicas</string>
+    <string name="settings_show_category">Mostrar a categoria</string>
+    <string name="settings_show_category_summary">Nomear a lista acima da palavra durante o jogo</string>
+    <string name="settings_show_definition">Mostrar a definição</string>
+    <string name="settings_show_definition_summary">Explicar a palavra ao fim da rodada</string>
+    <string name="action_new_list">Nova lista</string>
+    <string name="action_import_list">Importar</string>
+    <string name="action_create">Criar</string>
+    <string name="action_add">Adicionar</string>
+    <string name="action_save">Salvar</string>
+    <string name="action_delete_word">Excluir palavra</string>
+    <string name="action_rename_list">Renomear</string>
+    <string name="action_export_list">Exportar como CSV</string>
+    <string name="action_delete_list">Excluir lista</string>
+    <string name="action_continue">Continuar</string>
+    <string name="lists_empty">Nenhuma lista ainda.\n\nCrie uma ou importe um arquivo .txt ou .csv.</string>
+    <string name="words_empty">Nenhuma palavra ainda. Digite uma acima.\n\nVocê pode colar várias de uma vez, separadas por vírgulas, ou "palavra, definição".</string>
+    <string name="list_name_hint">ex.: Anatomia</string>
+    <string name="word_input_hint">palavra, ou palavra, definição</string>
+    <string name="definition_hint">Definição (opcional)</string>
+    <string name="list_exported">Lista exportada</string>
+    <string name="list_save_failed">Não foi possível salvar: %1$s</string>
+    <string name="delete_list_title">Excluir “%1$s”?</string>
+    <string name="delete_list_confirm_title">Tem certeza?</string>
+    <string name="delete_list_confirm_message">Isso não pode ser desfeito. Digite “%1$s” para confirmar.</string>
+    <string name="delete_list_mismatch">O nome não confere. Nada foi excluído.</string>
+    <string name="cat_countries">Países</string>
+
+    <plurals name="list_summary">
+        <item quantity="one">%1$s — %2$d palavra</item>
+        <item quantity="other">%1$s — %2$d palavras</item>
+    </plurals>
+    <plurals name="delete_list_message">
+        <item quantity="one">Esta lista tem %1$d palavra.</item>
+        <item quantity="other">Esta lista tem %1$d palavras.</item>
+    </plurals>
+
+    <string name="category_hint">Categoria (opcional)</string>
+    <string name="settings_format_help">Formatos de arquivo</string>
+    <string name="settings_format_help_summary">Como deve ser um .txt ou .csv</string>
+    <string name="format_help_body">&lt;b&gt;Mais simples&lt;/b&gt; — uma palavra por linha, ou separadas por vírgulas:&lt;br/&gt;&lt;tt&gt;gato&lt;br/&gt;cão, pássaro&lt;/tt&gt;&lt;br/&gt;&lt;br/&gt;&lt;b&gt;Com cabeçalho&lt;/b&gt; — recomendado, e a única forma de garantir como as vírgulas serão lidas:&lt;br/&gt;&lt;tt&gt;word,definition&lt;br/&gt;coração,bombeia o sangue&lt;/tt&gt;&lt;br/&gt;&lt;br/&gt;As colunas podem ser &lt;tt&gt;word&lt;/tt&gt;, &lt;tt&gt;category&lt;/tt&gt; e &lt;tt&gt;definition&lt;/tt&gt;, em qualquer ordem e em qualquer combinação.&lt;br/&gt;&lt;br/&gt;Sem cabeçalho, &lt;tt&gt;heart,organ&lt;/tt&gt; pode ser duas palavras ou uma palavra e seu significado — é lido como duas palavras. Uma lista de pares palavra-tradução precisa de cabeçalho.&lt;br/&gt;&lt;br/&gt;Tabulações sempre separam colunas. Linhas iniciadas por # são ignoradas. Hífens e apóstrofos são mantidos; outra pontuação é removida.</string>
+    <string name="action_help">Ajuda</string>
+    <string name="settings_speech">Fala</string>
+    <string name="settings_tts">Ler em voz alta</string>
+    <string name="settings_tts_summary">Mostrar um botão de áudio para a dica e a resposta</string>
+    <string name="settings_tts_unavailable">Nenhum mecanismo de fala neste dispositivo</string>
+    <string name="settings_tts_auto">Ler automaticamente</string>
+    <string name="settings_tts_auto_summary">Falar cada dica e resultado sem pedir — útil na TV</string>
+    <string name="settings_flashcards">Cartões</string>
+    <string name="settings_card_word_first">Palavra na frente</string>
+    <string name="settings_card_word_first_summary">Desligado mostra o significado primeiro e pede a palavra</string>
+    <string name="settings_card_shuffle">Embaralhar a ordem</string>
+    <string name="action_flashcards">Cartões</string>
+    <string name="action_speak">Ler em voz alta</string>
+    <string name="action_speak_icon">🔊</string>
+    <string name="card_show">Mostrar resposta</string>
+    <string name="card_hide">Ocultar resposta</string>
+    <string name="card_next">Próximo</string>
+    <string name="card_previous">Voltar</string>
+    <string name="card_tap_to_flip">…</string>
+    <string name="card_progress">%1$d de %2$d</string>
+    <string name="card_no_back">(sem definição)</string>
+    <string name="flashcards_empty">Nenhuma palavra nas listas selecionadas.</string>
+</resources>

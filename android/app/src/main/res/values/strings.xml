@@ -1,0 +1,175 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Hangman</string>
+
+    <string name="loading">Loading word list…</string>
+    <string name="game_over">Game over</string>
+    <string name="game_win">You win!</string>
+
+    <string name="wrong_letters_description">Letters already guessed that are not in the word</string>
+    <string name="guess_letter">Guess the letter %1$s</string>
+
+    <string name="action_new_game">New game</string>
+    <string name="action_import_wordlist">Import word list…</string>
+    <string name="action_reset_wordlist">Use built-in word list</string>
+    <string name="action_eink">E-ink mode</string>
+
+    <plurals name="wordlist_imported">
+        <item quantity="one">Imported %1$d word</item>
+        <item quantity="other">Imported %1$d words</item>
+    </plurals>
+    <string name="wordlist_import_failed">Could not import that file: %1$s</string>
+    <string name="wordlist_reset">Using the built-in word list</string>
+    <string name="import_no_picker">No file picker is available on this device</string>
+
+    <string name="action_settings">Settings</string>
+    <string name="settings_words">Words</string>
+    <string name="settings_display">Display</string>
+    <string name="settings_difficulty">Word list</string>
+    <string name="settings_limit_length">Limit word length</string>
+    <string name="settings_limit_length_summary">Skip words longer than the limit below</string>
+    <string name="settings_max_length">Maximum letters</string>
+    <string name="settings_eink_summary">High-contrast black and white, no animations</string>
+
+    <string name="list_sight">Sight words</string>
+    <string name="list_beginner">Beginner</string>
+    <string name="list_elementary">Elementary</string>
+    <string name="list_middle">Middle school</string>
+    <string name="list_high">High school</string>
+    <string name="list_college">College</string>
+    <string name="list_all">All words</string>
+    <string name="list_random">Surprise me</string>
+
+    <string name="length_cap_too_strict">No words of %1$d letters or fewer in this list — using the full list instead.</string>
+
+    <string name="action_about">About</string>
+    <string name="about_version">Hangman %1$s</string>
+    <string name="about_body">&lt;p&gt;A free and open-source Hangman game for phones, tablets, Android TV and e-ink readers.&lt;/p&gt;
+&lt;p&gt;&lt;b&gt;Licence&lt;/b&gt;&lt;br/&gt;Copyright © 2026 hakarune. This program is free software, licensed under the GNU General Public License version 3 or later. It comes with ABSOLUTELY NO WARRANTY. You may redistribute and modify it under the terms of that licence; anyone distributing a modified version must release their source too.&lt;/p&gt;
+&lt;p&gt;Source code: &lt;a href="https://github.com/hakarune/Hangman-Android"&gt;github.com/hakarune/Hangman-Android&lt;/a&gt;&lt;br/&gt;Licence text: &lt;a href="https://www.gnu.org/licenses/gpl-3.0.html"&gt;gnu.org/licenses/gpl-3.0.html&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;&lt;b&gt;Word lists&lt;/b&gt;&lt;br/&gt;2of12 from the 12dicts word lists by Alan Beale (public domain). Dolch sight words (public domain). Grading derived from the google-10000-english frequency ranking by Josh Kaufman.&lt;/p&gt;
+&lt;p&gt;&lt;b&gt;Third-party components&lt;/b&gt;&lt;br/&gt;AndroidX AppCompat, Preference, Core, Annotation, Fragment and RecyclerView — Copyright © The Android Open Source Project, Apache License 2.0. Kotlin standard library — Copyright © JetBrains s.r.o., Apache License 2.0. Licence text: &lt;a href="https://www.apache.org/licenses/LICENSE-2.0"&gt;apache.org/licenses/LICENSE-2.0&lt;/a&gt;&lt;/p&gt;</string>
+
+    <string name="robot_description">The robot. A piece is added for each wrong guess. Tap to start a new game.</string>
+    <string name="action_retry">Play again</string>
+    <string name="game_over_word">Out of guesses — the word was %1$s</string>
+    <string name="guesses_left">%1$d guesses left</string>
+    <string name="settings_guesses">Wrong guesses allowed</string>
+    <string name="settings_guesses_summary">How much of the robot gets built before you lose</string>
+
+    <string-array name="guess_tier_entries">
+        <item>Match the word list</item>
+        <item>Classic — 6</item>
+        <item>Hands and feet — 10</item>
+        <item>Eyes — 12</item>
+        <item>Mouth — 13</item>
+        <item>Nose — 14</item>
+        <item>Ears — 16</item>
+    </string-array>
+    <string-array name="guess_tier_values">
+        <item>auto</item>
+        <item>CLASSIC</item>
+        <item>HANDS_FEET</item>
+        <item>EYES</item>
+        <item>MOUTH</item>
+        <item>NOSE</item>
+        <item>EARS</item>
+    </string-array>
+
+    <string name="action_hint">Hint</string>
+    <string name="settings_hints">Hint button</string>
+    <string name="settings_hints_summary">Offer one free letter per round</string>
+    <string name="settings_gallows">Show the gallows</string>
+    <string name="cat_group">Themes</string>
+    <string name="cat_animals">Animals</string>
+    <string name="cat_body">Body</string>
+    <string name="cat_clothing">Clothing</string>
+    <string name="cat_colors">Colours</string>
+    <string name="cat_food">Food</string>
+    <string name="cat_house">Around the house</string>
+    <string name="cat_jobs">Jobs</string>
+    <string name="cat_nature">Nature</string>
+    <string name="cat_school">School</string>
+    <string name="cat_space">Space</string>
+    <string name="cat_sports">Sports</string>
+    <string name="cat_transport">Transport</string>
+
+    <string-array name="gallows_entries">
+        <item>Match the difficulty</item>
+        <item>Always</item>
+        <item>Never</item>
+    </string-array>
+    <string-array name="gallows_values">
+        <item>auto</item>
+        <item>always</item>
+        <item>never</item>
+    </string-array>
+
+    <string name="settings_lists">Word lists</string>
+    <string name="settings_lists_summary">Pick one or several to study together</string>
+    <string name="settings_manage_lists">My word lists</string>
+    <string name="settings_manage_lists_summary">Create, import, export and delete your own</string>
+    <string name="settings_hints_group">Hints</string>
+    <string name="settings_show_category">Show the category</string>
+    <string name="settings_show_category_summary">Name the list above the word while you play</string>
+    <string name="settings_show_definition">Show the definition</string>
+    <string name="settings_show_definition_summary">Explain the word once the round ends</string>
+    <string name="action_new_list">New list</string>
+    <string name="action_import_list">Import</string>
+    <string name="action_create">Create</string>
+    <string name="action_add">Add</string>
+    <string name="action_save">Save</string>
+    <string name="action_delete_word">Delete word</string>
+    <string name="action_rename_list">Rename</string>
+    <string name="action_export_list">Export as CSV</string>
+    <string name="action_delete_list">Delete list</string>
+    <string name="action_continue">Continue</string>
+    <string name="lists_empty">No lists yet.\n\nCreate one, or import a .txt or .csv file.</string>
+    <string name="words_empty">No words yet. Type one above.\n\nYou can paste several at once, separated by commas, or "word, definition".</string>
+    <string name="list_name_hint">e.g. Anatomy</string>
+    <string name="word_input_hint">word, or word, definition</string>
+    <string name="definition_hint">Definition (optional)</string>
+    <string name="list_exported">List exported</string>
+    <string name="list_save_failed">Could not save: %1$s</string>
+    <string name="delete_list_title">Delete “%1$s”?</string>
+    <string name="delete_list_confirm_title">Are you sure?</string>
+    <string name="delete_list_confirm_message">This cannot be undone. Type “%1$s” to confirm.</string>
+    <string name="delete_list_mismatch">That name did not match. Nothing was deleted.</string>
+    <string name="cat_countries">Countries</string>
+
+    <plurals name="list_summary">
+        <item quantity="one">%1$s — %2$d word</item>
+        <item quantity="other">%1$s — %2$d words</item>
+    </plurals>
+    <plurals name="delete_list_message">
+        <item quantity="one">This list has %1$d word in it.</item>
+        <item quantity="other">This list has %1$d words in it.</item>
+    </plurals>
+
+    <string name="category_hint">Category (optional)</string>
+    <string name="settings_format_help">File formats</string>
+    <string name="settings_format_help_summary">What a .txt or .csv needs to look like</string>
+    <string name="format_help_body">&lt;b&gt;Simplest&lt;/b&gt; — one word per line, or separated by commas:&lt;br/&gt;&lt;tt&gt;cat&lt;br/&gt;dog, bird&lt;/tt&gt;&lt;br/&gt;&lt;br/&gt;&lt;b&gt;With a header&lt;/b&gt; — recommended, and the only way to be sure how your commas are read:&lt;br/&gt;&lt;tt&gt;word,definition&lt;br/&gt;heart,it pumps blood&lt;/tt&gt;&lt;br/&gt;&lt;br/&gt;Columns can be &lt;tt&gt;word&lt;/tt&gt;, &lt;tt&gt;category&lt;/tt&gt; and &lt;tt&gt;definition&lt;/tt&gt;, in any order, and you can use any combination:&lt;br/&gt;&lt;tt&gt;word,category&lt;br/&gt;word,category,definition&lt;/tt&gt;&lt;br/&gt;&lt;br/&gt;&lt;tt&gt;term&lt;/tt&gt;, &lt;tt&gt;translation&lt;/tt&gt;, &lt;tt&gt;meaning&lt;/tt&gt;, &lt;tt&gt;topic&lt;/tt&gt; and &lt;tt&gt;hint&lt;/tt&gt; are understood too. Unknown columns are ignored.&lt;br/&gt;&lt;br/&gt;&lt;b&gt;Why a header matters&lt;/b&gt;&lt;br/&gt;Without one, &lt;tt&gt;heart,organ&lt;/tt&gt; could be two words or a word and its meaning, and it is read as two words. A list of word-and-translation pairs needs a header to import correctly.&lt;br/&gt;&lt;br/&gt;Tabs always separate columns, so a tab-separated file is never ambiguous. Lines starting with # are ignored. Hyphens and apostrophes are kept; other punctuation is removed. Export always writes a header.</string>
+    <string name="action_help">Help</string>
+    <string name="settings_speech">Speech</string>
+    <string name="settings_tts">Read aloud</string>
+    <string name="settings_tts_summary">Show a speaker button for the clue and the answer</string>
+    <string name="settings_tts_unavailable">No text-to-speech engine on this device</string>
+    <string name="settings_tts_auto">Read automatically</string>
+    <string name="settings_tts_auto_summary">Speak each clue and result without being asked — useful on a TV</string>
+    <string name="settings_flashcards">Flash cards</string>
+    <string name="settings_card_word_first">Word on the front</string>
+    <string name="settings_card_word_first_summary">Off shows the meaning first and asks for the word</string>
+    <string name="settings_card_shuffle">Shuffle the order</string>
+    <string name="action_flashcards">Flash cards</string>
+    <string name="action_speak">Read aloud</string>
+    <string name="action_speak_icon">🔊</string>
+    <string name="card_show">Show answer</string>
+    <string name="card_hide">Hide answer</string>
+    <string name="card_next">Next</string>
+    <string name="card_previous">Back</string>
+    <string name="card_tap_to_flip">…</string>
+    <string name="card_progress">%1$d of %2$d</string>
+    <string name="card_no_back">(no definition)</string>
+    <string name="flashcards_empty">No words in the selected lists.</string>
+</resources>

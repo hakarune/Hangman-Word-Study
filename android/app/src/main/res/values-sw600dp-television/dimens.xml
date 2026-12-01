@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Overscan-safe margins. Android TV guidance is a 5%/10% inset, which is 27dp
+         vertical and 48dp horizontal on a 1080p panel. -->
+    <dimen name="screen_margin_h">48dp</dimen>
+    <dimen name="screen_margin_v">27dp</dimen>
+    <dimen name="key_margin">6dp</dimen>
+    <dimen name="key_min_height">56dp</dimen>
+    <dimen name="key_text_size">26sp</dimen>
+    <dimen name="word_text_size">52sp</dimen>
+    <dimen name="wrong_text_size">24sp</dimen>
+    <dimen name="status_text_size">32sp</dimen>
+</resources>

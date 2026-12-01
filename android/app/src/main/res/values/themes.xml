@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <style name="Theme.Hangman" parent="Theme.AppCompat.DayNight">
+        <item name="colorPrimary">@color/primary</item>
+        <item name="colorPrimaryDark">@color/primary_dark</item>
+        <item name="colorAccent">@color/accent</item>
+        <item name="android:colorBackground">@color/background</item>
+        <item name="android:textColorPrimary">@color/ink</item>
+
+        <item name="hangmanInk">@color/ink</item>
+        <item name="hangmanKeyFill">@color/key_fill</item>
+        <item name="hangmanKeyFillDisabled">@color/key_fill_disabled</item>
+        <item name="hangmanKeyStroke">@color/key_stroke</item>
+        <item name="hangmanKeyText">@color/key_text</item>
+        <item name="hangmanKeyTextUsed">@color/key_text_disabled</item>
+    </style>
+
+    <!--
+      E-ink displays dither mid-greys badly and redraw too slowly for animation, so
+      this variant is pure black on white, with window animations switched off. It is
+      deliberately not a DayNight theme: an e-reader following a system dark mode
+      would end up with grey-on-grey, which is the worst case for the panel.
+    -->
+    <style name="Theme.HangmanEink" parent="Theme.AppCompat.Light">
+        <item name="colorPrimary">#FFFFFFFF</item>
+        <item name="colorPrimaryDark">#FF000000</item>
+        <item name="colorAccent">#FF000000</item>
+        <item name="android:colorBackground">#FFFFFFFF</item>
+        <item name="android:textColorPrimary">#FF000000</item>
+        <item name="android:windowAnimationStyle">@null</item>
+
+        <item name="hangmanInk">#FF000000</item>
+        <item name="hangmanKeyFill">#FFFFFFFF</item>
+        <item name="hangmanKeyFillDisabled">#FF000000</item>
+        <item name="hangmanKeyStroke">#FF000000</item>
+        <item name="hangmanKeyText">#FF000000</item>
+        <item name="hangmanKeyTextUsed">#FFFFFFFF</item>
+    </style>
+
+    <style name="KeyButton" parent="Widget.AppCompat.Button.Borderless">
+        <item name="android:background">@drawable/key_background</item>
+        <item name="android:textSize">@dimen/key_text_size</item>
+        <item name="android:minHeight">@dimen/key_min_height</item>
+        <item name="android:minWidth">0dp</item>
+        <item name="android:padding">0dp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:focusable">true</item>
+        <!-- A disabled key must stay reachable or D-pad traversal develops holes. -->
+        <item name="android:focusableInTouchMode">false</item>
+    </style>
+</resources>

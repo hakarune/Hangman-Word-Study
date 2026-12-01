@@ -1,0 +1,24 @@
+<!-- Gallows frame, drawn to the robot's own 425x900 viewport so the two line up with
+     no layout arithmetic. Shown behind the robot only in gallows mode; the default
+     is the robot on its own, which is what the younger end of the audience gets. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="212dp"
+    android:height="450dp"
+    android:viewportWidth="425"
+    android:viewportHeight="900">
+    <path
+        android:fillColor="#FF000000"
+        android:pathData="M20,40 H300 V68 H20 Z" />
+    <path
+        android:fillColor="#FF000000"
+        android:pathData="M20,40 H48 V676 H20 Z" />
+    <path
+        android:fillColor="#FF000000"
+        android:pathData="M0,660 H425 V688 H0 Z" />
+    <path
+        android:fillColor="#FF000000"
+        android:pathData="M48,68 H124 L48,144 Z" />
+    <path
+        android:fillColor="#FF000000"
+        android:pathData="M200,68 H216 V160 H200 Z" />
+</vector>

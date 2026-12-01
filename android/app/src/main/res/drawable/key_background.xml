@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Focus is drawn as a thick solid border rather than a ripple. A ripple is invisible
+  on e-ink and unreadable across a living room, which are exactly the two cases the
+  D-pad has to work in.
+-->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_focused="true">
+        <shape android:shape="rectangle">
+            <solid android:color="?attr/hangmanKeyFill" />
+            <stroke android:width="5dp" android:color="?attr/hangmanKeyStroke" />
+            <corners android:radius="4dp" />
+        </shape>
+    </item>
+    <!-- A used key inverts: the fill becomes what the border was. On e-ink that is
+         a solid black key with white letter, which is the only contrast e-paper
+         renders dependably. -->
+    <item android:state_activated="true">
+        <shape android:shape="rectangle">
+            <solid android:color="?attr/hangmanKeyFillDisabled" />
+            <stroke android:width="2dp" android:color="?attr/hangmanKeyStroke" />
+            <corners android:radius="4dp" />
+        </shape>
+    </item>
+    <item android:state_pressed="true">
+        <shape android:shape="rectangle">
+            <solid android:color="?attr/hangmanKeyStroke" />
+            <corners android:radius="4dp" />
+        </shape>
+    </item>
+    <item android:state_enabled="false">
+        <shape android:shape="rectangle">
+            <solid android:color="?attr/hangmanKeyFillDisabled" />
+            <stroke android:width="1dp" android:color="?attr/hangmanKeyFillDisabled" />
+            <corners android:radius="4dp" />
+        </shape>
+    </item>
+    <item>
+        <shape android:shape="rectangle">
+            <solid android:color="?attr/hangmanKeyFill" />
+            <stroke android:width="2dp" android:color="?attr/hangmanKeyStroke" />
+            <corners android:radius="4dp" />
+        </shape>
+    </item>
+</selector>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The grid shares the width with the drawing in landscape, but the row count
+         matters more than the column count when vertical space is short. -->
+    <integer name="keyboard_columns">9</integer>
+</resources>
