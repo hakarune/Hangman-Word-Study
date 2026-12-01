@@ -2,8 +2,7 @@ name: Build APK
 
 on:
   push:
-    # This repository's default branch is master, not main.
-    branches: [master]
+    branches: [main]
     tags: ['v*']
   # No branch filter: stacked PRs (one feature branch based on another) must build
   # too, and they do not target master.

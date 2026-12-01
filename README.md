@@ -221,7 +221,7 @@ The word lists live in `shared/wordlists/` and are shared with the other targets
 Gradle task copies them into a generated resource directory at build time, so there is
 only ever one copy on disk.
 
-`.github/workflows/build-apk.yml` runs the same commands on pushes to `master`, on `v*`
+`.github/workflows/build-apk.yml` runs the same commands on pushes to `main`, on `v*`
 tags and on pull requests, and uploads the APK as a workflow artifact.
 
 Minimum Android version is 5.0 (API 21), kept deliberately low so older e-ink readers
