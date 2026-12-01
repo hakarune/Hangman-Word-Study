@@ -38,6 +38,7 @@ public class ListEditorActivity extends AppCompatActivity {
         setTheme(Prefs.einkEnabled(this) ? R.style.Theme_HangmanEink : R.style.Theme_Hangman);
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_list_editor);
+        SystemInsets.pad(findViewById(R.id.editor_root));
         if (getSupportActionBar() != null) {
             getSupportActionBar().setDisplayHomeAsUpEnabled(true);
         }

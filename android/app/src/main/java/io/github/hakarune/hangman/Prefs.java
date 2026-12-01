@@ -62,6 +62,13 @@ public final class Prefs {
         return get(context).getString(KEY_DIFFICULTY, WordLists.ID_ALL);
     }
 
+    /** True when the user has never chosen, so the default should apply. */
+    private static boolean unset(Context context) {
+        Set<String> raw = get(context).getStringSet(KEY_LISTS, null);
+        return (raw == null || raw.isEmpty())
+                && get(context).getString(KEY_DIFFICULTY, null) == null;
+    }
+
     /**
      * Every source selected for study. A student revising two subjects can pick both
      * and get one combined pool.
@@ -71,6 +78,9 @@ public final class Prefs {
      */
     @NonNull
     public static Set<String> selectedSources(Context context) {
+        if (unset(context)) {
+            return defaultSources();
+        }
         Set<String> raw = get(context).getStringSet(KEY_LISTS, null);
         if (raw != null && !raw.isEmpty()) {
             return new LinkedHashSet<>(raw);
@@ -78,6 +88,25 @@ public final class Prefs {
         Set<String> single = new LinkedHashSet<>();
         single.add(difficultyId(context));
         return single;
+    }
+
+    /**
+     * What a first run selects.
+     *
+     * <p>Not the full dictionary: it carries no categories, so the clue line is blank
+     * and the speaker has nothing to read. The themed lists show what the app is for
+     * on the first round - a category above the word and a definition at the end.
+     */
+    @NonNull
+    public static Set<String> defaultSources() {
+        return new LinkedHashSet<>(java.util.Arrays.asList(
+                "cat_animals", "cat_food", "cat_colors", "cat_body", "cat_school",
+                "cat_nature", "cat_clothing", "cat_jobs", "cat_transport",
+                "cat_sports", "cat_space", "cat_house", "cat_countries"));
+    }
+
+    public static void setSelectedSources(Context context, Set<String> ids) {
+        get(context).edit().putStringSet(KEY_LISTS, new LinkedHashSet<>(ids)).apply();
     }
 
     /** Drops a source from the selection, for when its list is deleted. */

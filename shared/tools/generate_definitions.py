@@ -11,9 +11,9 @@ The database is 16 MB and is NOT committed: like the frequency list, it is a
 build-time input downloaded on demand. Only the glosses for words this app can
 actually show are extracted, which is a small fraction of it.
 
-The full dictionary and the college list are skipped deliberately. Between them they
-hold 25,000+ rare words whose glosses would add well over a megabyte to the APK for
-words a player meets once. The graded and themed lists are where the learning is.
+Every shipped list is covered, the full dictionary included. It was once skipped to
+keep the file small, which backfired: the full dictionary is the default selection,
+so the default experience had no definitions in an app built around them.
 
 Inputs   shared/wordlists/{wordlist_*,category_*}.dat
          tools/wordnet/ (downloaded on demand)
@@ -40,8 +40,11 @@ WORDNET_SHA256 = None  # filled in on first run; see verify() below
 
 OUT = os.path.join(RAW, "definitions.dat")
 
-# Lists worth defining. "all" and "college" are excluded - see the module docstring.
-SKIP = {"wordlist.dat", "wordlist_college.dat"}
+# Every shipped list, including the full dictionary. It was excluded once to keep
+# the file small, but the full dictionary is the default selection - so the default
+# experience had no definitions at all, in an app whose point is definitions. Text
+# compresses well inside an APK; a few hundred kilobytes is the right trade.
+SKIP = set()
 
 MAX_GLOSS = 110
 

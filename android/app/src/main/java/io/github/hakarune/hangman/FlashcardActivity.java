@@ -54,6 +54,7 @@ public class FlashcardActivity extends AppCompatActivity {
         setTheme(Prefs.einkEnabled(this) ? R.style.Theme_HangmanEink : R.style.Theme_Hangman);
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_flashcard);
+        SystemInsets.pad(findViewById(R.id.flashcard_root));
         if (getSupportActionBar() != null) {
             getSupportActionBar().setDisplayHomeAsUpEnabled(true);
         }
@@ -182,11 +183,36 @@ public class FlashcardActivity extends AppCompatActivity {
     }
 
     @Override
+    public boolean onCreateOptionsMenu(android.view.Menu menu) {
+        getMenuInflater().inflate(R.menu.menu_flashcard, menu);
+        return true;
+    }
+
+    @Override
     public boolean onOptionsItemSelected(MenuItem item) {
-        if (item.getItemId() == android.R.id.home) {
+        int id = item.getItemId();
+        if (id == android.R.id.home) {
             finish();
             return true;
         }
+        if (id == R.id.action_word_lists) {
+            ListPicker.show(this, () -> {
+                index = 0;
+                load();
+            });
+            return true;
+        }
+        if (id == R.id.action_settings) {
+            startActivity(new android.content.Intent(this, SettingsActivity.class));
+            return true;
+        }
         return super.onOptionsItemSelected(item);
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        // Settings may have changed the selection or the card direction.
+        render();
     }
 }

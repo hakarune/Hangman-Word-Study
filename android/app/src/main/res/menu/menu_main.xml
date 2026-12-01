@@ -7,6 +7,11 @@
         android:orderInCategory="10"
         app:showAsAction="never" />
     <item
+        android:id="@+id/action_word_lists"
+        android:title="@string/settings_lists"
+        android:orderInCategory="12"
+        app:showAsAction="never" />
+    <item
         android:id="@+id/action_flashcards"
         android:title="@string/action_flashcards"
         android:orderInCategory="15"

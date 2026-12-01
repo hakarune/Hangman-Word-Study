@@ -29,6 +29,7 @@ public class SettingsActivity extends AppCompatActivity {
         setTheme(Prefs.einkEnabled(this) ? R.style.Theme_HangmanEink : R.style.Theme_Hangman);
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_settings);
+        SystemInsets.pad(findViewById(R.id.settings_container));
         if (getSupportActionBar() != null) {
             getSupportActionBar().setDisplayHomeAsUpEnabled(true);
         }

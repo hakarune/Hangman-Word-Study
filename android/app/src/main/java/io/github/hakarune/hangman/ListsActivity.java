@@ -46,6 +46,7 @@ public class ListsActivity extends AppCompatActivity {
         setTheme(Prefs.einkEnabled(this) ? R.style.Theme_HangmanEink : R.style.Theme_Hangman);
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_lists);
+        SystemInsets.pad(findViewById(R.id.lists_root));
         if (getSupportActionBar() != null) {
             getSupportActionBar().setDisplayHomeAsUpEnabled(true);
         }

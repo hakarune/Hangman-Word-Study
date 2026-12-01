@@ -79,6 +79,7 @@ public class MainActivity extends AppCompatActivity {
         setTheme(einkMode ? R.style.Theme_HangmanEink : R.style.Theme_Hangman);
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
+        SystemInsets.pad(findViewById(R.id.game_root));
 
         robot = findViewById(R.id.robot);
         categoryView = findViewById(R.id.category);
@@ -246,7 +247,7 @@ public class MainActivity extends AppCompatActivity {
         robot.setGallowsMode(Prefs.gallowsMode(this, tier));
         render();
         if (Prefs.ttsAuto(this) && speech != null) {
-            speech.say(currentClue());
+            speakNow();
         }
     }
 
@@ -353,16 +354,9 @@ public class MainActivity extends AppCompatActivity {
         // The word's own category if the list gives one - which works for a combined
         // set too, where no single list name would make sense. Falls back to the list
         // name only when a single user list is in play and the word has no category.
-        String hint = bank == null ? null : bank.categoryOf(game.word());
-        if ((hint == null || hint.isEmpty()) && loadedDifficulty != null
-                && UserLists.isUserList(loadedDifficulty)) {
-            hint = WordLists.displayName(this, WordLists.resolve(this, loadedDifficulty));
-        }
-        boolean showHint = !over && Prefs.showCategory(this)
-                && hint != null && !hint.isEmpty();
-        categoryView.setVisibility(showHint ? View.VISIBLE : View.GONE);
-        if (showHint) {
-            categoryView.setText(hint);
+        categoryView.setVisibility(View.GONE);
+        if (!over && Prefs.showCategory(this)) {
+            showClue(game.word());
         }
         hintButton.setVisibility(!over && hintsLeft > 0 && game.hasHiddenLetter()
                 ? View.VISIBLE : View.GONE);
@@ -410,6 +404,31 @@ public class MainActivity extends AppCompatActivity {
     }
 
     /**
+     * Shows the clue line. The lookup can touch the definitions file, which is ~6,000
+     * lines on first use, so it happens off the main thread like the rest.
+     */
+    private void showClue(final String word) {
+        io.execute(new Runnable() {
+            @Override
+            public void run() {
+                final String clue = currentClue();
+                main.post(new Runnable() {
+                    @Override
+                    public void run() {
+                        if (isFinishing() || game == null || game.isOver()
+                                || !word.equals(game.word())
+                                || clue == null || clue.isEmpty()) {
+                            return;
+                        }
+                        categoryView.setText(clue);
+                        categoryView.setVisibility(View.VISIBLE);
+                    }
+                });
+            }
+        });
+    }
+
+    /**
      * Looks the word up and shows what it meant. Parsing the file is a background job
      * the first time, so the panel appears immediately and the definition fills in.
      */
@@ -446,10 +465,34 @@ public class MainActivity extends AppCompatActivity {
         if (speech == null || game == null) {
             return;
         }
-        speech.say(game.isOver() ? game.word() : currentClue());
+        if (game.isOver()) {
+            speech.say(game.word());
+            return;
+        }
+        io.execute(new Runnable() {
+            @Override
+            public void run() {
+                final String clue = currentClue();
+                main.post(new Runnable() {
+                    @Override
+                    public void run() {
+                        if (!isFinishing() && speech != null) {
+                            speech.say(clue);
+                        }
+                    }
+                });
+            }
+        });
     }
 
-    /** The clue: the word's category, else its definition, else nothing. */
+    /**
+     * The clue shown and read while playing: the word's category if the list gives
+     * one, otherwise its definition.
+     *
+     * <p>Falling back to the definition matters more than it looks. The default list
+     * is the full dictionary, which carries no categories at all, so without this the
+     * clue line was empty for most players and the speaker button had nothing to say.
+     */
     @Nullable
     private String currentClue() {
         if (bank == null || game == null) {
@@ -459,7 +502,11 @@ public class MainActivity extends AppCompatActivity {
         if (category != null && !category.isEmpty()) {
             return category;
         }
-        return bank.definitionOf(game.word());
+        String own = bank.definitionOf(game.word());
+        if (own != null && !own.isEmpty()) {
+            return own;
+        }
+        return Definitions.of(this, game.word());
     }
 
     /** Renders "cat" as "c a t" so the blanks are legible at a distance. */
@@ -493,6 +540,10 @@ public class MainActivity extends AppCompatActivity {
         int id = item.getItemId();
         if (id == R.id.action_new_game) {
             newGame();
+            return true;
+        }
+        if (id == R.id.action_word_lists) {
+            ListPicker.show(this, () -> loadWords(null));
             return true;
         }
         if (id == R.id.action_flashcards) {
