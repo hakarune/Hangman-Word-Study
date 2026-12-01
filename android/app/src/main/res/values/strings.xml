@@ -46,7 +46,7 @@
     <string name="about_version">Hangman %1$s</string>
     <string name="about_body">&lt;p&gt;A free and open-source Hangman game for phones, tablets, Android TV and e-ink readers.&lt;/p&gt;
 &lt;p&gt;&lt;b&gt;Licence&lt;/b&gt;&lt;br/&gt;Copyright © 2026 hakarune. This program is free software, licensed under the GNU General Public License version 3 or later. It comes with ABSOLUTELY NO WARRANTY. You may redistribute and modify it under the terms of that licence; anyone distributing a modified version must release their source too.&lt;/p&gt;
-&lt;p&gt;Source code: &lt;a href="https://github.com/hakarune/Hangman-Android"&gt;github.com/hakarune/Hangman-Android&lt;/a&gt;&lt;br/&gt;Licence text: &lt;a href="https://www.gnu.org/licenses/gpl-3.0.html"&gt;gnu.org/licenses/gpl-3.0.html&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;Source code: &lt;a href="https://github.com/hakarune/Hangman-Word-Study"&gt;github.com/hakarune/Hangman-Word-Study&lt;/a&gt;&lt;br/&gt;Licence text: &lt;a href="https://www.gnu.org/licenses/gpl-3.0.html"&gt;gnu.org/licenses/gpl-3.0.html&lt;/a&gt;&lt;/p&gt;
 &lt;p&gt;&lt;b&gt;Word lists&lt;/b&gt;&lt;br/&gt;2of12 from the 12dicts word lists by Alan Beale (public domain). Dolch sight words (public domain). Grading derived from the google-10000-english frequency ranking by Josh Kaufman.&lt;/p&gt;
 &lt;p&gt;&lt;b&gt;Third-party components&lt;/b&gt;&lt;br/&gt;AndroidX AppCompat, Preference, Core, Annotation, Fragment and RecyclerView — Copyright © The Android Open Source Project, Apache License 2.0. Kotlin standard library — Copyright © JetBrains s.r.o., Apache License 2.0. Licence text: &lt;a href="https://www.apache.org/licenses/LICENSE-2.0"&gt;apache.org/licenses/LICENSE-2.0&lt;/a&gt;&lt;/p&gt;</string>
 
