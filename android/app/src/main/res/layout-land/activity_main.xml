@@ -67,7 +67,21 @@
             android:textSize="@dimen/wrong_text_size"
             android:contentDescription="@string/wrong_letters_description" />
 
-    <Button
+        <!-- Kept in step with the portrait layout: MainActivity wires every view
+             by id in onCreate, so a view present in one layout and missing from the
+             other is a null dereference the compiler cannot see. -->
+        <Button
+            android:id="@+id/speak"
+            style="@style/KeyButton"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginBottom="4dp"
+            android:minWidth="100dp"
+            android:contentDescription="@string/action_speak"
+            android:text="@string/action_speak_icon" />
+
+        <Button
             android:id="@+id/hint"
             style="@style/KeyButton"
             android:layout_width="wrap_content"
