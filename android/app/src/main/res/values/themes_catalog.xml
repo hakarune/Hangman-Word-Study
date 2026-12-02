@@ -39,6 +39,10 @@
 
     <style name="Theme.Hangman.MaterialDark" parent="Theme.AppCompat">
         <item name="colorPrimary">#FF9FB3C8</item>
+        <!-- Header text is chosen from the header colour, not the
+             theme's overall lightness: several themes pair a dark bar
+             with a light page or the reverse. -->
+        <item name="actionBarTheme">@style/ThemeOverlay.AppCompat.Light.ActionBar</item>
         <item name="colorPrimaryDark">#FF0B0B0B</item>
         <item name="colorAccent">#FFE08E76</item>
         <item name="android:colorBackground">#FF121212</item>
@@ -65,6 +69,10 @@
     -->
     <style name="Theme.Hangman.EinkColour" parent="Theme.AppCompat.Light">
         <item name="colorPrimary">#FFFFFFFF</item>
+        <!-- Header text is chosen from the header colour, not the
+             theme's overall lightness: several themes pair a dark bar
+             with a light page or the reverse. -->
+        <item name="actionBarTheme">@style/ThemeOverlay.AppCompat.Light.ActionBar</item>
         <item name="colorPrimaryDark">#FF000000</item>
         <item name="colorAccent">#FF000000</item>
         <item name="android:colorBackground">#FFFFFFFF</item>

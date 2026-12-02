@@ -7,7 +7,7 @@
     android:viewportHeight="900">
     <group
         android:translateX="-455.00"
-        android:translateY="0.00"
+        android:translateY="-75.00"
         android:scaleX="1.00000"
         android:scaleY="1.00000">
         <clip-path android:pathData="M455.21,563.09H696.15V790H455.21Z" />

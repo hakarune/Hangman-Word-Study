@@ -33,6 +33,7 @@ import xml.etree.ElementTree as ET
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))   # repo root
 SRC = os.path.join(ROOT, "art", "new hangman parts", "e-ink parts.svg")
+SRC_COLOUR = os.path.join(ROOT, "art", "new hangman parts", "color parts.svg")
 DST = os.path.join(ROOT, "android", "app", "src", "main", "res", "drawable")
 
 # Viewport every part shares, in the source art's own coordinates. Keeping the
@@ -40,6 +41,16 @@ DST = os.path.join(ROOT, "android", "app", "src", "main", "res", "drawable")
 # hand-invented layout; only the spares below get moved.
 VIEW = (455, 0, 425, 900)
 WRIST, ANKLE = 500, 790
+
+# The sheet draws the robot exploded, with the head 39px clear of the body and the
+# legs 72px below it. Assembled, the pieces have to meet: these nudges close both
+# gaps with a few pixels of overlap, so a joint reads as joined rather than abutting.
+ASSEMBLE = {
+    "head": 45, "eye_l": 45, "eye_r": 45, "nose": 45, "mouth": 45,
+    "ear_l": 45, "ear_r": 45,
+    "eye_dead_l": 45, "eye_dead_r": 45, "mouth_smile": 45, "mouth_frown": 45,
+    "leg_l": -75, "leg_r": -75, "foot_l": -75, "foot_r": -75,
+}
 # The head outline includes its own ear bumps, so the ears cannot be their own
 # reveal step until they are cut off it. Same treatment as wrists and ankles:
 # clip the head to this x-range, then lay the sheet's ear spares over the join.
@@ -107,6 +118,50 @@ def load_sheet():
     return subs, groups, boxes
 
 
+def colour_layers_for(parts_bbox, idx):
+    """Map the colour sheet's subpaths onto the parts the line-art sheet defines.
+
+    The two sheets are separate drawings of the same robot, so their coordinates sit
+    a pixel or two apart; strict containment drops most shapes. A subpath's centre
+    is unambiguous, and the smallest part containing it wins so a face detail is not
+    captured by the head it sits on.
+
+    Subpaths are kept grouped per colour layer and emitted in document order. The
+    source relies on evenodd across a whole layer to punch holes - split a layer
+    apart and an outline ring becomes a solid blob.
+    """
+    import xml.etree.ElementTree as ET2
+    layers = [(p.get("fill"), re.findall(r"[Mm][^Mm]*", p.get("d")))
+              for p in ET2.parse(SRC_COLOUR).getroot().iter()
+              if p.tag.endswith("path")]
+    margin = 10
+    # The colour sheet opens with a white rectangle covering the whole canvas. Mapped
+    # onto a part like any other shape, it paints over every part drawn before it -
+    # which is what kept swallowing the head. Anything near sheet-sized is backdrop,
+    # not anatomy.
+    sheet_area = 1342 * 894
+    out = {}
+    for order_i, (fill, subs) in enumerate(layers):
+        for sub in subs:
+            v = [float(x) for x in re.findall(r"-?\d+\.?\d*", sub)]
+            xs, ys = v[0::2], v[1::2]
+            if not xs:
+                continue
+            if (max(xs) - min(xs)) * (max(ys) - min(ys)) > sheet_area * 0.25:
+                continue
+            cx, cy = sum(xs) / len(xs), sum(ys) / len(ys)
+            best = None
+            for comp, (x0, y0, x1, y1) in parts_bbox.items():
+                if x0 - margin <= cx <= x1 + margin and y0 - margin <= cy <= y1 + margin:
+                    area = (x1 - x0) * (y1 - y0)
+                    if best is None or area < best[0]:
+                        best = (area, comp)
+            if best:
+                out.setdefault(best[1], {}).setdefault((order_i, fill), []).append(sub)
+    return {c: [(fill, "".join(ss)) for (_, fill), ss in sorted(d.items())]
+            for c, d in out.items()}
+
+
 def build(outdir):
     subs, groups, boxes = load_sheet()
     # Stable ordering: the contact-sheet numbering the ids above refer to.
@@ -135,6 +190,7 @@ def build(outdir):
 
     vx, vy, vw, vh = VIEW
     for name, (ids, dx, dy, s, clip) in sorted(spec.items()):
+        dy += ASSEMBLE.get(name, 0)
         x0, y0, x1, y1 = bbox(ids)
         clip_el = ""
         if clip == "x":
@@ -158,6 +214,57 @@ def build(outdir):
             f'            android:pathData="{path_of(ids)}" />\n'
             "    </group>\n</vector>\n")
         open(os.path.join(outdir, f"robot_{name}.xml"), "w").write(xml)
+
+    # Colour twins. The line art stays for the e-ink themes, which want one flat
+    # colour; every other theme uses these.
+    colour = colour_layers_for(boxes, idx)
+    for name, (ids, dx, dy, s, clip) in sorted(spec.items()):
+        x0, y0, x1, y1 = bbox(ids)
+        paths = []
+        for cid in ids:
+            for fill, d in colour.get(idx[cid], []):
+                paths.append((fill, d))
+        if not paths:
+            continue
+        # A spare's offset was solved against the line-art drawing. The colour sheet
+        # places the same piece a little differently, so re-solve it against the
+        # colour shapes or the face lands beside the head instead of on it.
+        if name in SPARES:
+            _, cx, cy, w = SPARES[name]
+            cxs, cys = [], []
+            for _, d in paths:
+                v = [float(x) for x in re.findall(r"-?\d+\.?\d*", d)]
+                cxs += v[0::2]
+                cys += v[1::2]
+            if cxs:
+                bx0, by0, bx1, by1 = min(cxs), min(cys), max(cxs), max(cys)
+                s = w / max(bx1 - bx0, 1)
+                dx = cx - (bx0 + (bx1 - bx0) / 2) * s
+                dy = cy - (by0 + (by1 - by0) / 2) * s
+        dy += ASSEMBLE.get(name, 0)
+        clip_el = ""
+        if clip == "x":
+            clip_el = ('        <clip-path android:pathData="'
+                       f'M{HEAD_X[0]},{y0 - 30}H{HEAD_X[1]}V{y1 + 30}H{HEAD_X[0]}Z" />\n')
+        elif clip:
+            clip_el = ('        <clip-path android:pathData="'
+                       f'M{x0 - 30},{y0 - 30}H{x1 + 30}V{clip}H{x0 - 30}Z" />\n')
+        body = "".join(
+            '        <path\n'
+            f'            android:fillColor="#FF{fill.lstrip("#").upper()}"\n'
+            '            android:fillType="evenOdd"\n'
+            f'            android:pathData="{d}" />\n' for fill, d in paths)
+        xml = (
+            "<!-- Generated by shared/tools/generate_robot_parts.py from\n"
+            "     art/new hangman parts/color parts.svg. Do not hand-edit. -->\n"
+            '<vector xmlns:android="http://schemas.android.com/apk/res/android"\n'
+            f'    android:width="{vw // 2}dp"\n    android:height="{vh // 2}dp"\n'
+            f'    android:viewportWidth="{vw}"\n    android:viewportHeight="{vh}">\n'
+            f'    <group\n        android:translateX="{dx - vx:.2f}"\n'
+            f'        android:translateY="{dy - vy:.2f}"\n'
+            f'        android:scaleX="{s:.5f}"\n        android:scaleY="{s:.5f}">\n'
+            f"{clip_el}{body}    </group>\n</vector>\n")
+        open(os.path.join(outdir, f"robot_c_{name}.xml"), "w").write(xml)
     return sorted(spec)
 
 

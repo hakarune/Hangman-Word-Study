@@ -13,6 +13,10 @@
     <!-- Zoo: warm savannah colours, rounded handwriting. -->
     <style name="Theme.Hangman.Zoo" parent="Theme.AppCompat.Light">
         <item name="colorPrimary">#FFE8A33D</item>
+        <!-- Header text is chosen from the header colour, not the
+             theme's overall lightness: several themes pair a dark bar
+             with a light page or the reverse. -->
+        <item name="actionBarTheme">@style/ThemeOverlay.AppCompat.Light.ActionBar</item>
         <item name="colorPrimaryDark">#FF8F5B1B</item>
         <item name="colorAccent">#FF2E7D4F</item>
         <item name="android:colorBackground">#FFFFF6E2</item>
@@ -34,6 +38,10 @@
     <!-- Panda: black, white and one green. Reads well on e-ink too. -->
     <style name="Theme.Hangman.Panda" parent="Theme.AppCompat.Light">
         <item name="colorPrimary">#FF2B2B2B</item>
+        <!-- Header text is chosen from the header colour, not the
+             theme's overall lightness: several themes pair a dark bar
+             with a light page or the reverse. -->
+        <item name="actionBarTheme">@style/ThemeOverlay.AppCompat.Dark.ActionBar</item>
         <item name="colorPrimaryDark">#FF000000</item>
         <item name="colorAccent">#FF4C9A2A</item>
         <item name="android:colorBackground">#FFFAFAF7</item>
@@ -55,6 +63,10 @@
     <!-- Space: deep navy, star-white, a warm planet orange. -->
     <style name="Theme.Hangman.Space" parent="Theme.AppCompat">
         <item name="colorPrimary">#FF7FD1FF</item>
+        <!-- Header text is chosen from the header colour, not the
+             theme's overall lightness: several themes pair a dark bar
+             with a light page or the reverse. -->
+        <item name="actionBarTheme">@style/ThemeOverlay.AppCompat.Light.ActionBar</item>
         <item name="colorPrimaryDark">#FF05070F</item>
         <item name="colorAccent">#FFFFB03A</item>
         <item name="android:colorBackground">#FF0B1026</item>
@@ -75,21 +87,25 @@
 
     <!-- KPop: stage-lit magenta and electric cyan on near-black. -->
     <style name="Theme.Hangman.KPop" parent="Theme.AppCompat">
-        <item name="colorPrimary">#FFFF4FA3</item>
-        <item name="colorPrimaryDark">#FF120014</item>
+        <item name="colorPrimary">#FFA81A5E</item>
+        <!-- Header text is chosen from the header colour, not the
+             theme's overall lightness: several themes pair a dark bar
+             with a light page or the reverse. -->
+        <item name="actionBarTheme">@style/ThemeOverlay.AppCompat.Dark.ActionBar</item>
+        <item name="colorPrimaryDark">#FF240A33</item>
         <item name="colorAccent">#FF35E8E0</item>
-        <item name="android:colorBackground">#FF16021C</item>
+        <item name="android:colorBackground">#FF34104A</item>
         <item name="android:textColorPrimary">#FFFFEAF6</item>
         <item name="android:fontFamily">@font/gloria</item>
         <item name="hangmanInk">#FFFFEAF6</item>
-        <item name="hangmanKeyFill">#FF2A0A33</item>
+        <item name="hangmanKeyFill">#FF4A1C66</item>
         <item name="hangmanKeyFillDisabled">#FFFF4FA3</item>
         <item name="hangmanKeyStroke">#FFFF4FA3</item>
         <item name="hangmanKeyText">#FFFFEAF6</item>
-        <item name="hangmanKeyTextUsed">#FF16021C</item>
+        <item name="hangmanKeyTextUsed">#FF34104A</item>
         <item name="robotHead">#FFFF4FA3</item>
         <item name="robotBody">#FF35E8E0</item>
-        <item name="robotLimb">#FFC79BD8</item>
+        <item name="robotLimb">#FFD9B8E8</item>
         <item name="robotHand">#FF35E8E0</item>
         <item name="robotFoot">#FFFFD166</item>
     </style>
@@ -97,6 +113,10 @@
     <!-- Blue Dog: bright primary blue with a tan sidekick. -->
     <style name="Theme.Hangman.BlueDog" parent="Theme.AppCompat.Light">
         <item name="colorPrimary">#FF1C6FD6</item>
+        <!-- Header text is chosen from the header colour, not the
+             theme's overall lightness: several themes pair a dark bar
+             with a light page or the reverse. -->
+        <item name="actionBarTheme">@style/ThemeOverlay.AppCompat.Dark.ActionBar</item>
         <item name="colorPrimaryDark">#FF0E4894</item>
         <item name="colorAccent">#FFE2A33C</item>
         <item name="android:colorBackground">#FFF2F8FF</item>
