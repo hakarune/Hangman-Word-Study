@@ -33,6 +33,12 @@
         <item name="robotLimb">#FF8F5B1B</item>
         <item name="robotHand">#FFE8A33D</item>
         <item name="robotFoot">#FF6B4423</item>
+        <!-- Scenery; see shared/tools/generate_theme_art.py -->
+        <item name="hangmanFrame">@drawable/theme_zoo_frame</item>
+        <item name="hangmanFrameInsets">@array/frame_insets_zoo</item>
+        <item name="hangmanDecorLeft">@drawable/theme_zoo_decor_left</item>
+        <item name="hangmanDecorRight">@drawable/theme_zoo_decor_right</item>
+        <item name="hangmanDecorTop">@drawable/theme_zoo_decor_top</item>
     </style>
 
     <!-- Panda: black, white and one green. Reads well on e-ink too. -->
@@ -58,6 +64,12 @@
         <item name="robotLimb">#FF6E6E6E</item>
         <item name="robotHand">#FF1C1C1C</item>
         <item name="robotFoot">#FF1C1C1C</item>
+        <!-- Scenery; see shared/tools/generate_theme_art.py -->
+        <item name="hangmanFrame">@drawable/theme_panda_frame</item>
+        <item name="hangmanFrameInsets">@array/frame_insets_panda</item>
+        <item name="hangmanDecorLeft">@drawable/theme_panda_decor_left</item>
+        <item name="hangmanDecorRight">@drawable/theme_panda_decor_right</item>
+        <item name="hangmanDecorTop">@drawable/theme_panda_decor_top</item>
     </style>
 
     <!-- Space: deep navy, star-white, a warm planet orange. -->
@@ -83,6 +95,10 @@
         <item name="robotLimb">#FFB9C6E0</item>
         <item name="robotHand">#FF7FD1FF</item>
         <item name="robotFoot">#FFE0566B</item>
+        <!-- Scenery; see shared/tools/generate_theme_art.py -->
+        <item name="hangmanBackdrop">@drawable/theme_space_backdrop</item>
+        <item name="hangmanFrame">@drawable/theme_space_frame</item>
+        <item name="hangmanFrameInsets">@array/frame_insets_space</item>
     </style>
 
     <!-- KPop: stage-lit magenta and electric cyan on near-black. -->
@@ -108,6 +124,12 @@
         <item name="robotLimb">#FFD9B8E8</item>
         <item name="robotHand">#FF35E8E0</item>
         <item name="robotFoot">#FFFFD166</item>
+        <!-- Scenery; see shared/tools/generate_theme_art.py -->
+        <item name="hangmanFrame">@drawable/theme_kpop_frame</item>
+        <item name="hangmanFrameInsets">@array/frame_insets_kpop</item>
+        <item name="hangmanDecorLeft">@drawable/theme_kpop_decor_left</item>
+        <item name="hangmanDecorRight">@drawable/theme_kpop_decor_right</item>
+        <item name="hangmanDecorTop">@drawable/theme_kpop_decor_top</item>
     </style>
 
     <!-- Blue Dog: bright primary blue with a tan sidekick. -->
@@ -133,5 +155,11 @@
         <item name="robotLimb">#FF6E8CB0</item>
         <item name="robotHand">#FF1C6FD6</item>
         <item name="robotFoot">#FF14223A</item>
+        <!-- Scenery; see shared/tools/generate_theme_art.py -->
+        <item name="hangmanFrame">@drawable/theme_blue_dog_frame</item>
+        <item name="hangmanFrameInsets">@array/frame_insets_blue_dog</item>
+        <item name="hangmanDecorLeft">@drawable/theme_blue_dog_decor_left</item>
+        <item name="hangmanDecorRight">@drawable/theme_blue_dog_decor_right</item>
+        <item name="hangmanDecorTop">@drawable/theme_blue_dog_decor_top</item>
     </style>
 </resources>

@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 420" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bladeGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#E879F9" />
+      <stop offset="50%" stop-color="#38BDF8" />
+      <stop offset="100%" stop-color="#A855F7" />
+    </linearGradient>
+    <linearGradient id="violetHair" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#9333EA" />
+      <stop offset="65%" stop-color="#581C87" />
+      <stop offset="100%" stop-color="#2E1065" />
+    </linearGradient>
+    <radialGradient id="auraGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#E879F9" stop-opacity="0.45" />
+      <stop offset="100%" stop-color="#E879F9" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+
+  
+  <ellipse cx="165" cy="215" rx="115" ry="155" fill="url(#auraGlow)" />
+
+  <g stroke="#090D16" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke">
+    
+    <path d="M 132 82 C 92 125, 74 225, 98 358 C 105 376, 124 374, 126 352 C 114 245, 124 155, 146 105 Z" fill="url(#violetHair)" />
+    
+    <ellipse cx="96" cy="245" rx="12" ry="5" transform="rotate(14 96 245)" fill="#FACC15" />
+    <ellipse cx="102" cy="308" rx="11" ry="5" transform="rotate(10 102 308)" fill="#FACC15" />
+
+    
+    <g transform="translate(232, 205) rotate(26)">
+      <path d="M -8 -155 L 0 -184 L 8 -155 L 6 18 L -6 18 Z" fill="url(#bladeGrad)" />
+      <line x1="0" y1="-168" x2="0" y2="12" stroke="#FFFFFF" stroke-width="2.5" />
+      
+      <path d="M -26 18 Q 0 6 26 18 L 18 28 Q 0 20 -18 28 Z" fill="#FACC15" />
+      <rect x="-4.5" y="26" width="9" height="38" rx="3" fill="#18181B" />
+      <circle cx="0" cy="68" r="6.5" fill="#E879F9" />
+    </g>
+
+    
+    <path d="M 136 258 L 128 326 L 146 326 L 152 258 Z" fill="#FDE6D8" />
+    <path d="M 168 258 L 176 326 L 194 326 L 184 258 Z" fill="#FDE6D8" />
+    
+    <path d="M 125 304 L 148 304 L 152 386 L 114 386 Q 114 370 123 366 Z" fill="#18181B" />
+    <path d="M 174 304 L 197 304 L 206 386 L 168 386 L 172 366 Z" fill="#18181B" />
+    
+    <line x1="126" y1="316" x2="149" y2="316" stroke="#FACC15" stroke-width="3.5" />
+    <line x1="173" y1="316" x2="196" y2="316" stroke="#FACC15" stroke-width="3.5" />
+
+    
+    <path d="M 132 220 L 188 220 L 204 268 L 166 268 L 160 250 L 154 268 L 116 268 Z" fill="#1E1B4B" />
+    <path d="M 131 220 Q 160 232 189 220" fill="none" stroke="#FACC15" stroke-width="4.5" />
+
+    
+    <path d="M 134 156 L 186 156 L 190 220 L 130 220 Z" fill="#F8FAFC" />
+    
+    <path d="M 122 156 L 144 156 L 140 212 L 116 212 Z" fill="#312E81" />
+    <path d="M 176 156 L 198 156 L 204 212 L 180 212 Z" fill="#312E81" />
+    <path d="M 146 156 L 160 184 L 174 156" fill="none" stroke="#E879F9" stroke-width="3.5" />
+
+    
+    <path d="M 124 164 L 98 202 L 122 222" fill="none" stroke="#FDE6D8" stroke-width="11" />
+    <path d="M 124 164 L 98 202 L 122 222" fill="none" stroke="#090D16" stroke-width="3.6" />
+    <path d="M 196 164 L 222 204 L 216 228" fill="none" stroke="#FDE6D8" stroke-width="11" />
+    <path d="M 196 164 L 222 204 L 216 228" fill="none" stroke="#090D16" stroke-width="3.6" />
+
+    
+    <path d="M 124 92 C 124 64, 196 64, 196 92 C 196 118, 178 144, 160 148 C 142 144, 124 118, 124 92 Z" fill="#FDE6D8" />
+
+    
+    <g>
+      <path d="M 132 106 Q 142 98 152 106 Q 142 115 132 106 Z" fill="#1E1B4B" />
+      <circle cx="140" cy="105" r="2.2" fill="#FFFFFF" stroke="none" />
+      <path d="M 168 106 Q 178 98 188 106 Q 178 115 168 106 Z" fill="#1E1B4B" />
+      <circle cx="176" cy="105" r="2.2" fill="#FFFFFF" stroke="none" />
+      
+      <path d="M 130 95 L 152 99" stroke-width="2.8" />
+      <path d="M 190 95 L 168 99" stroke-width="2.8" />
+      <path d="M 152 130 Q 160 135 168 128" fill="none" stroke="#E11D48" stroke-width="2.8" />
+    </g>
+
+    
+    <path d="M 118 118 C 114 62, 206 62, 202 118 L 192 142 C 190 106, 178 96, 166 104 L 156 88 L 144 106 C 132 98, 124 112, 122 142 Z" fill="url(#violetHair)" />
+  </g>
+</svg>

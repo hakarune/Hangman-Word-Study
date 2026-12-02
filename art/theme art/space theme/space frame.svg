@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="100%" height="100%">
+  <defs>
+    
+    <linearGradient id="spaceBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0B1026" />
+      <stop offset="50%" stop-color="#1B1A46" />
+      <stop offset="100%" stop-color="#2D1548" />
+    </linearGradient>
+
+    
+    <radialGradient id="nebulaMagenta" cx="20%" cy="80%" r="55%">
+      <stop offset="0%" stop-color="#C04CFD" stop-opacity="0.45" />
+      <stop offset="100%" stop-color="#C04CFD" stop-opacity="0" />
+    </radialGradient>
+
+    <radialGradient id="nebulaCyan" cx="85%" cy="18%" r="50%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.35" />
+      <stop offset="100%" stop-color="#38BDF8" stop-opacity="0" />
+    </radialGradient>
+
+    <clipPath id="outerFrameClip">
+      <rect x="14" y="14" width="372" height="372" rx="34" ry="34" />
+    </clipPath>
+  </defs>
+
+  
+  <g clip-path="url(#outerFrameClip)">
+    <rect x="14" y="14" width="372" height="372" fill="url(#spaceBg)" />
+    <rect x="14" y="14" width="372" height="372" fill="url(#nebulaMagenta)" />
+    <rect x="14" y="14" width="372" height="372" fill="url(#nebulaCyan)" />
+
+    
+    <g stroke="#93C5FD" stroke-width="2" stroke-linecap="round" opacity="0.55" vector-effect="non-scaling-stroke">
+      <line x1="95" y1="30" x2="145" y2="42" />
+      <line x1="145" y1="42" x2="185" y2="26" />
+      <line x1="230" y1="368" x2="275" y2="355" />
+      <line x1="275" y1="355" x2="315" y2="372" />
+    </g>
+
+    
+    <g fill="#FFFFFF" stroke="none">
+      <circle cx="32" cy="115" r="2.5" opacity="0.9" />
+      <circle cx="44" cy="240" r="2" opacity="0.75" />
+      <circle cx="28" cy="310" r="3" opacity="0.85" />
+      <circle cx="95" cy="30" r="2.5" />
+      <circle cx="145" cy="42" r="2" />
+      <circle cx="185" cy="26" r="2.5" />
+      <circle cx="220" cy="38" r="2" opacity="0.8" />
+      <circle cx="368" cy="145" r="2.5" opacity="0.85" />
+      <circle cx="358" cy="275" r="2" opacity="0.7" />
+      <circle cx="372" cy="325" r="3" opacity="0.9" />
+      <circle cx="135" cy="368" r="2.5" opacity="0.8" />
+      <circle cx="230" cy="368" r="2.5" />
+      <circle cx="275" cy="355" r="2" />
+      <circle cx="315" cy="372" r="2.5" />
+    </g>
+
+    
+    <g fill="#FEF08A" stroke="none">
+      <path d="M 38 175 Q 38 175 41 166 Q 44 175 44 175 Q 53 175 53 175 Q 44 175 44 175 Q 41 184 41 184 Q 38 175 38 175 Q 29 175 29 175 Z" />
+      <path d="M 356 205 L 359 197 L 362 205 L 370 208 L 362 211 L 359 219 L 356 211 L 348 208 Z" fill="#BAE6FD" />
+    </g>
+
+    
+    <g transform="translate(46, 46) rotate(-24)">
+      <circle cx="0" cy="0" r="18" fill="#F59E0B" stroke="#1E1B4B" stroke-width="3" vector-effect="non-scaling-stroke" />
+      <path d="M -16 -5 Q 0 2 16 -5" fill="none" stroke="#D97706" stroke-width="3" vector-effect="non-scaling-stroke" />
+      <ellipse cx="0" cy="1" rx="30" ry="7.5" fill="none" stroke="#FDE68A" stroke-width="3.5" vector-effect="non-scaling-stroke" />
+    </g>
+
+    
+    <g transform="translate(352, 352) rotate(22)">
+      <path d="M -8 -18 A 18 18 0 1 0 14 12 A 14 14 0 1 1 -8 -18 Z" fill="#F8FAFC" stroke="#1E1B4B" stroke-width="2.5" vector-effect="non-scaling-stroke" />
+    </g>
+  </g>
+
+  
+  <rect x="14" y="14" width="372" height="372" rx="34" ry="34" fill="none" stroke="#6366F1" stroke-width="4" vector-effect="non-scaling-stroke" />
+
+  
+  <rect x="58" y="58" width="284" height="284" rx="20" ry="20" fill="#FFFFFF" stroke="#A5B4FC" stroke-width="4" vector-effect="non-scaling-stroke" />
+</svg>

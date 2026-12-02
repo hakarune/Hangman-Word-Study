@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 420" width="100%" height="100%">
+  <defs>
+    <linearGradient id="cyanAura" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#22D3EE" stop-opacity="0.35" />
+      <stop offset="100%" stop-color="#22D3EE" stop-opacity="0" />
+    </linearGradient>
+    <linearGradient id="darkIndigoHair" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#312E81" />
+      <stop offset="100%" stop-color="#0F172A" />
+    </linearGradient>
+  </defs>
+
+  <ellipse cx="160" cy="215" rx="110" ry="150" fill="url(#cyanAura)" />
+
+  <g stroke="#090D16" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke">
+    
+    <path d="M 92 220 C 52 195, 48 135, 86 105 C 74 142, 80 182, 102 206 Z" fill="#67E8F9" />
+    <path d="M 228 220 C 268 195, 272 135, 234 105 C 246 142, 240 182, 218 206 Z" fill="#67E8F9" />
+
+    
+    <path d="M 137 256 L 128 328 L 146 328 L 152 256 Z" fill="#FDE6D8" />
+    <path d="M 168 256 L 174 328 L 192 328 L 183 256 Z" fill="#FDE6D8" />
+    <path d="M 125 308 L 148 308 L 153 386 L 114 386 Z" fill="#111827" />
+    <path d="M 172 308 L 195 308 L 206 386 L 167 386 Z" fill="#111827" />
+    <line x1="126" y1="322" x2="149" y2="322" stroke="#22D3EE" stroke-width="3.5" />
+    <line x1="173" y1="322" x2="196" y2="322" stroke="#22D3EE" stroke-width="3.5" />
+
+    
+    <path d="M 132 218 L 188 218 L 196 264 L 124 264 Z" fill="#111827" />
+    <path d="M 148 218 L 136 276 M 172 218 L 188 282" fill="none" stroke="#F8FAFC" stroke-width="5" />
+    <path d="M 134 156 L 186 156 L 190 218 L 130 218 Z" fill="#1E293B" />
+    <polygon points="160,162 172,186 160,210 148,186" fill="#22D3EE" />
+
+    
+    <path d="M 126 164 L 94 198 L 102 214" fill="none" stroke="#FDE6D8" stroke-width="11" />
+    <path d="M 126 164 L 94 198 L 102 214" fill="none" stroke="#090D16" stroke-width="3.6" />
+    <path d="M 194 164 L 226 198 L 218 214" fill="none" stroke="#FDE6D8" stroke-width="11" />
+    <path d="M 194 164 L 226 198 L 218 214" fill="none" stroke="#090D16" stroke-width="3.6" />
+
+    
+    <path d="M 124 92 C 124 64, 196 64, 196 92 C 196 118, 178 144, 160 148 C 142 144, 124 118, 124 92 Z" fill="#FDE6D8" />
+
+    
+    <path d="M 132 107 Q 142 99 152 107 Q 142 114 132 107 Z" fill="#0F172A" />
+    <circle cx="140" cy="106" r="2.2" fill="#67E8F9" stroke="none" />
+    <path d="M 168 107 Q 178 99 188 107 Q 178 114 168 107 Z" fill="#0F172A" />
+    <circle cx="176" cy="106" r="2.2" fill="#67E8F9" stroke="none" />
+    <path d="M 152 130 Q 160 133 168 130" fill="none" stroke="#BE123C" stroke-width="2.6" />
+
+    
+    <path d="M 114 136 C 110 62, 210 62, 206 136 L 190 152 L 188 104 L 166 102 L 156 90 L 144 102 L 132 104 L 130 152 Z" fill="url(#darkIndigoHair)" />
+  </g>
+</svg>
