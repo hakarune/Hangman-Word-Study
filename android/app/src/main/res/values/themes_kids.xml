@@ -16,7 +16,7 @@
         <!-- Header text is chosen from the header colour, not the
              theme's overall lightness: several themes pair a dark bar
              with a light page or the reverse. -->
-        <item name="actionBarTheme">@style/ThemeOverlay.AppCompat.Light.ActionBar</item>
+        <item name="actionBarTheme">@style/ThemeOverlay.AppCompat.Light</item>
         <item name="colorPrimaryDark">#FF8F5B1B</item>
         <item name="colorAccent">#FF2E7D4F</item>
         <item name="android:colorBackground">#FFFFF6E2</item>
@@ -66,7 +66,7 @@
         <!-- Header text is chosen from the header colour, not the
              theme's overall lightness: several themes pair a dark bar
              with a light page or the reverse. -->
-        <item name="actionBarTheme">@style/ThemeOverlay.AppCompat.Light.ActionBar</item>
+        <item name="actionBarTheme">@style/ThemeOverlay.AppCompat.Light</item>
         <item name="colorPrimaryDark">#FF05070F</item>
         <item name="colorAccent">#FFFFB03A</item>
         <item name="android:colorBackground">#FF0B1026</item>
