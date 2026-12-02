@@ -2,6 +2,7 @@
 // Copyright (C) 2026 hakarune
 package io.github.hakarune.hangman;
 
+import android.annotation.SuppressLint;
 import android.content.Context;
 import android.content.res.TypedArray;
 import android.graphics.drawable.Drawable;
@@ -155,6 +156,11 @@ public class RobotView extends FrameLayout {
      * <p>Every piece is optional and independent: a theme can set a frame and no
      * decorations, decorations and no frame, or nothing at all.
      */
+    // TypedArray.getFloat annotates its index as @StyleableRes, because a TypedArray
+    // almost always comes from obtainStyledAttributes. This one comes from
+    // obtainTypedArray, where the index is an ordinary position in the array, so
+    // lint's complaint that 0..3 are not styleable ids does not apply.
+    @SuppressLint("ResourceType")
     private void addScenery(Context context) {
         TypedArray a = context.obtainStyledAttributes(R.styleable.HangmanScene);
         try {
