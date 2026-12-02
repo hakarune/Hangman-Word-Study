@@ -68,9 +68,17 @@ public class RobotView extends FrameLayout {
             3, 3, 4, 4,         // hands, feet
             0, 0, 0, 0, 0, 0,   // face and ears follow the head
     };
-    private static final int[] SLOT_ATTRS = {
-            R.attr.robotHead, R.attr.robotBody, R.attr.robotLimb,
-            R.attr.robotHand, R.attr.robotFoot,
+    /**
+     * Palette slot to its index within {@code R.styleable.RobotPalette}. The
+     * generated indices are alphabetical, not declaration order, so they are looked
+     * up by name rather than assumed.
+     */
+    private static final int[] SLOT_INDEX = {
+            R.styleable.RobotPalette_robotHead,
+            R.styleable.RobotPalette_robotBody,
+            R.styleable.RobotPalette_robotLimb,
+            R.styleable.RobotPalette_robotHand,
+            R.styleable.RobotPalette_robotFoot,
     };
 
     private final ImageView[] layers = new ImageView[PARTS.length];
@@ -136,11 +144,11 @@ public class RobotView extends FrameLayout {
     /** The theme's robot colours, falling back to the ink colour for any it omits. */
     private static int[] palette(Context context) {
         int ink = inkColour(context);
-        int[] out = new int[SLOT_ATTRS.length];
-        TypedArray a = context.obtainStyledAttributes(SLOT_ATTRS);
+        int[] out = new int[SLOT_INDEX.length];
+        TypedArray a = context.obtainStyledAttributes(R.styleable.RobotPalette);
         try {
-            for (int i = 0; i < SLOT_ATTRS.length; i++) {
-                out[i] = a.getColor(i, ink);
+            for (int i = 0; i < SLOT_INDEX.length; i++) {
+                out[i] = a.getColor(SLOT_INDEX[i], ink);
             }
         } finally {
             a.recycle();

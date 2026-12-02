@@ -19,4 +19,15 @@
     <attr name="robotLimb" format="color" />
     <attr name="robotHand" format="color" />
     <attr name="robotFoot" format="color" />
+
+    <!-- Declared so the palette can be read with obtainStyledAttributes. A loose
+         int[] works at runtime but lint rejects it, and the generated index
+         constants are safer anyway: they do not depend on declaration order. -->
+    <declare-styleable name="RobotPalette">
+        <attr name="robotHead" />
+        <attr name="robotBody" />
+        <attr name="robotLimb" />
+        <attr name="robotHand" />
+        <attr name="robotFoot" />
+    </declare-styleable>
 </resources>
