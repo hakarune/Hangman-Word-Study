@@ -29,6 +29,7 @@ public final class Prefs {
     public static final String KEY_LIMIT_LENGTH = "pref_limit_length";
     public static final String KEY_MAX_LENGTH = "pref_max_length";
     public static final String KEY_EINK = "pref_eink";
+    public static final String KEY_THEME = "pref_theme";
     public static final String KEY_GUESS_TIER = "pref_guess_tier";
 
     /** Sentinel meaning "whatever the chosen word list suggests". */
@@ -154,6 +155,11 @@ public final class Prefs {
         return get(context).getBoolean("pref_tts", !isLikelyEinkDevice());
     }
 
+    /** True when the active theme is one of the e-ink ones. */
+    public static boolean einkTheme(Context context) {
+        return Themes.active(context).isEink();
+    }
+
     /** Read automatically at each turn, rather than only when asked. */
     public static boolean ttsAuto(Context context) {
         return ttsEnabled(context) && get(context).getBoolean("pref_tts_auto", false);
@@ -186,6 +192,12 @@ public final class Prefs {
             return false;
         }
         return tier == GuessTier.CLASSIC;
+    }
+
+    /** The chosen theme id, or null when the user has never picked one. */
+    @Nullable
+    public static String themeId(Context context) {
+        return get(context).getString(KEY_THEME, null);
     }
 
     public static boolean einkEnabled(Context context) {

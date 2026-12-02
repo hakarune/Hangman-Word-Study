@@ -26,7 +26,7 @@ public class SettingsActivity extends AppCompatActivity {
 
     @Override
     protected void onCreate(@Nullable Bundle savedInstanceState) {
-        setTheme(Prefs.einkEnabled(this) ? R.style.Theme_HangmanEink : R.style.Theme_Hangman);
+        setTheme(Themes.activeStyle(this));
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_settings);
         SystemInsets.pad(findViewById(R.id.settings_container));

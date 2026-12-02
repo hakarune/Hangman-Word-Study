@@ -104,10 +104,12 @@
             app:entryValues="@array/gallows_values"
             app:useSimpleSummaryProvider="true" />
 
-        <SwitchPreferenceCompat
-            app:key="pref_eink"
-            app:title="@string/action_eink"
-            app:summary="@string/settings_eink_summary" />
+        <ListPreference
+            app:key="pref_theme"
+            app:title="@string/settings_theme"
+            app:entries="@array/theme_entries"
+            app:entryValues="@array/theme_values"
+            app:useSimpleSummaryProvider="true" />
     </PreferenceCategory>
 
 </PreferenceScreen>

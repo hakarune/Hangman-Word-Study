@@ -46,6 +46,15 @@ rather than part of the app.
 
 A copy of the Apache License 2.0 is at <https://www.apache.org/licenses/LICENSE-2.0>.
 
+## Fonts
+
+Bundled in the app, all under the SIL Open Font License 1.1:
+
+- **Comic Neue** — Copyright The Comic Neue Project Authors
+- **Patrick Hand** — Copyright Patrick Wagesreiter
+- **Finger Paint** — Copyright Ralph du Carrois
+- **Gloria Hallelujah** — Copyright Kimberly Geswein
+
 ## Artwork
 
 All artwork is original to this project. `art/new icon/` holds the launcher logo and

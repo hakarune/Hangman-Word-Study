@@ -11,4 +11,10 @@
     <color name="key_stroke">#9FB3C8</color>
     <color name="key_text">#ECECEC</color>
     <color name="key_text_disabled">#6B6B6B</color>
+
+    <color name="robot_head">#5FB8FF</color>
+    <color name="robot_body">#FF6A52</color>
+    <color name="robot_limb">#B6BEC7</color>
+    <color name="robot_hand">#5FB8FF</color>
+    <color name="robot_foot">#3FD166</color>
 </resources>

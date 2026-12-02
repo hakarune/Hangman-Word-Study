@@ -65,7 +65,7 @@ public class MainActivity extends AppCompatActivity {
     /** Guards the end-of-round reading, which render() can reach more than once. */
     private boolean spokenResult;
 
-    private boolean einkMode;
+    private Themes appliedTheme;
     @Nullable private Speech speech;
     private Button speakButton;
     /** The settings the loaded bank reflects, so onResume can spot a change. */
@@ -75,7 +75,7 @@ public class MainActivity extends AppCompatActivity {
 
     @Override
     protected void onCreate(@Nullable Bundle savedInstanceState) {
-        einkMode = Prefs.einkEnabled(this);
+        appliedTheme = Themes.active(this);
         setTheme(einkMode ? R.style.Theme_HangmanEink : R.style.Theme_Hangman);
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
@@ -131,7 +131,9 @@ public class MainActivity extends AppCompatActivity {
     @Override
     protected void onResume() {
         super.onResume();
-        if (einkMode != Prefs.einkEnabled(this)) {
+        if (appliedTheme != Themes.active(this)) {
+            // A theme change rebuilds every view, so the activity restarts rather
+            // than trying to repaint a tree that was inflated against the old one.
             recreate();
             return;
         }

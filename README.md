@@ -54,7 +54,8 @@ No ads, no analytics, no trackers, no network access at runtime.
   on e-paper alike.
 - **E-ink mode** — pure black and white, no animations. Enabled by default on
   recognised e-ink hardware, and available everywhere.
-- **Dark mode**, following the system setting.
+- **Ten themes** — Material light and dark, two for e-ink, and five playful ones,
+  each with its own palette, typeface and robot colours.
 - English and Brazilian Portuguese.
 
 ## Installing
@@ -197,11 +198,39 @@ the app stays quiet rather than reading it wrong.
 Speech is off by default on e-ink readers, which rarely have a usable speaker, and the
 option disables itself entirely when no text-to-speech engine is installed.
 
+## Themes
+
+**Settings → Theme** offers ten:
+
+| | |
+| --- | --- |
+| Follow the system | light or dark, as the device says |
+| Material Light / Material Dark | pick one and stay there |
+| E-ink — black and white | pure monochrome, animations off |
+| E-ink — colour (Kaleido) | for colour e-paper; see below |
+| Zoo, Panda, Space, KPop, Blue Dog | playful palettes and handwriting fonts |
+
+A theme is a palette, a typeface and a set of robot colours — nothing more. The robot
+is tinted a part at a time from the theme's own attributes, so a new theme is a block
+of colours in `themes_kids.xml` and one line in `Themes.java`, with no new artwork.
+That is also why e-ink can collapse the whole figure to black without a separate set
+of drawings.
+
+The colour e-ink palette is deliberately blunt. Kaleido-style panels put a colour
+filter over a greyscale display, which eats most of the saturation and brightness, so
+only strong dark hues survive. It will look heavy-handed on an LCD and correct on the
+hardware it is for.
+
+Fonts are [Comic Neue](https://github.com/crozynski/comicneue), Patrick Hand, Finger
+Paint and Gloria Hallelujah, all SIL Open Font License.
+
 ## E-ink readers
 
-**Menu → Settings → E-ink mode** switches to pure black-on-white with animations off,
-which is what e-paper renders well. It is enabled by default on recognised e-ink devices
-(Onyx/Boox, Tolino, PocketBook, Nook and others) and can be switched on anywhere.
+Two themes target e-paper: **E-ink — black and white**, and **E-ink — colour** for
+Kaleido-style panels. Both switch animations off and use serif type, which e-ink
+renders better than thin sans curves. Recognised e-ink hardware (Onyx/Boox, Tolino,
+PocketBook, Nook and others) gets the black-and-white theme by default, and any device
+can select either.
 
 Boox and PocketBook devices run Android, so this APK installs on them directly.
 

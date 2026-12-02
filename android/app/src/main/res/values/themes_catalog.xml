@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  The themes the picker offers.
+
+  Each one is a palette plus a typeface plus a robot colour scheme. The robot is
+  tinted per part from robotHead/Body/Limb/Hand/Foot, so a new theme is a block of
+  colours here rather than a new set of drawings. A theme that sets no robot colours
+  gets a single-colour figure in the ink colour, which is what the e-ink themes want.
+-->
+<resources>
+
+    <!-- Follows the system light/dark setting. The default. -->
+    <style name="Theme.Hangman.System" parent="Theme.Hangman">
+        <item name="robotHead">@color/robot_head</item>
+        <item name="robotBody">@color/robot_body</item>
+        <item name="robotLimb">@color/robot_limb</item>
+        <item name="robotHand">@color/robot_hand</item>
+        <item name="robotFoot">@color/robot_foot</item>
+    </style>
+
+    <style name="Theme.Hangman.MaterialLight" parent="Theme.AppCompat.Light">
+        <item name="colorPrimary">@color/primary</item>
+        <item name="colorPrimaryDark">@color/primary_dark</item>
+        <item name="colorAccent">@color/accent</item>
+        <item name="android:colorBackground">#FFFFFBF5</item>
+        <item name="android:textColorPrimary">#FF1A1A1A</item>
+        <item name="hangmanInk">#FF1A1A1A</item>
+        <item name="hangmanKeyFill">#FFFFFFFF</item>
+        <item name="hangmanKeyFillDisabled">#FFE4E0D8</item>
+        <item name="hangmanKeyStroke">#FF4A5B6A</item>
+        <item name="hangmanKeyText">#FF1A1A1A</item>
+        <item name="hangmanKeyTextUsed">#FF9A958B</item>
+        <item name="robotHead">#FF25A1FB</item>
+        <item name="robotBody">#FFF94127</item>
+        <item name="robotLimb">#FF8A939C</item>
+        <item name="robotHand">#FF25A1FB</item>
+        <item name="robotFoot">#FF11B13A</item>
+    </style>
+
+    <style name="Theme.Hangman.MaterialDark" parent="Theme.AppCompat">
+        <item name="colorPrimary">#FF9FB3C8</item>
+        <item name="colorPrimaryDark">#FF0B0B0B</item>
+        <item name="colorAccent">#FFE08E76</item>
+        <item name="android:colorBackground">#FF121212</item>
+        <item name="android:textColorPrimary">#FFECECEC</item>
+        <item name="hangmanInk">#FFECECEC</item>
+        <item name="hangmanKeyFill">#FF1E1E1E</item>
+        <item name="hangmanKeyFillDisabled">#FF2A2A2A</item>
+        <item name="hangmanKeyStroke">#FF9FB3C8</item>
+        <item name="hangmanKeyText">#FFECECEC</item>
+        <item name="hangmanKeyTextUsed">#FF6B6B6B</item>
+        <item name="robotHead">#FF5FB8FF</item>
+        <item name="robotBody">#FFFF6A52</item>
+        <item name="robotLimb">#FFB6BEC7</item>
+        <item name="robotHand">#FF5FB8FF</item>
+        <item name="robotFoot">#FF3FD166</item>
+    </style>
+
+    <!--
+      Colour e-ink (Kaleido and similar) puts a colour filter over a greyscale panel,
+      which eats roughly two thirds of the saturation and most of the brightness. Only
+      strong, dark, well-separated hues survive it, so this palette is deliberately
+      blunt rather than pretty on an LCD. Serif type, because e-ink renders stems
+      better than it renders thin sans curves.
+    -->
+    <style name="Theme.Hangman.EinkColour" parent="Theme.AppCompat.Light">
+        <item name="colorPrimary">#FFFFFFFF</item>
+        <item name="colorPrimaryDark">#FF000000</item>
+        <item name="colorAccent">#FF000000</item>
+        <item name="android:colorBackground">#FFFFFFFF</item>
+        <item name="android:textColorPrimary">#FF000000</item>
+        <item name="android:fontFamily">serif</item>
+        <item name="hangmanInk">#FF000000</item>
+        <item name="hangmanKeyFill">#FFFFFFFF</item>
+        <item name="hangmanKeyFillDisabled">#FF000000</item>
+        <item name="hangmanKeyStroke">#FF000000</item>
+        <item name="hangmanKeyText">#FF000000</item>
+        <item name="hangmanKeyTextUsed">#FFFFFFFF</item>
+        <item name="android:windowAnimationStyle">@null</item>
+        <item name="robotHead">#FF0033AA</item>
+        <item name="robotBody">#FFAA0000</item>
+        <item name="robotLimb">#FF000000</item>
+        <item name="robotHand">#FF0033AA</item>
+        <item name="robotFoot">#FF006600</item>
+    </style>
+</resources>

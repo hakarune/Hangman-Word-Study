@@ -55,6 +55,24 @@ public class RobotView extends FrameLayout {
     private static final float GALLOWS_DX = 100f / 425f;
     private static final float GALLOWS_DY = 96f / 900f;
 
+    /**
+     * Which palette slot each part takes, indexed alongside {@link #PARTS}.
+     *
+     * <p>Tinting per part rather than shipping one coloured drawing means a theme can
+     * recolour the whole character without any new artwork, and e-ink can collapse
+     * the lot to black. The alternative - one pre-coloured set of files - would fix
+     * the robot to a single look and need a second set for every theme.
+     */
+    private static final int[] SLOT = {
+            0, 1, 2, 2, 2, 2,   // head, body, arms, legs
+            3, 3, 4, 4,         // hands, feet
+            0, 0, 0, 0, 0, 0,   // face and ears follow the head
+    };
+    private static final int[] SLOT_ATTRS = {
+            R.attr.robotHead, R.attr.robotBody, R.attr.robotLimb,
+            R.attr.robotHand, R.attr.robotFoot,
+    };
+
     private final ImageView[] layers = new ImageView[PARTS.length];
     private final FrameLayout figure;
     private final ImageView gallows;
@@ -69,14 +87,15 @@ public class RobotView extends FrameLayout {
 
     public RobotView(@NonNull Context context, @Nullable AttributeSet attrs) {
         super(context, attrs);
-        int ink = inkColour(context);
+        int[] palette = palette(context);
+        int ink = palette[0];
 
         // The gallows is not part of the figure, so it sits outside the group that
         // gets scaled down when the figure has to fit inside it.
         gallows = new ImageView(context);
         gallows.setImageResource(R.drawable.gallows);
         gallows.setScaleType(ImageView.ScaleType.FIT_CENTER);
-        gallows.setColorFilter(ink);
+        gallows.setColorFilter(inkColour(context));
         gallows.setVisibility(GONE);
         gallows.setImportantForAccessibility(IMPORTANT_FOR_ACCESSIBILITY_NO);
         addView(gallows, new LayoutParams(LayoutParams.MATCH_PARENT, LayoutParams.MATCH_PARENT));
@@ -85,11 +104,11 @@ public class RobotView extends FrameLayout {
         addView(figure, new LayoutParams(LayoutParams.MATCH_PARENT, LayoutParams.MATCH_PARENT));
 
         for (int i = 0; i < PARTS.length; i++) {
-            layers[i] = addLayer(PARTS[i], ink);
+            layers[i] = addLayer(PARTS[i], palette[SLOT[i]]);
         }
-        deadEyeL = addLayer(R.drawable.robot_eye_dead_l, ink);
-        deadEyeR = addLayer(R.drawable.robot_eye_dead_r, ink);
-        frown = addLayer(R.drawable.robot_mouth_frown, ink);
+        deadEyeL = addLayer(R.drawable.robot_eye_dead_l, palette[0]);
+        deadEyeR = addLayer(R.drawable.robot_eye_dead_r, palette[0]);
+        frown = addLayer(R.drawable.robot_mouth_frown, palette[0]);
         setContentDescription(context.getString(R.string.robot_description));
     }
 
@@ -112,6 +131,21 @@ public class RobotView extends FrameLayout {
         } finally {
             a.recycle();
         }
+    }
+
+    /** The theme's robot colours, falling back to the ink colour for any it omits. */
+    private static int[] palette(Context context) {
+        int ink = inkColour(context);
+        int[] out = new int[SLOT_ATTRS.length];
+        TypedArray a = context.obtainStyledAttributes(SLOT_ATTRS);
+        try {
+            for (int i = 0; i < SLOT_ATTRS.length; i++) {
+                out[i] = a.getColor(i, ink);
+            }
+        } finally {
+            a.recycle();
+        }
+        return out;
     }
 
     /** Shows the first {@code count} parts and hides the rest. */
@@ -175,13 +209,13 @@ public class RobotView extends FrameLayout {
 
     /** Re-reads the theme colour; call after the theme changes. */
     public void refreshTint() {
-        int ink = inkColour(getContext());
-        gallows.setColorFilter(ink);
-        for (int i = 0; i < figure.getChildCount(); i++) {
-            View child = figure.getChildAt(i);
-            if (child instanceof ImageView) {
-                ((ImageView) child).setColorFilter(ink);
-            }
+        int[] palette = palette(getContext());
+        gallows.setColorFilter(inkColour(getContext()));
+        for (int i = 0; i < layers.length; i++) {
+            layers[i].setColorFilter(palette[SLOT[i]]);
         }
+        deadEyeL.setColorFilter(palette[0]);
+        deadEyeR.setColorFilter(palette[0]);
+        frown.setColorFilter(palette[0]);
     }
 }

@@ -172,4 +172,40 @@
     <string name="card_progress">%1$d of %2$d</string>
     <string name="card_no_back">(no definition)</string>
     <string name="flashcards_empty">No words in the selected lists.</string>
+    <string name="settings_theme">Theme</string>
+    <string name="theme_system">Follow the system</string>
+    <string name="theme_light">Material Light</string>
+    <string name="theme_dark">Material Dark</string>
+    <string name="theme_eink">E-ink — black and white</string>
+    <string name="theme_eink_colour">E-ink — colour (Kaleido)</string>
+    <string name="theme_zoo">Zoo</string>
+    <string name="theme_panda">Panda</string>
+    <string name="theme_space">Space</string>
+    <string name="theme_kpop">KPop</string>
+    <string name="theme_blue_dog">Blue Dog</string>
+
+    <string-array name="theme_entries">
+        <item>@string/theme_system</item>
+        <item>@string/theme_light</item>
+        <item>@string/theme_dark</item>
+        <item>@string/theme_eink</item>
+        <item>@string/theme_eink_colour</item>
+        <item>@string/theme_zoo</item>
+        <item>@string/theme_panda</item>
+        <item>@string/theme_space</item>
+        <item>@string/theme_kpop</item>
+        <item>@string/theme_blue_dog</item>
+    </string-array>
+    <string-array name="theme_values">
+        <item>system</item>
+        <item>light</item>
+        <item>dark</item>
+        <item>eink</item>
+        <item>eink_colour</item>
+        <item>zoo</item>
+        <item>panda</item>
+        <item>space</item>
+        <item>kpop</item>
+        <item>blue_dog</item>
+    </string-array>
 </resources>

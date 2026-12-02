@@ -13,4 +13,11 @@
     <color name="key_stroke">#4A5B6A</color>
     <color name="key_text">#1A1A1A</color>
     <color name="key_text_disabled">#9A958B</color>
+
+    <!-- Robot palette for the default theme. values-night overrides them. -->
+    <color name="robot_head">#25A1FB</color>
+    <color name="robot_body">#F94127</color>
+    <color name="robot_limb">#8A939C</color>
+    <color name="robot_hand">#25A1FB</color>
+    <color name="robot_foot">#11B13A</color>
 </resources>

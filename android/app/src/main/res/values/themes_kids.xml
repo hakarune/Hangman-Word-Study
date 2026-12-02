@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Playful themes. Each is a palette and a typeface; none needs new artwork, because
+  the robot is tinted per part from the colours below.
+
+  The names are generic on purpose. "Blue Dog" and "KPop" describe a look, not a
+  property: these are original palettes in a broadly similar spirit, which is a very
+  different thing from assets derived from someone else's characters. If drop-in art
+  packs arrive later, the same attributes drive them.
+-->
+<resources>
+
+    <!-- Zoo: warm savannah colours, rounded handwriting. -->
+    <style name="Theme.Hangman.Zoo" parent="Theme.AppCompat.Light">
+        <item name="colorPrimary">#FFE8A33D</item>
+        <item name="colorPrimaryDark">#FF8F5B1B</item>
+        <item name="colorAccent">#FF2E7D4F</item>
+        <item name="android:colorBackground">#FFFFF6E2</item>
+        <item name="android:textColorPrimary">#FF3E2A12</item>
+        <item name="android:fontFamily">@font/patrick_hand</item>
+        <item name="hangmanInk">#FF3E2A12</item>
+        <item name="hangmanKeyFill">#FFFFFFFF</item>
+        <item name="hangmanKeyFillDisabled">#FFE8D5AE</item>
+        <item name="hangmanKeyStroke">#FF8F5B1B</item>
+        <item name="hangmanKeyText">#FF3E2A12</item>
+        <item name="hangmanKeyTextUsed">#FF9C8A6A</item>
+        <item name="robotHead">#FFE8A33D</item>
+        <item name="robotBody">#FF2E7D4F</item>
+        <item name="robotLimb">#FF8F5B1B</item>
+        <item name="robotHand">#FFE8A33D</item>
+        <item name="robotFoot">#FF6B4423</item>
+    </style>
+
+    <!-- Panda: black, white and one green. Reads well on e-ink too. -->
+    <style name="Theme.Hangman.Panda" parent="Theme.AppCompat.Light">
+        <item name="colorPrimary">#FF2B2B2B</item>
+        <item name="colorPrimaryDark">#FF000000</item>
+        <item name="colorAccent">#FF4C9A2A</item>
+        <item name="android:colorBackground">#FFFAFAF7</item>
+        <item name="android:textColorPrimary">#FF1C1C1C</item>
+        <item name="android:fontFamily">@font/comic_neue</item>
+        <item name="hangmanInk">#FF1C1C1C</item>
+        <item name="hangmanKeyFill">#FFFFFFFF</item>
+        <item name="hangmanKeyFillDisabled">#FF1C1C1C</item>
+        <item name="hangmanKeyStroke">#FF1C1C1C</item>
+        <item name="hangmanKeyText">#FF1C1C1C</item>
+        <item name="hangmanKeyTextUsed">#FFFFFFFF</item>
+        <item name="robotHead">#FF1C1C1C</item>
+        <item name="robotBody">#FF4C9A2A</item>
+        <item name="robotLimb">#FF6E6E6E</item>
+        <item name="robotHand">#FF1C1C1C</item>
+        <item name="robotFoot">#FF1C1C1C</item>
+    </style>
+
+    <!-- Space: deep navy, star-white, a warm planet orange. -->
+    <style name="Theme.Hangman.Space" parent="Theme.AppCompat">
+        <item name="colorPrimary">#FF7FD1FF</item>
+        <item name="colorPrimaryDark">#FF05070F</item>
+        <item name="colorAccent">#FFFFB03A</item>
+        <item name="android:colorBackground">#FF0B1026</item>
+        <item name="android:textColorPrimary">#FFEAF2FF</item>
+        <item name="android:fontFamily">@font/comic_neue</item>
+        <item name="hangmanInk">#FFEAF2FF</item>
+        <item name="hangmanKeyFill">#FF162043</item>
+        <item name="hangmanKeyFillDisabled">#FF2B3A5E</item>
+        <item name="hangmanKeyStroke">#FF7FD1FF</item>
+        <item name="hangmanKeyText">#FFEAF2FF</item>
+        <item name="hangmanKeyTextUsed">#FF7F8CA8</item>
+        <item name="robotHead">#FF7FD1FF</item>
+        <item name="robotBody">#FFFFB03A</item>
+        <item name="robotLimb">#FFB9C6E0</item>
+        <item name="robotHand">#FF7FD1FF</item>
+        <item name="robotFoot">#FFE0566B</item>
+    </style>
+
+    <!-- KPop: stage-lit magenta and electric cyan on near-black. -->
+    <style name="Theme.Hangman.KPop" parent="Theme.AppCompat">
+        <item name="colorPrimary">#FFFF4FA3</item>
+        <item name="colorPrimaryDark">#FF120014</item>
+        <item name="colorAccent">#FF35E8E0</item>
+        <item name="android:colorBackground">#FF16021C</item>
+        <item name="android:textColorPrimary">#FFFFEAF6</item>
+        <item name="android:fontFamily">@font/gloria</item>
+        <item name="hangmanInk">#FFFFEAF6</item>
+        <item name="hangmanKeyFill">#FF2A0A33</item>
+        <item name="hangmanKeyFillDisabled">#FFFF4FA3</item>
+        <item name="hangmanKeyStroke">#FFFF4FA3</item>
+        <item name="hangmanKeyText">#FFFFEAF6</item>
+        <item name="hangmanKeyTextUsed">#FF16021C</item>
+        <item name="robotHead">#FFFF4FA3</item>
+        <item name="robotBody">#FF35E8E0</item>
+        <item name="robotLimb">#FFC79BD8</item>
+        <item name="robotHand">#FF35E8E0</item>
+        <item name="robotFoot">#FFFFD166</item>
+    </style>
+
+    <!-- Blue Dog: bright primary blue with a tan sidekick. -->
+    <style name="Theme.Hangman.BlueDog" parent="Theme.AppCompat.Light">
+        <item name="colorPrimary">#FF1C6FD6</item>
+        <item name="colorPrimaryDark">#FF0E4894</item>
+        <item name="colorAccent">#FFE2A33C</item>
+        <item name="android:colorBackground">#FFF2F8FF</item>
+        <item name="android:textColorPrimary">#FF14223A</item>
+        <item name="android:fontFamily">@font/finger_paint</item>
+        <item name="hangmanInk">#FF14223A</item>
+        <item name="hangmanKeyFill">#FFFFFFFF</item>
+        <item name="hangmanKeyFillDisabled">#FFBCD6F2</item>
+        <item name="hangmanKeyStroke">#FF1C6FD6</item>
+        <item name="hangmanKeyText">#FF14223A</item>
+        <item name="hangmanKeyTextUsed">#FF53728F</item>
+        <item name="robotHead">#FF1C6FD6</item>
+        <item name="robotBody">#FFE2A33C</item>
+        <item name="robotLimb">#FF6E8CB0</item>
+        <item name="robotHand">#FF1C6FD6</item>
+        <item name="robotFoot">#FF14223A</item>
+    </style>
+</resources>

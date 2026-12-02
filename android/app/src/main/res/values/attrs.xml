@@ -11,4 +11,12 @@
          is 21. MainActivity builds the state list in code instead. -->
     <attr name="hangmanKeyText" format="color" />
     <attr name="hangmanKeyTextUsed" format="color" />
+
+    <!-- Robot palette. A theme that sets none of these gets a single-colour robot in
+         the ink colour, which is what e-ink wants. -->
+    <attr name="robotHead" format="color" />
+    <attr name="robotBody" format="color" />
+    <attr name="robotLimb" format="color" />
+    <attr name="robotHand" format="color" />
+    <attr name="robotFoot" format="color" />
 </resources>
