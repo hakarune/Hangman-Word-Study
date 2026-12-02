@@ -76,7 +76,7 @@ public class MainActivity extends AppCompatActivity {
     @Override
     protected void onCreate(@Nullable Bundle savedInstanceState) {
         appliedTheme = Themes.active(this);
-        setTheme(einkMode ? R.style.Theme_HangmanEink : R.style.Theme_Hangman);
+        setTheme(Themes.activeStyle(this));
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
         SystemInsets.pad(findViewById(R.id.game_root));
