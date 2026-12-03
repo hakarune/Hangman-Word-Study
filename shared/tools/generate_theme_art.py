@@ -18,6 +18,7 @@ Three things the pipeline does that a plain export would not:
   placed inside the frame without anyone hand-measuring a drawing.
 * Cuts the zoo sheet into separate animals, matching each to an expected position so
   a changed sheet fails loudly instead of silently mislabelling a lion as a monkey.
+  Only two are used; more than that crowds the frame.
 
 Usage:  python3 shared/tools/generate_theme_art.py [--check]
 """
@@ -57,21 +58,18 @@ THEMES = {
         "frame": "blue square frame white center.svg",
         "decor_left": "Blue Dog.svg",
         "decor_right": "golden retrievr moping.svg",
-        "decor_top": "white dog dusting.svg",
     },
     "panda": {
         "dir": "panda theme",
         "frame": "panda frame.svg",
         "decor_left": "panda eating.svg",
         "decor_right": ("panda.svg", "drop-background"),
-        "decor_top": ("panda 2.svg", "drop-background"),
     },
     "kpop": {
         "dir": "kpop theme",
         "frame": "kpop frame.svg",
         "decor_left": "kpop 1.svg",
         "decor_right": "kpop2.svg",
-        "decor_top": "kpop3.svg",
     },
     "space": {
         "dir": "space theme",
@@ -81,13 +79,11 @@ THEMES = {
     "zoo": {
         "dir": "zoo theme",
         "frame": "zoo Frame.svg",
-        # Three of the six, scattered around the frame rather than all crowded on.
-        # Not the lion or the elephant: both are already drawn on the frame itself,
-        # and a second copy of each standing beside it reads as a mistake.
+        # Two of the six. Not the lion or the elephant: both are already drawn on
+        # the frame itself, and a second copy of each beside it reads as a mistake.
         "sheet": "zoo animals.svg",
         "decor_left": "zebra",
         "decor_right": "giraffe",
-        "decor_top": "monkey",
     },
 }
 
@@ -191,9 +187,12 @@ def build():
         save(img, f"{DRAWABLE}/theme_{theme}_frame.webp", written)
 
         if "backdrop" in spec:
-            # A backdrop is meant to be opaque and full bleed, so it is neither
-            # cropped to its contents nor stripped of its background.
-            save(render(os.path.join(base, spec["backdrop"]), FRAME_PX),
+            # The black field the starfield was drawn on is dropped: as a layer over
+            # the theme it showed up as a hard-edged black rectangle sitting on the
+            # page. The stars survive it - they are isolated dots, not connected to
+            # the edge of the canvas. A backdrop is not cropped, because unlike a
+            # decoration it is meant to cover the whole area.
+            save(drop_background(render(os.path.join(base, spec["backdrop"]), FRAME_PX)),
                  f"{DRAWABLE}/theme_{theme}_backdrop.webp", written)
 
         pieces = {}
@@ -201,7 +200,7 @@ def build():
             pieces = split_sheet(render(os.path.join(base, spec["sheet"]), FRAME_PX),
                                  ZOO_ANIMALS)
 
-        for role in ("decor_left", "decor_right", "decor_top"):
+        for role in ("decor_left", "decor_right"):
             if role not in spec:
                 continue
             value = spec[role]

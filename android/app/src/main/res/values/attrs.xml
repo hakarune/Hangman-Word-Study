@@ -39,7 +39,6 @@
     <attr name="hangmanFrameInsets" format="reference" />
     <attr name="hangmanDecorLeft" format="reference" />
     <attr name="hangmanDecorRight" format="reference" />
-    <attr name="hangmanDecorTop" format="reference" />
 
     <declare-styleable name="HangmanScene">
         <attr name="hangmanBackdrop" />
@@ -47,6 +46,5 @@
         <attr name="hangmanFrameInsets" />
         <attr name="hangmanDecorLeft" />
         <attr name="hangmanDecorRight" />
-        <attr name="hangmanDecorTop" />
     </declare-styleable>
 </resources>

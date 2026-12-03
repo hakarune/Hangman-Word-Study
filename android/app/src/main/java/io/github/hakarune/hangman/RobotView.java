@@ -91,17 +91,16 @@ public class RobotView extends FrameLayout {
     private static final float FRAME_FIT = 0.86f;
 
     /** Decoration heights as a fraction of the view, by slot. */
-    private static final float DECOR_LEFT_H = 0.52f, DECOR_RIGHT_H = 0.44f,
-            DECOR_TOP_H = 0.30f;
+    private static final float DECOR_LEFT_H = 0.58f, DECOR_RIGHT_H = 0.50f;
 
-    /** No decoration may take more than this much of the width, however tall it is. */
-    private static final float DECOR_MAX_W = 0.45f;
+    /** No decoration takes more than this much of the width, in any placement. */
+    private static final float DECOR_MAX_W = 0.34f;
 
     private final ImageView[] layers = new ImageView[PARTS.length];
     private final FrameLayout figure;
     private final FrameLayout stage;
     private final ImageView gallows;
-    private ImageView backdrop, frame, decorLeft, decorRight, decorTop;
+    private ImageView backdrop, frame, decorLeft, decorRight;
     /** Frame window as left/top/right/bottom fractions, or null when there is no frame. */
     private float[] frameInsets;
     private ImageView deadEyeL, deadEyeR, frown;
@@ -166,13 +165,13 @@ public class RobotView extends FrameLayout {
         try {
             backdrop = sceneLayer(a, R.styleable.HangmanScene_hangmanBackdrop,
                     ImageView.ScaleType.CENTER_CROP);
+            // Order is paint order. The frame goes down before the decorations,
+            // so the characters stand in front of it rather than behind it.
+            frame = sceneLayer(a, R.styleable.HangmanScene_hangmanFrame,
+                    ImageView.ScaleType.FIT_CENTER);
             decorLeft = sceneLayer(a, R.styleable.HangmanScene_hangmanDecorLeft,
                     ImageView.ScaleType.FIT_CENTER);
             decorRight = sceneLayer(a, R.styleable.HangmanScene_hangmanDecorRight,
-                    ImageView.ScaleType.FIT_CENTER);
-            decorTop = sceneLayer(a, R.styleable.HangmanScene_hangmanDecorTop,
-                    ImageView.ScaleType.FIT_CENTER);
-            frame = sceneLayer(a, R.styleable.HangmanScene_hangmanFrame,
                     ImageView.ScaleType.FIT_CENTER);
 
             int insets = a.getResourceId(R.styleable.HangmanScene_hangmanFrameInsets, 0);
@@ -314,11 +313,9 @@ public class RobotView extends FrameLayout {
         if (w == 0 || h == 0) {
             return;
         }
-        place(decorLeft, w, h, DECOR_LEFT_H, -1, 1);
-        place(decorRight, w, h, DECOR_RIGHT_H, 1, 1);
-        place(decorTop, w, h, DECOR_TOP_H, 1, -1);
-
         if (frame == null) {
+            place(decorLeft, w, h, DECOR_LEFT_H, -1, w * DECOR_MAX_W, w, h);
+            place(decorRight, w, h, DECOR_RIGHT_H, 1, 0f, w * (1f - DECOR_MAX_W), h);
             stage.setScaleX(1f);
             stage.setScaleY(1f);
             stage.setTranslationX(0f);
@@ -334,6 +331,9 @@ public class RobotView extends FrameLayout {
         float top = rect[1] + rect[3] * in[1];
         float right = rect[0] + rect[2] * (1f - in[2]);
         float bottom = rect[1] + rect[3] * (1f - in[3]);
+
+        place(decorLeft, w, h, DECOR_LEFT_H, -1, left, right, bottom);
+        place(decorRight, w, h, DECOR_RIGHT_H, 1, left, right, bottom);
 
         // Scale by how much the figure has to shrink, not by how much the stage
         // would: the stage is as wide as the whole view, but the figure inside it is
@@ -361,28 +361,41 @@ public class RobotView extends FrameLayout {
     }
 
     /**
-     * Scales a decoration to {@code heightFraction} of the view and pushes it to an
-     * edge. {@code anchorX} and {@code anchorY} are -1 for left/top, 1 for
-     * right/bottom. Decorations are drawn before the frame, so the half that ends up
-     * behind it is hidden and the figure stands clear of them.
+     * Stands a decoration on the bottom edge, against the left ({@code anchorX} -1)
+     * or right ({@code anchorX} 1) side, as large as it can be without covering the
+     * frame's window.
+     *
+     * <p>There are two places it can go, and which is roomier depends entirely on the
+     * shape of the view. In landscape the frame fits by height and leaves wide
+     * margins, so the character goes beside it. In portrait the frame fills the width
+     * and those margins all but vanish - sized to them a character came out barely
+     * thirty pixels wide - but the frame then leaves vertical slack, so the character
+     * stands below it instead. Taking whichever is larger covers both cases without
+     * the view having to know which one it is in.
+     *
+     * <p>Either way it stays out of the window: beside it, it is narrower than the
+     * margin; below it, it is shorter than the gap underneath. The window is
+     * transparent, so a character reaching into it is drawn across the gallows and
+     * the robot rather than hidden behind the frame.
      */
     private void place(@Nullable ImageView v, int w, int h, float heightFraction,
-                       int anchorX, int anchorY) {
+                       int anchorX, float winLeft, float winRight, float winBottom) {
         if (v == null) {
             return;
         }
         float[] base = fitted(v, w, h, 1f);
-        float target = h * heightFraction;
-        float scale = target / base[3];
-        if (base[2] * scale > w * DECOR_MAX_W) {
-            scale = w * DECOR_MAX_W / base[2];
-        }
+        float wanted = h * heightFraction / base[3];
+        float beside = Math.min(wanted, (anchorX < 0 ? winLeft : w - winRight) / base[2]);
+        float below = Math.min(wanted, Math.min((h - winBottom) / base[3],
+                w * DECOR_MAX_W / base[2]));
+        float scale = Math.max(Math.max(beside, below), 0f);
+
         v.setPivotX(w / 2f);
         v.setPivotY(h / 2f);
         v.setScaleX(scale);
         v.setScaleY(scale);
         v.setTranslationX(anchorX * (w - base[2] * scale) / 2f);
-        v.setTranslationY(anchorY * (h - base[3] * scale) / 2f);
+        v.setTranslationY((h - base[3] * scale) / 2f);
     }
 
     /** Re-reads the theme colour; call after the theme changes. */

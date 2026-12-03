@@ -23,8 +23,8 @@ android {
         applicationId "io.github.hakarune.hangman"
         minSdk 21
         targetSdk 36
-        versionCode 17
-        versionName "2.6.1"
+        versionCode 18
+        versionName "2.6.2"
 
         // The gallows art and the launcher icon are all vectors. Keeping them as
         // vectors on API 21+ instead of letting AGP rasterise PNG fallbacks is what

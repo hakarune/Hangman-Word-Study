@@ -38,7 +38,6 @@
         <item name="hangmanFrameInsets">@array/frame_insets_zoo</item>
         <item name="hangmanDecorLeft">@drawable/theme_zoo_decor_left</item>
         <item name="hangmanDecorRight">@drawable/theme_zoo_decor_right</item>
-        <item name="hangmanDecorTop">@drawable/theme_zoo_decor_top</item>
     </style>
 
     <!-- Panda: black, white and one green. Reads well on e-ink too. -->
@@ -69,7 +68,6 @@
         <item name="hangmanFrameInsets">@array/frame_insets_panda</item>
         <item name="hangmanDecorLeft">@drawable/theme_panda_decor_left</item>
         <item name="hangmanDecorRight">@drawable/theme_panda_decor_right</item>
-        <item name="hangmanDecorTop">@drawable/theme_panda_decor_top</item>
     </style>
 
     <!-- Space: deep navy, star-white, a warm planet orange. -->
@@ -129,7 +127,6 @@
         <item name="hangmanFrameInsets">@array/frame_insets_kpop</item>
         <item name="hangmanDecorLeft">@drawable/theme_kpop_decor_left</item>
         <item name="hangmanDecorRight">@drawable/theme_kpop_decor_right</item>
-        <item name="hangmanDecorTop">@drawable/theme_kpop_decor_top</item>
     </style>
 
     <!-- Blue Dog: bright primary blue with a tan sidekick. -->
@@ -160,6 +157,5 @@
         <item name="hangmanFrameInsets">@array/frame_insets_blue_dog</item>
         <item name="hangmanDecorLeft">@drawable/theme_blue_dog_decor_left</item>
         <item name="hangmanDecorRight">@drawable/theme_blue_dog_decor_right</item>
-        <item name="hangmanDecorTop">@drawable/theme_blue_dog_decor_top</item>
     </style>
 </resources>
