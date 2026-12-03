@@ -157,6 +157,10 @@
     <string name="format_help_body">&lt;b&gt;Mais simples&lt;/b&gt; — uma palavra por linha, ou separadas por vírgulas:&lt;br/&gt;&lt;tt&gt;gato&lt;br/&gt;cão, pássaro&lt;/tt&gt;&lt;br/&gt;&lt;br/&gt;&lt;b&gt;Com cabeçalho&lt;/b&gt; — recomendado, e a única forma de garantir como as vírgulas serão lidas:&lt;br/&gt;&lt;tt&gt;word,definition&lt;br/&gt;coração,bombeia o sangue&lt;/tt&gt;&lt;br/&gt;&lt;br/&gt;As colunas podem ser &lt;tt&gt;word&lt;/tt&gt;, &lt;tt&gt;category&lt;/tt&gt; e &lt;tt&gt;definition&lt;/tt&gt;, em qualquer ordem e em qualquer combinação.&lt;br/&gt;&lt;br/&gt;Sem cabeçalho, &lt;tt&gt;heart,organ&lt;/tt&gt; pode ser duas palavras ou uma palavra e seu significado — é lido como duas palavras. Uma lista de pares palavra-tradução precisa de cabeçalho.&lt;br/&gt;&lt;br/&gt;Tabulações sempre separam colunas. Linhas iniciadas por # são ignoradas. Hífens e apóstrofos são mantidos; outra pontuação é removida.</string>
     <string name="action_help">Ajuda</string>
     <string name="settings_speech">Fala</string>
+    <string name="settings_music">Música de fundo</string>
+    <string name="settings_music_summary">Uma trilha suave enquanto você joga</string>
+    <string name="settings_music_volume">Volume da música</string>
+    <string name="settings_music_volume_summary">A música abaixa automaticamente quando uma palavra é lida em voz alta</string>
     <string name="settings_tts">Ler em voz alta</string>
     <string name="settings_tts_summary">Mostrar um botão de áudio para a dica e a resposta</string>
     <string name="settings_tts_unavailable">Nenhum mecanismo de fala neste dispositivo</string>
