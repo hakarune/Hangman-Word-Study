@@ -46,7 +46,6 @@ blue	The colour of a clear sky
 boat	A small craft for travelling on water
 both	The two together
 box	A container with flat sides
-boy	A male child
 bread	A baked food made from flour
 bring	To carry something to a place
 brother	A boy with the same parents as you
@@ -114,7 +113,6 @@ game	Something you play for fun
 garden	Ground where flowers or vegetables grow
 gave	Past tense of give
 get	To take or receive
-girl	A female child
 give	To hand something over
 go	To move from one place to another
 goes	The word "go" used with he, she or it
@@ -169,11 +167,9 @@ long	Measuring a lot from end to end
 look	To turn your eyes towards
 made	Past tense of make
 make	To build or create
-man	A grown male person
 many	A large number of
 may	To be allowed to
 me	The word you use for yourself after a verb
-men	More than one man
 milk	The white drink that comes from cows
 money	Coins and notes used to buy things
 morning	The early part of the day
@@ -497,7 +493,6 @@ evening	The time between afternoon and night
 fact	Something that is true
 falls	Water dropping from a height
 fear	The feeling of being afraid
-female	A girl or woman; an animal that can have babies or lay eggs
 film	A moving picture; also a thin layer
 finding	Something you discover
 firm	A business; or solid and steady
@@ -528,7 +523,6 @@ led	Past tense of lead
 left	The side opposite the right
 local	Belonging to the nearby area
 machine	A device with moving parts that does work
-male	A boy or man; an animal that does not have babies
 math	The study of numbers and shapes
 member	One of the people in a group
 metal	A hard shiny material such as iron or gold
@@ -603,3 +597,18 @@ website	A set of pages on the internet
 west	The direction where the sun sets
 western	Belonging to the west
 while	A length of time
+
+# Sex in human biology, defined by the chromosomes rather than by description.
+# The two general terms carry the full statement; man, woman, boy and girl are
+# built from them, which keeps the kindergarten sight words readable while still
+# resting on the same definition.
+male	In human biology, a male has one X and one Y chromosome; a boy or man
+female	In human biology, a female has two X chromosomes; a girl or woman
+man	A grown male human, with one X and one Y chromosome
+woman	A grown female human, with two X chromosomes
+men	More than one man
+women	More than one woman
+boy	A young male human
+girl	A young female human
+son	Someone's male child
+daughter	Someone's female child
