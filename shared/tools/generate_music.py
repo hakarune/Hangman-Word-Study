@@ -29,11 +29,15 @@ import sys
 import tempfile
 import wave
 
-import numpy as np
+# numpy is imported inside build(), not here. --check only has to find the file,
+# and the CI runner that calls it has no numpy installed - importing at module
+# level made the check fail on a machine that was never going to compose anything.
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
 OUT = os.path.join(ROOT, "android", "app", "src", "main", "res", "raw", "music_calm.ogg")
+
+np = None          # bound by _load_numpy() when there is something to compose
 
 SR = 44100
 BPM = 72.0
@@ -151,7 +155,16 @@ def add_wrapped(buf, start, sig):
         buf[:end - n] += sig[first:]
 
 
+def _load_numpy():
+    """Bind numpy for the module's helpers. Called only on the composing path."""
+    global np
+    import numpy
+    np = numpy
+
+
 def build():
+    _load_numpy()
+
     spb = 60.0 / BPM
     bar = int(spb * BEATS_PER_BAR * SR)
     total = bar * BARS
