@@ -269,7 +269,14 @@ def build():
         # The word itself first; failing that, the word it is an inflection of.
         # Showing "book" for "books" teaches the word either way, and it lifts
         # coverage of the children's lists from the low nineties to near complete.
-        for candidate in [word] + base_forms(word, exceptions):
+        #
+        # Candidate stems are tried commonest first, not in rule order. Stripping
+        # "-ing" yields both "doe" and "do" for "doing", and rule order reached
+        # "doe" first - so "doing" was defined as the US Department of Energy.
+        # Tag count settles it: "do" is vastly the more common word.
+        stems = sorted(base_forms(word, exceptions),
+                       key=lambda c: senses.get(c, [((0, 0), "", "")])[0][0])
+        for candidate in [word] + stems:
             for _, pos, offset in senses.get(candidate, []):
                 text = tidy(glosses.get((pos, offset), ""))
                 # Skip a sense whose wording is not for a children's game and try
