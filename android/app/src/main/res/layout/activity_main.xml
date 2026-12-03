@@ -13,14 +13,53 @@
     android:paddingTop="@dimen/screen_margin_v"
     android:paddingBottom="@dimen/screen_margin_v">
 
-    <io.github.hakarune.hangman.RobotView
-        android:id="@+id/robot"
+    <FrameLayout
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_weight="1"
-        android:minHeight="96dp"
-        android:focusable="true"
-        android:clickable="true" />
+        android:minHeight="96dp">
+
+        <io.github.hakarune.hangman.RobotView
+            android:id="@+id/robot"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:focusable="true"
+            android:clickable="true" />
+
+        <!--
+          Hint and the speaker float over the top-right of the frame rather than
+          sitting in the column. Stacked in the column they cost about 96dp of
+          height, which in landscape was enough to push the last row of letters off
+          the bottom of the screen. Over the drawing that space is free: the
+          decorations are anchored to the bottom, so nothing is drawn here.
+        -->
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="top|end"
+            android:orientation="vertical">
+
+            <Button
+                android:id="@+id/hint"
+                style="@style/KeyButton"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="4dp"
+                android:minWidth="100dp"
+                android:paddingLeft="12dp"
+                android:paddingRight="12dp"
+                android:text="@string/action_hint" />
+
+            <Button
+                android:id="@+id/speak"
+                style="@style/KeyButton"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:minWidth="100dp"
+                android:contentDescription="@string/action_speak"
+                android:text="@string/action_speak_icon" />
+        </LinearLayout>
+    </FrameLayout>
 
     <TextView
         android:id="@+id/category"
@@ -60,29 +99,6 @@
         android:textColor="?attr/hangmanInk"
         android:textSize="@dimen/wrong_text_size"
         android:contentDescription="@string/wrong_letters_description" />
-
-    <Button
-        android:id="@+id/speak"
-        style="@style/KeyButton"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_gravity="center_horizontal"
-        android:layout_marginBottom="4dp"
-        android:minWidth="100dp"
-        android:contentDescription="@string/action_speak"
-        android:text="@string/action_speak_icon" />
-
-    <Button
-        android:id="@+id/hint"
-        style="@style/KeyButton"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_gravity="center_horizontal"
-        android:layout_marginBottom="4dp"
-        android:minWidth="140dp"
-        android:paddingLeft="16dp"
-        android:paddingRight="16dp"
-        android:text="@string/action_hint" />
 
     <include layout="@layout/game_over_panel" />
 
