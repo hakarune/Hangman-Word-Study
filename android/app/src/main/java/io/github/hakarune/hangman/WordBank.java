@@ -89,13 +89,30 @@ public final class WordBank {
     }
 
     /**
-     * The distinct guessable letters across the whole bank, sorted.
+     * English letters in rough order of use, for padding out a small key set.
+     * Frequency order rather than alphabetical so the spare keys are letters
+     * somebody might actually try - a row of q, x and z is no decoy at all.
+     */
+    private static final String FILLER = "etaoinshrdlcumwfgypbvkjxqz";
+
+    /**
+     * The distinct guessable letters across the whole bank, sorted, padded out to
+     * at least {@code minimum} keys.
      *
      * <p>Derived from the data rather than hardcoded to a-z so that an imported list
-     * in another language gets keys for its own alphabet, accents included.
+     * in another language gets keys for its own alphabet, accents included. That
+     * alone left too few keys to play against: a small custom list of ten short
+     * words contains about fifteen distinct letters, so at the higher guess
+     * settings there were more guesses allowed than letters to spend them on and
+     * losing was impossible. Padding with letters the bank does not use restores
+     * the wrong answers a guessing game needs.
+     *
+     * <p>Only padded for Latin script. A Cyrillic or kana list gets exactly the
+     * letters it uses, because a-z would be nonsense beside them and the right
+     * filler for those scripts is not something to guess at.
      */
     @NonNull
-    public List<Character> alphabet() {
+    public List<Character> alphabet(int minimum) {
         Set<Character> letters = new TreeSet<>();
         for (String word : words) {
             for (int i = 0; i < word.length(); i++) {
@@ -111,7 +128,25 @@ public final class WordBank {
                 letters.add(c);
             }
         }
+        boolean latin = true;
+        for (char c : letters) {
+            if (c < 'a' || c > 'z') {
+                latin = false;
+                break;
+            }
+        }
+        if (latin) {
+            for (int i = 0; i < FILLER.length() && letters.size() < minimum; i++) {
+                letters.add(FILLER.charAt(i));
+            }
+        }
         return new ArrayList<>(letters);
+    }
+
+    /** The letters the bank actually uses, with no padding. */
+    @NonNull
+    public List<Character> alphabet() {
+        return alphabet(0);
     }
 
     @Nullable

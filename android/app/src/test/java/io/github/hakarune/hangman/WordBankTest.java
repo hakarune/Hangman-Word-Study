@@ -68,4 +68,50 @@ public class WordBankTest {
             assertTrue(Arrays.asList("one", "two", "three").contains(b.randomWord()));
         }
     }
+
+    @Test
+    public void smallBanksArePaddedUpToTheMinimum() {
+        // Ten short sight words come to about fifteen distinct letters, which at
+        // the higher guess settings left more guesses than letters to spend them
+        // on - the round could not be lost.
+        WordBank small = bank("said", "what", "this", "they", "me", "for", "of");
+        assertTrue("unpadded bank should be small", small.alphabet().size() < 21);
+        assertEquals(21, small.alphabet(21).size());
+    }
+
+    @Test
+    public void paddingKeepsEveryLetterTheBankUses() {
+        WordBank small = bank("cat", "dog");
+        List<Character> padded = small.alphabet(21);
+        for (Character c : small.alphabet()) {
+            assertTrue("padding dropped " + c, padded.contains(c));
+        }
+    }
+
+    @Test
+    public void paddingStopsAtTheAlphabetEvenIfAskedForMore() {
+        WordBank small = bank("cat");
+        assertEquals(26, small.alphabet(40).size());
+    }
+
+    @Test
+    public void aBankWithEnoughLettersIsNotPadded() {
+        WordBank big = bank("quickbrownfox", "jumpsoverthelazydg");
+        int natural = big.alphabet().size();
+        assertEquals(natural, big.alphabet(21).size());
+    }
+
+    @Test
+    public void nonLatinBanksAreLeftAlone() {
+        // a-z beside Cyrillic would be nonsense, and the right filler for another
+        // script is not something to guess at.
+        WordBank cyrillic = bank("\u0441\u043b\u043e\u0432\u043e", "\u0434\u043e\u043c");
+        assertEquals(cyrillic.alphabet().size(), cyrillic.alphabet(21).size());
+    }
+
+    @Test
+    public void zeroMinimumGivesTheLettersActuallyUsed() {
+        WordBank small = bank("cat");
+        assertEquals(3, small.alphabet(0).size());
+    }
 }

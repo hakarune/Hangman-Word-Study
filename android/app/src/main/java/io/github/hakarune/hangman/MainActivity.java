@@ -59,6 +59,17 @@ public class MainActivity extends AppCompatActivity {
     private HangmanGame game;
     private final List<Button> keys = new ArrayList<>();
 
+    /**
+     * The fewest keys a round is played with.
+     *
+     * <p>A small word list has few distinct letters - ten short sight words come to
+     * about fifteen - and with the guess count set high there were more guesses
+     * allowed than letters to spend them on, so the round could not be lost. The
+     * grid is padded with letters the list does not use, which puts the wrong
+     * answers back.
+     */
+    private static final int MIN_KEYS = 21;
+
     /** Hints per round. One is enough to unstick a word without solving it. */
     private static final int HINTS_PER_ROUND = 1;
     private int hintsLeft;
@@ -202,7 +213,7 @@ public class MainActivity extends AppCompatActivity {
                 }
 
                 final WordBank finalBank = loaded;
-                final List<Character> alphabet = finalBank.alphabet();
+                final List<Character> alphabet = finalBank.alphabet(minimumKeys());
                 main.post(new Runnable() {
                     @Override
                     public void run() {
@@ -272,6 +283,18 @@ public class MainActivity extends AppCompatActivity {
     }
 
     // ---- the letter grid ------------------------------------------------------
+
+    /**
+     * How many keys the grid should have at the least, rounded up to whole rows.
+     *
+     * <p>{@link #MIN_KEYS} is the floor; rounding to a multiple of the column count
+     * is what stops the last row trailing off part-filled. On a phone in portrait
+     * that is seven columns, so three complete rows.
+     */
+    private int minimumKeys() {
+        int columns = Math.max(1, getResources().getInteger(R.integer.keyboard_columns));
+        return ((MIN_KEYS + columns - 1) / columns) * columns;
+    }
 
     private void buildKeyboard(List<Character> alphabet) {
         keyboard.removeAllViews();
