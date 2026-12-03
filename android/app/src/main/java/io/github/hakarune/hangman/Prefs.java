@@ -31,6 +31,8 @@ public final class Prefs {
     public static final String KEY_EINK = "pref_eink";
     public static final String KEY_THEME = "pref_theme";
     public static final String KEY_GUESS_TIER = "pref_guess_tier";
+    public static final String KEY_MUSIC = "pref_music";
+    public static final String KEY_MUSIC_VOLUME = "pref_music_volume";
 
     /** Sentinel meaning "whatever the chosen word list suggests". */
     public static final String TIER_AUTO = "auto";
@@ -119,6 +121,16 @@ public final class Prefs {
         Set<String> next = new LinkedHashSet<>(current);
         next.remove(sourceId);
         get(context).edit().putStringSet(KEY_LISTS, next).apply();
+    }
+
+    /** Whether the background loop plays. On by default; it is a game. */
+    public static boolean musicEnabled(Context context) {
+        return get(context).getBoolean(KEY_MUSIC, true);
+    }
+
+    /** Music level, 0-100. Low by default: it plays under speech, not over it. */
+    public static int musicVolume(Context context) {
+        return get(context).getInt(KEY_MUSIC_VOLUME, 35);
     }
 
     public static boolean showCategory(Context context) {

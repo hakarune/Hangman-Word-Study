@@ -66,6 +66,9 @@ jobs:
       - name: Audit shipped words and definitions for unsuitable content
         run: python3 shared/tools/audit_content.py
 
+      - name: Check the music track is present
+        run: python3 shared/tools/generate_music.py --check
+
       - name: Run JVM unit tests
         working-directory: android
         run: |

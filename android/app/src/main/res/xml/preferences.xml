@@ -69,6 +69,22 @@
         app:title="@string/settings_speech">
 
         <SwitchPreferenceCompat
+            app:key="pref_music"
+            app:title="@string/settings_music"
+            app:summary="@string/settings_music_summary"
+            app:defaultValue="true" />
+
+        <SeekBarPreference
+            app:key="pref_music_volume"
+            app:title="@string/settings_music_volume"
+            app:summary="@string/settings_music_volume_summary"
+            app:defaultValue="35"
+            android:max="100"
+            app:min="0"
+            app:showSeekBarValue="true"
+            app:dependency="pref_music" />
+
+        <SwitchPreferenceCompat
             app:key="pref_tts"
             app:title="@string/settings_tts"
             app:summary="@string/settings_tts_summary" />

@@ -7,6 +7,7 @@ import android.content.Intent;
 import android.content.pm.PackageManager;
 import android.content.pm.ResolveInfo;
 import android.speech.tts.TextToSpeech;
+import android.speech.tts.UtteranceProgressListener;
 import android.util.Log;
 
 import androidx.annotation.NonNull;
@@ -44,10 +45,44 @@ public final class Speech {
         tts = new TextToSpeech(context.getApplicationContext(), status -> {
             ready = status == TextToSpeech.SUCCESS;
             broken = !ready;
+            if (ready) {
+                duckMusicWhileSpeaking();
+            }
             if (callback != null) {
                 callback.onSpeechReady(ready);
             }
         });
+    }
+
+    /**
+     * Quietens the background music for as long as the engine is speaking.
+     *
+     * <p>Driven by the engine's own callbacks rather than by a timer: how long a
+     * word takes to read depends on the engine, the voice and the language, and a
+     * guess would either duck past the end or come back over the top of it.
+     */
+    private void duckMusicWhileSpeaking() {
+        try {
+            tts.setOnUtteranceProgressListener(new UtteranceProgressListener() {
+                @Override
+                public void onStart(String utteranceId) {
+                    Music.setDucked(true);
+                }
+
+                @Override
+                public void onDone(String utteranceId) {
+                    Music.setDucked(false);
+                }
+
+                @Override
+                public void onError(String utteranceId) {
+                    Music.setDucked(false);
+                }
+            });
+        } catch (Exception e) {
+            // Third-party engine: losing the duck is not worth losing speech over.
+            Log.e(TAG, "Could not follow speech progress", e);
+        }
     }
 
     /**
@@ -89,6 +124,8 @@ public final class Speech {
     }
 
     public void stop() {
+        // Stopping skips onDone, so the music would stay quiet for good.
+        Music.setDucked(false);
         if (ready && !broken) {
             try {
                 tts.stop();

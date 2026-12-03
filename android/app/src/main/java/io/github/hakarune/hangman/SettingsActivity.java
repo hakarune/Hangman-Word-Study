@@ -3,6 +3,7 @@
 package io.github.hakarune.hangman;
 
 import android.content.Intent;
+import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.text.TextUtils;
 import android.view.MenuItem;
@@ -49,7 +50,41 @@ public class SettingsActivity extends AppCompatActivity {
         return super.onOptionsItemSelected(item);
     }
 
-    public static class SettingsFragment extends PreferenceFragmentCompat {
+    public static class SettingsFragment extends PreferenceFragmentCompat
+            implements SharedPreferences.OnSharedPreferenceChangeListener {
+
+        /**
+         * Applies a music change while the settings screen is still open.
+         *
+         * <p>Everything else here takes effect when the game is next drawn, but
+         * music is already playing: turning it off and having it carry on until
+         * you leave the screen reads as the switch not working.
+         */
+        @Override
+        public void onSharedPreferenceChanged(SharedPreferences prefs, String key) {
+            if (Prefs.KEY_MUSIC.equals(key) || Prefs.KEY_MUSIC_VOLUME.equals(key)) {
+                Music.resume(requireContext());
+            }
+        }
+
+        @Override
+        public void onResume() {
+            super.onResume();
+            SharedPreferences prefs = getPreferenceManager().getSharedPreferences();
+            if (prefs != null) {
+                prefs.registerOnSharedPreferenceChangeListener(this);
+            }
+        }
+
+        @Override
+        public void onPause() {
+            SharedPreferences prefs = getPreferenceManager().getSharedPreferences();
+            if (prefs != null) {
+                prefs.unregisterOnSharedPreferenceChangeListener(this);
+            }
+            super.onPause();
+        }
+
         @Override
         public void onCreatePreferences(@Nullable Bundle savedInstanceState,
                                         @Nullable String rootKey) {

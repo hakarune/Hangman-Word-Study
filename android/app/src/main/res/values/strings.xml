@@ -208,4 +208,8 @@
         <item>kpop</item>
         <item>blue_dog</item>
     </string-array>
+    <string name="settings_music">Background music</string>
+    <string name="settings_music_summary">A quiet loop while you play</string>
+    <string name="settings_music_volume">Music volume</string>
+    <string name="settings_music_volume_summary">The music drops automatically while a word is read aloud</string>
 </resources>

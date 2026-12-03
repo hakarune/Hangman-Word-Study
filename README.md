@@ -71,6 +71,15 @@ build of the latest commit.
 - Wrong letters are listed under the word.
 - Each wrong guess adds a piece to the robot. Complete the robot and you lose.
 
+## Music
+
+A quiet loop plays while you play, off a switch in Settings with its own volume,
+and it ducks automatically whenever a word is read aloud. It is generated, not
+licensed: `shared/tools/generate_music.py` composes it from scratch, so the track
+carries this project's own licence with nothing to attribute. The loop is
+seamless because the reverb is applied as a circular convolution and every note
+wraps past the end into the start — the two usual reasons a loop clicks or dips.
+
 ## Content in the built-in lists
 
 This app is used by children — the sight-word list exists because five-year-olds
