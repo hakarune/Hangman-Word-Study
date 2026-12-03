@@ -7,7 +7,10 @@ import android.media.AudioManager;
 import android.media.MediaPlayer;
 import android.util.Log;
 
+import android.view.MenuItem;
+
 import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
 
 /**
  * The background loop.
@@ -116,6 +119,34 @@ public final class Music {
     public static void setDucked(boolean value) {
         ducked = value;
         applyVolume();
+    }
+
+    /**
+     * Flips the music on or off and applies it at once.
+     *
+     * <p>For the top-bar button. Writing the preference is what makes the choice
+     * stick, so the button and the settings switch cannot disagree.
+     */
+    public static boolean toggle(@NonNull Context context) {
+        Context app = context.getApplicationContext();
+        boolean on = !Prefs.musicEnabled(app);
+        Prefs.setMusicEnabled(app, on);
+        if (on) {
+            resume(app);
+        } else {
+            stop();
+        }
+        return on;
+    }
+
+    /** Points the menu item's icon at the current state. */
+    public static void applyIcon(@NonNull Context context, @Nullable MenuItem item) {
+        if (item == null) {
+            return;
+        }
+        boolean on = Prefs.musicEnabled(context.getApplicationContext());
+        item.setIcon(on ? R.drawable.ic_music_on : R.drawable.ic_music_off);
+        item.setTitle(on ? R.string.action_music_off : R.string.action_music_on);
     }
 
     /** Drops the player entirely, for when the setting is switched off. */

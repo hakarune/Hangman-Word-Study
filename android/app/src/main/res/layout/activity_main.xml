@@ -27,38 +27,32 @@
             android:clickable="true" />
 
         <!--
-          Hint and the speaker float over the top-right of the frame rather than
-          sitting in the column. Stacked in the column they cost about 96dp of
-          height, which in landscape was enough to push the last row of letters off
-          the bottom of the screen. Over the drawing that space is free: the
-          decorations are anchored to the bottom, so nothing is drawn here.
+          Hint and the speaker sit one in each top corner of the drawing rather
+          than stacked together. Stacked in the column they cost about 96dp of
+          height, which in landscape pushed the last row of letters off the
+          bottom; stacked over the drawing they read as a pile. The corners are
+          free either way - the frame's characters are anchored to the bottom.
         -->
-        <LinearLayout
+        <Button
+            android:id="@+id/hint"
+            style="@style/KeyButton"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="top|start"
+            android:minWidth="100dp"
+            android:paddingLeft="12dp"
+            android:paddingRight="12dp"
+            android:text="@string/action_hint" />
+
+        <Button
+            android:id="@+id/speak"
+            style="@style/KeyButton"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_gravity="top|end"
-            android:orientation="vertical">
-
-            <Button
-                android:id="@+id/hint"
-                style="@style/KeyButton"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginBottom="4dp"
-                android:minWidth="100dp"
-                android:paddingLeft="12dp"
-                android:paddingRight="12dp"
-                android:text="@string/action_hint" />
-
-            <Button
-                android:id="@+id/speak"
-                style="@style/KeyButton"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:minWidth="100dp"
-                android:contentDescription="@string/action_speak"
-                android:text="@string/action_speak_icon" />
-        </LinearLayout>
+            android:minWidth="100dp"
+            android:contentDescription="@string/action_speak"
+            android:text="@string/action_speak_icon" />
     </FrameLayout>
 
     <TextView

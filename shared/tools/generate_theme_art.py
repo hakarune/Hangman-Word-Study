@@ -68,7 +68,7 @@ THEMES = {
     "panda": {
         "dir": "panda theme",
         "frame": "panda frame.svg",
-        "decor_left": "panda eating.svg",
+        "decor_left": ("panda3.svg", "drop-background", "darken-warm"),
         "decor_right": ("panda.svg", "drop-background"),
     },
     "kpop": {
@@ -116,6 +116,34 @@ def drop_background(img):
             bg |= lab == lab[y, x]
     out = img.copy()
     out[bg, 3] = 0
+    return out
+
+
+def darken_warm(img, amount=0.18):
+    """Deepen the golden-brown tones, leaving everything else alone.
+
+    The panda on each side of the frame is the same drawing, so the two needed
+    telling apart. Only hues from red through gold are touched - the bamboo in
+    the picture sits at 60-90 degrees and keeps its colour - and only where
+    there is enough saturation for a shift to read, which leaves the whites and
+    near-blacks of the face untouched.
+    """
+    rgb = img[..., :3].astype(float) / 255.0
+    mx = rgb.max(axis=2)
+    mn = rgb.min(axis=2)
+    df = mx - mn
+    safe = np.maximum(df, 1e-9)
+    r, g, b = rgb[..., 0], rgb[..., 1], rgb[..., 2]
+    hue = np.select(
+        [df == 0, mx == r, mx == g],
+        [0.0, (60 * ((g - b) / safe) + 360) % 360, 60 * ((b - r) / safe) + 120],
+        60 * ((r - g) / safe) + 240)
+    sat = np.where(mx > 0, df / np.maximum(mx, 1e-9), 0)
+    warm = (hue < 60) & (sat > 0.15)
+    out = img.copy()
+    scaled = (rgb * (1.0 - amount) * 255.0)
+    for c in range(3):
+        out[..., c] = np.where(warm, scaled[..., c], img[..., c])
     return out
 
 
@@ -217,6 +245,8 @@ def build():
                 img = render(os.path.join(base, name), DECOR_PX)
                 if "drop-background" in flags:
                     img = drop_background(img)
+                if "darken-warm" in flags:
+                    img = darken_warm(img)
                 img = crop(img)
             save(img, f"{DRAWABLE}/theme_{theme}_{role}.webp", written)
 

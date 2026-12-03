@@ -6,6 +6,7 @@ import android.os.Bundle;
 import android.widget.Toast;
 import android.os.Handler;
 import android.os.Looper;
+import android.view.Menu;
 import android.view.MenuItem;
 import android.view.View;
 import android.view.ViewGroup;
@@ -220,8 +221,19 @@ public class FlashcardActivity extends AppCompatActivity {
     }
 
     @Override
+    public boolean onPrepareOptionsMenu(Menu menu) {
+        Music.applyIcon(this, menu.findItem(R.id.action_music));
+        return super.onPrepareOptionsMenu(menu);
+    }
+
+    @Override
     public boolean onOptionsItemSelected(MenuItem item) {
         int id = item.getItemId();
+        if (id == R.id.action_music) {
+            Music.toggle(this);
+            invalidateOptionsMenu();
+            return true;
+        }
         if (id == R.id.action_theme) {
             Themes next = Themes.cycle(this);
             Toast.makeText(this, getString(R.string.theme_switched,

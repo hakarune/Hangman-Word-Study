@@ -7,6 +7,12 @@
         android:icon="@drawable/ic_theme"
         android:orderInCategory="5"
         app:showAsAction="always" />
+    <item
+        android:id="@+id/action_music"
+        android:title="@string/settings_music"
+        android:icon="@drawable/ic_music_on"
+        android:orderInCategory="6"
+        app:showAsAction="always" />
 
     <item
         android:id="@+id/action_new_game"

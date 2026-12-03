@@ -19,8 +19,14 @@
     </style>
 
     <style name="Theme.Hangman.MaterialLight" parent="Theme.AppCompat.Light">
-        <item name="colorPrimary">@color/primary</item>
-        <item name="colorPrimaryDark">@color/primary_dark</item>
+        <item name="hangmanBarIcon">#FF1A1A1A</item>
+        <!-- Material Blue 200. The shared @color/primary is a dark slate, which
+             the Light theme then wrote black header text onto. Set explicitly
+             here rather than changing the shared colour, which the System theme
+             also uses. Black on this is about 10:1. -->
+        <item name="colorPrimary">#FF90CAF9</item>
+        <item name="actionBarTheme">@style/ThemeOverlay.AppCompat.Light</item>
+        <item name="colorPrimaryDark">#FF5D99C6</item>
         <item name="colorAccent">@color/accent</item>
         <item name="android:colorBackground">#FFFFFBF5</item>
         <item name="android:textColorPrimary">#FF1A1A1A</item>
@@ -38,6 +44,7 @@
     </style>
 
     <style name="Theme.Hangman.MaterialDark" parent="Theme.AppCompat">
+        <item name="hangmanBarIcon">#FF11151A</item>
         <item name="colorPrimary">#FF9FB3C8</item>
         <!-- Header text is chosen from the header colour, not the
              theme's overall lightness: several themes pair a dark bar
@@ -68,12 +75,18 @@
       better than it renders thin sans curves.
     -->
     <style name="Theme.Hangman.EinkColour" parent="Theme.AppCompat.Light">
-        <item name="colorPrimary">#FFFFFFFF</item>
+        <item name="hangmanBarIcon">#FF000000</item>
+        <item name="colorPrimary">#FFCFE8F7</item>
         <!-- Header text is chosen from the header colour, not the
              theme's overall lightness: several themes pair a dark bar
              with a light page or the reverse. -->
         <item name="actionBarTheme">@style/ThemeOverlay.AppCompat.Light</item>
-        <item name="colorPrimaryDark">#FF000000</item>
+        <!-- The one place this theme shows colour, so that it is distinguishable
+             from plain e-ink at a glance. Kept pastel: a Kaleido panel renders
+             colour at a fraction of the saturation it is given, and black text
+             still has to sit on it. -->
+        <item name="actionBarStyle">@style/ActionBar.EinkColour</item>
+        <item name="colorPrimaryDark">#FFA9C9DD</item>
         <item name="colorAccent">#FF000000</item>
         <item name="android:colorBackground">#FFFFFFFF</item>
         <item name="android:textColorPrimary">#FF000000</item>
@@ -90,5 +103,9 @@
         <item name="robotLimb">#FF000000</item>
         <item name="robotHand">#FF0033AA</item>
         <item name="robotFoot">#FF006600</item>
+    </style>
+
+    <style name="ActionBar.EinkColour" parent="Widget.AppCompat.Light.ActionBar.Solid">
+        <item name="background">@drawable/bar_eink_colour</item>
     </style>
 </resources>

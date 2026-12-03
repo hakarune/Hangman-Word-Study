@@ -129,6 +129,10 @@ public final class Prefs {
         return get(context).getBoolean(KEY_MUSIC, true);
     }
 
+    public static void setMusicEnabled(Context context, boolean on) {
+        get(context).edit().putBoolean(KEY_MUSIC, on).apply();
+    }
+
     /** Music level, 0-100. Low by default: it plays under speech, not over it. */
     public static int musicVolume(Context context) {
         return get(context).getInt(KEY_MUSIC_VOLUME, 35);

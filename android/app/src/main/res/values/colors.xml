@@ -20,4 +20,6 @@
     <color name="robot_limb">#8A939C</color>
     <color name="robot_hand">#25A1FB</color>
     <color name="robot_foot">#11B13A</color>
+    <!-- Top-bar icons: the day bar is dark, the night bar is light. -->
+    <color name="bar_icon">#FFFFFFFF</color>
 </resources>

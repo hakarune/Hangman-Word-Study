@@ -221,4 +221,6 @@
     <string name="theme_switched">Tema: %1$s</string>
     <string name="card_direction_word">Palavra primeiro</string>
     <string name="card_direction_meaning">Significado primeiro</string>
+    <string name="action_music_on">Ligar a música</string>
+    <string name="action_music_off">Desligar a música</string>
 </resources>

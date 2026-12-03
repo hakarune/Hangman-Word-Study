@@ -1,0 +1,13 @@
+<!-- The E-ink Colour header. Pastel on purpose: a Kaleido panel renders colour
+     at a fraction of the saturation it is given, so a saturated gradient reads
+     as muddy grey, while these stay light enough for black text at well over
+     the 4.5:1 the rest of the app holds to. -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <gradient
+        android:angle="0"
+        android:startColor="#FFCFE8F7"
+        android:centerColor="#FFF7DCE8"
+        android:endColor="#FFFBF1CC"
+        android:type="linear" />
+</shape>

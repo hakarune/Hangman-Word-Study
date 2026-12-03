@@ -30,6 +30,13 @@
         <attr name="robotHand" />
         <attr name="robotFoot" />
     </declare-styleable>
+    <!-- Icon colour for the buttons in the top bar. Set per theme rather than
+         derived: menu icons are inflated against the activity's theme, not the
+         action bar's overlay, so textColorPrimaryInverse gave a dark icon on the
+         Panda theme's dark bar and a white one on e-ink's white bar - invisible
+         in both cases. -->
+    <attr name="hangmanBarIcon" format="color" />
+
     <!-- Theme scenery. A theme that sets none of these draws exactly as before: a
          bare figure on the page background, which is what the e-ink themes want. -->
     <attr name="hangmanBackdrop" format="reference" />

@@ -545,6 +545,7 @@ public class MainActivity extends AppCompatActivity {
 
     @Override
     public boolean onPrepareOptionsMenu(Menu menu) {
+        Music.applyIcon(this, menu.findItem(R.id.action_music));
         menu.findItem(R.id.action_reset_wordlist).setVisible(WordLists.hasCustom(this));
         return super.onPrepareOptionsMenu(menu);
     }
@@ -552,6 +553,11 @@ public class MainActivity extends AppCompatActivity {
     @Override
     public boolean onOptionsItemSelected(MenuItem item) {
         int id = item.getItemId();
+        if (id == R.id.action_music) {
+            Music.toggle(this);
+            invalidateOptionsMenu();
+            return true;
+        }
         if (id == R.id.action_theme) {
             Themes next = Themes.cycle(this);
             Toast.makeText(this, getString(R.string.theme_switched,

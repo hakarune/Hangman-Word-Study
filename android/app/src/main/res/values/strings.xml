@@ -216,4 +216,6 @@
     <string name="theme_switched">Theme: %1$s</string>
     <string name="card_direction_word">Word first</string>
     <string name="card_direction_meaning">Meaning first</string>
+    <string name="action_music_on">Turn music on</string>
+    <string name="action_music_off">Turn music off</string>
 </resources>

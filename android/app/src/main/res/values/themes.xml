@@ -2,6 +2,7 @@
 <resources>
 
     <style name="Theme.Hangman" parent="Theme.AppCompat.DayNight">
+        <item name="hangmanBarIcon">@color/bar_icon</item>
         <item name="colorPrimary">@color/primary</item>
         <item name="colorPrimaryDark">@color/primary_dark</item>
         <item name="colorAccent">@color/accent</item>
@@ -23,6 +24,7 @@
       would end up with grey-on-grey, which is the worst case for the panel.
     -->
     <style name="Theme.HangmanEink" parent="Theme.AppCompat.Light">
+        <item name="hangmanBarIcon">#FF000000</item>
         <item name="colorPrimary">#FFFFFFFF</item>
         <item name="colorPrimaryDark">#FF000000</item>
         <item name="colorAccent">#FF000000</item>

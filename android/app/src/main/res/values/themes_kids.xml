@@ -12,6 +12,7 @@
 
     <!-- Zoo: warm savannah colours, rounded handwriting. -->
     <style name="Theme.Hangman.Zoo" parent="Theme.AppCompat.Light">
+        <item name="hangmanBarIcon">#FF3E2A12</item>
         <item name="colorPrimary">#FFE8A33D</item>
         <!-- Header text is chosen from the header colour, not the
              theme's overall lightness: several themes pair a dark bar
@@ -42,6 +43,7 @@
 
     <!-- Panda: black, white and one green. Reads well on e-ink too. -->
     <style name="Theme.Hangman.Panda" parent="Theme.AppCompat.Light">
+        <item name="hangmanBarIcon">#FFFFFFFF</item>
         <item name="colorPrimary">#FF2B2B2B</item>
         <!-- Header text is chosen from the header colour, not the
              theme's overall lightness: several themes pair a dark bar
@@ -72,6 +74,7 @@
 
     <!-- Space: deep navy, star-white, a warm planet orange. -->
     <style name="Theme.Hangman.Space" parent="Theme.AppCompat">
+        <item name="hangmanBarIcon">#FF0B1026</item>
         <item name="colorPrimary">#FF7FD1FF</item>
         <!-- Header text is chosen from the header colour, not the
              theme's overall lightness: several themes pair a dark bar
@@ -101,6 +104,7 @@
 
     <!-- KPop: stage-lit magenta and electric cyan on near-black. -->
     <style name="Theme.Hangman.KPop" parent="Theme.AppCompat">
+        <item name="hangmanBarIcon">#FFFFFFFF</item>
         <item name="colorPrimary">#FFA81A5E</item>
         <!-- Header text is chosen from the header colour, not the
              theme's overall lightness: several themes pair a dark bar
@@ -131,6 +135,7 @@
 
     <!-- Blue Dog: bright primary blue with a tan sidekick. -->
     <style name="Theme.Hangman.BlueDog" parent="Theme.AppCompat.Light">
+        <item name="hangmanBarIcon">#FFFFFFFF</item>
         <item name="colorPrimary">#FF1C6FD6</item>
         <!-- Header text is chosen from the header colour, not the
              theme's overall lightness: several themes pair a dark bar
