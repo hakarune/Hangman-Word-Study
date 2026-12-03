@@ -7,34 +7,59 @@
     android:background="?android:attr/colorBackground"
     android:padding="@dimen/screen_margin_h">
 
-    <TextView
-        android:id="@+id/card_progress"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:gravity="center"
-        android:textColor="?attr/hangmanInk"
-        android:textSize="@dimen/wrong_text_size" />
-
-    <TextView
-        android:id="@+id/card_front"
+    <!--
+      The card sits inside the theme's frame, the same one the game uses. The
+      scene is drawn behind and the card is given the frame's window as margins
+      at runtime, because where that window falls depends on which theme's
+      artwork is loaded. Themes with no scenery report the whole view as the
+      window, so the card simply fills the space as it always did.
+    -->
+    <FrameLayout
         android:layout_width="match_parent"
         android:layout_height="0dp"
-        android:layout_weight="1"
-        android:gravity="center"
-        android:padding="12dp"
-        android:textColor="?attr/hangmanInk"
-        android:textSize="@dimen/word_text_size"
-        android:textStyle="bold" />
+        android:layout_weight="1">
 
-    <TextView
-        android:id="@+id/card_back"
-        android:layout_width="match_parent"
-        android:layout_height="0dp"
-        android:layout_weight="1"
-        android:gravity="center"
-        android:padding="12dp"
-        android:textColor="?attr/hangmanInk"
-        android:textSize="@dimen/status_text_size" />
+        <io.github.hakarune.hangman.SceneView
+            android:id="@+id/card_scene"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent" />
+
+        <LinearLayout
+            android:id="@+id/card_content"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/card_progress"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:textColor="?attr/hangmanInk"
+                android:textSize="@dimen/wrong_text_size" />
+
+            <TextView
+                android:id="@+id/card_front"
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1"
+                android:gravity="center"
+                android:padding="8dp"
+                android:textColor="?attr/hangmanInk"
+                android:textSize="@dimen/word_text_size"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/card_back"
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1"
+                android:gravity="center"
+                android:padding="8dp"
+                android:textColor="?attr/hangmanInk"
+                android:textSize="@dimen/status_text_size" />
+        </LinearLayout>
+    </FrameLayout>
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -67,11 +92,26 @@
             android:text="@string/card_next" />
     </LinearLayout>
 
-    <Button
-        android:id="@+id/card_flip"
-        style="@style/KeyButton"
+    <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="4dp"
-        android:text="@string/card_show" />
+        android:orientation="horizontal">
+        <Button
+            android:id="@+id/card_flip"
+            style="@style/KeyButton"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_marginEnd="4dp"
+            android:text="@string/card_show" />
+        <!-- The direction was already a setting, but nobody found it there. -->
+        <Button
+            android:id="@+id/card_direction"
+            style="@style/KeyButton"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="@string/card_direction_word" />
+    </LinearLayout>
 </LinearLayout>

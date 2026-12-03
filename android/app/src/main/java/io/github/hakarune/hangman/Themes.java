@@ -74,4 +74,19 @@ public enum Themes {
     public static int activeStyle(@NonNull Context context) {
         return active(context).style;
     }
+
+    /**
+     * Moves to the next theme and returns it, wrapping at the end.
+     *
+     * <p>For the button on the game and flash card screens. Cycling beats opening
+     * settings when the point is to see what each one looks like, and on a TV it
+     * is the difference between one press and a trip through a menu.
+     */
+    @NonNull
+    public static Themes cycle(@NonNull Context context) {
+        Themes[] all = values();
+        Themes next = all[(active(context).ordinal() + 1) % all.length];
+        Prefs.setThemeId(context, next.id);
+        return next;
+    }
 }

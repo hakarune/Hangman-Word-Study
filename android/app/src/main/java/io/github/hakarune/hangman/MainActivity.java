@@ -552,6 +552,13 @@ public class MainActivity extends AppCompatActivity {
     @Override
     public boolean onOptionsItemSelected(MenuItem item) {
         int id = item.getItemId();
+        if (id == R.id.action_theme) {
+            Themes next = Themes.cycle(this);
+            Toast.makeText(this, getString(R.string.theme_switched,
+                    getString(next.label)), Toast.LENGTH_SHORT).show();
+            recreate();
+            return true;
+        }
         if (id == R.id.action_new_game) {
             newGame();
             return true;

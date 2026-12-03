@@ -31,6 +31,7 @@ public final class Prefs {
     public static final String KEY_EINK = "pref_eink";
     public static final String KEY_THEME = "pref_theme";
     public static final String KEY_GUESS_TIER = "pref_guess_tier";
+    public static final String KEY_CARD_WORD_FIRST = "pref_card_word_first";
     public static final String KEY_MUSIC = "pref_music";
     public static final String KEY_MUSIC_VOLUME = "pref_music_volume";
 
@@ -179,7 +180,11 @@ public final class Prefs {
 
     /** Flash cards: word on the front, or its meaning on the front. */
     public static boolean flashcardWordFirst(Context context) {
-        return get(context).getBoolean("pref_card_word_first", true);
+        return get(context).getBoolean(KEY_CARD_WORD_FIRST, true);
+    }
+
+    public static void setFlashcardWordFirst(Context context, boolean wordFirst) {
+        get(context).edit().putBoolean(KEY_CARD_WORD_FIRST, wordFirst).apply();
     }
 
     public static boolean flashcardShuffle(Context context) {
@@ -208,6 +213,10 @@ public final class Prefs {
 
     /** The chosen theme id, or null when the user has never picked one. */
     @Nullable
+    public static void setThemeId(Context context, String id) {
+        get(context).edit().putString(KEY_THEME, id).apply();
+    }
+
     public static String themeId(Context context) {
         return get(context).getString(KEY_THEME, null);
     }

@@ -3,10 +3,12 @@
 package io.github.hakarune.hangman;
 
 import android.os.Bundle;
+import android.widget.Toast;
 import android.os.Handler;
 import android.os.Looper;
 import android.view.MenuItem;
 import android.view.View;
+import android.view.ViewGroup;
 import android.widget.Button;
 import android.widget.TextView;
 
@@ -42,6 +44,7 @@ public class FlashcardActivity extends AppCompatActivity {
     private TextView backView;
     private TextView progressView;
     private Button flipButton;
+    private Button directionButton;
     private Button speakButton;
 
     private List<WordEntry> cards = new ArrayList<>();
@@ -63,6 +66,25 @@ public class FlashcardActivity extends AppCompatActivity {
         progressView = findViewById(R.id.card_progress);
         flipButton = findViewById(R.id.card_flip);
         speakButton = findViewById(R.id.card_speak);
+        directionButton = findViewById(R.id.card_direction);
+
+        // Lay the card out inside the theme's frame. The window depends on which
+        // artwork the theme loaded, so it arrives from the view rather than being
+        // known here; posting the change keeps it out of the layout pass that
+        // produced it.
+        final View content = findViewById(R.id.card_content);
+        SceneView scene = findViewById(R.id.card_scene);
+        scene.setOnWindowChanged(window -> {
+            final int left = window.left, top = window.top;
+            final int right = scene.getWidth() - window.right;
+            final int bottom = scene.getHeight() - window.bottom;
+            content.post(() -> {
+                ViewGroup.MarginLayoutParams lp =
+                        (ViewGroup.MarginLayoutParams) content.getLayoutParams();
+                lp.setMargins(left, top, right, bottom);
+                content.setLayoutParams(lp);
+            });
+        });
 
         if (savedInstanceState != null) {
             index = savedInstanceState.getInt(STATE_INDEX, 0);
@@ -71,6 +93,11 @@ public class FlashcardActivity extends AppCompatActivity {
 
         flipButton.setOnClickListener(v -> {
             flipped = !flipped;
+            render();
+        });
+        directionButton.setOnClickListener(v -> {
+            Prefs.setFlashcardWordFirst(this, !Prefs.flashcardWordFirst(this));
+            flipped = false;
             render();
         });
         findViewById(R.id.card_next).setOnClickListener(v -> move(1));
@@ -142,11 +169,15 @@ public class FlashcardActivity extends AppCompatActivity {
             backView.setText("");
             progressView.setText("");
             flipButton.setEnabled(false);
+            directionButton.setEnabled(false);
             return;
         }
         flipButton.setEnabled(true);
+        directionButton.setEnabled(true);
         WordEntry card = cards.get(index);
         boolean wordFirst = Prefs.flashcardWordFirst(this);
+        directionButton.setText(wordFirst
+                ? R.string.card_direction_word : R.string.card_direction_meaning);
         String front = wordFirst ? card.word : backOf(card);
         String back = wordFirst ? backOf(card) : card.word;
 
@@ -191,6 +222,13 @@ public class FlashcardActivity extends AppCompatActivity {
     @Override
     public boolean onOptionsItemSelected(MenuItem item) {
         int id = item.getItemId();
+        if (id == R.id.action_theme) {
+            Themes next = Themes.cycle(this);
+            Toast.makeText(this, getString(R.string.theme_switched,
+                    getString(next.label)), Toast.LENGTH_SHORT).show();
+            recreate();
+            return true;
+        }
         if (id == android.R.id.home) {
             finish();
             return true;

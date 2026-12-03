@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Hangman</string>
+    <string name="app_name">Word Study</string>
 
     <string name="loading">Loading word list…</string>
     <string name="game_over">Game over</string>
@@ -212,4 +212,8 @@
     <string name="settings_music_summary">A quiet loop while you play</string>
     <string name="settings_music_volume">Music volume</string>
     <string name="settings_music_volume_summary">The music drops automatically while a word is read aloud</string>
+    <string name="action_theme">Next theme</string>
+    <string name="theme_switched">Theme: %1$s</string>
+    <string name="card_direction_word">Word first</string>
+    <string name="card_direction_meaning">Meaning first</string>
 </resources>

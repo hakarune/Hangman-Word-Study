@@ -5,7 +5,7 @@
   was also missing its closing tag.
 -->
 <resources>
-    <string name="app_name">Forca</string>
+    <string name="app_name">Word Study</string>
 
     <string name="loading">Carregando lista de palavras…</string>
     <string name="game_over">Fim de jogo</string>
@@ -217,4 +217,8 @@
         <item>kpop</item>
         <item>blue_dog</item>
     </string-array>
+    <string name="action_theme">Próximo tema</string>
+    <string name="theme_switched">Tema: %1$s</string>
+    <string name="card_direction_word">Palavra primeiro</string>
+    <string name="card_direction_meaning">Significado primeiro</string>
 </resources>
