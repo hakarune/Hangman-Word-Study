@@ -34,6 +34,8 @@ import re
 import sys
 import urllib.request
 
+import wordsafety
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))   # repo root
 RAW = os.path.join(ROOT, "shared", "wordlists")
@@ -121,11 +123,36 @@ def load_frequency():
 
 
 def load_bundled():
+    """The bundled dictionary, with anything unfit for a children's game removed.
+
+    Filtering here rather than per list means every band inherits it. It mattered:
+    "gay" had landed in beginner, "lesbian" and "sexual" in elementary - a list
+    aimed at seven-year-olds - purely because they are common enough words for the
+    frequency bands to pick up. Nothing about the banding was going to catch that.
+
+    Running this again over an already-filtered wordlist.dat is a no-op, so the
+    file stays stable and --check stays honest.
+    """
     with open(os.path.join(RAW, "wordlist.dat"), encoding="utf-8") as fh:
-        return [w for w in (line.strip().lower() for line in fh) if w]
+        words = [w for w in (line.strip().lower() for line in fh) if w]
+    kept = [w for w in words
+            if not wordsafety.blocked_word(w) and w not in NOT_WORDS]
+    removed = len(words) - len(kept)
+    if removed:
+        print(f"  removed {removed} words unfit for a children's game",
+              file=sys.stderr)
+    return kept
 
 
 MIN_LEN = 3
+
+# Entries the frequency list carries that are not words anyone should be asked to
+# spell: clipped forms, a transcribed hesitation, a baseball team. They come from
+# web text, where "def" and "lib" are common for reasons that have nothing to do
+# with English vocabulary.
+NOT_WORDS = {
+    "bio", "def", "h'm", "hist", "hon", "lib", "mag", "rec", "sox", "tony",
+}
 
 # Letters plus the two marks that belong in a word. Permitted from middle school
 # upwards; the earlier grades stay strictly alphabetic.
@@ -197,6 +224,10 @@ def build():
         and len(w) >= 7
     )
 
+    # "All" is a playable selection in its own right, so it ships filtered as
+    # well; it is written from the same already-filtered source.
+    lists["all"] = sorted(words)
+
     check(lists, known)
     return lists
 
@@ -207,6 +238,10 @@ def check(lists, known):
         assert words, f"{name} is empty"
         assert len(words) == len(set(words)), f"{name} has duplicates"
         assert all(w == w.strip().lower() for w in words), f"{name} not normalised"
+        if name == "all":
+            # "All" is the bundled dictionary as it comes, not a band built to the
+            # rules below: it keeps its multi-word and two-letter entries.
+            continue
         assert all(" " not in w for w in words), f"{name} has multi-word entries"
         assert name == "sight" or all(len(w) >= MIN_LEN for w in words), \
             f"{name} has words shorter than {MIN_LEN} letters"
@@ -214,6 +249,9 @@ def check(lists, known):
     for name in ("sight", "beginner", "elementary"):
         bad = [w for w in lists[name] if not w.isalpha()]
         assert not bad, f"{name} should be punctuation-free, found {bad[:5]}"
+
+    assert not [w for w in lists["all"] if wordsafety.blocked_word(w)], \
+        "the All list still contains a blocked word"
 
     graded = ["beginner", "elementary", "middle", "high", "college"]
     for i, a in enumerate(graded):
@@ -233,6 +271,8 @@ def check(lists, known):
 
 
 def path_for(name):
+    if name == "all":
+        return os.path.join(RAW, "wordlist.dat")
     return os.path.join(RAW, f"wordlist_{name}.dat")
 
 

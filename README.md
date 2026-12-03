@@ -71,6 +71,30 @@ build of the latest commit.
 - Wrong letters are listed under the word.
 - Each wrong guess adds a piece to the robot. Complete the robot and you lose.
 
+## Content in the built-in lists
+
+This app is used by children — the sight-word list exists because five-year-olds
+learn from it — so the lists and definitions it ships with stay clear of sexual
+content, slurs and adult subject matter. `shared/tools/wordsafety.py` holds the
+rules; the generators apply them, and `shared/tools/audit_content.py` re-checks
+the committed files in CI so a word added by hand is caught too. The bias is
+towards removing too much: a missing word costs a player nothing.
+
+This applies to the **built-in** lists only. Imported lists are never filtered —
+what belongs on your own device is your decision.
+
+Definitions come from two places. `shared/wordlists/definitions_core.dat` is
+written by hand and wins over everything else: WordNet is a lexical database of
+content words and has no entry at all for "the", "and" or "she", while the
+entries it does have for short function words are the wrong sense entirely —
+"me" is the state of Maine, "a" the angstrom, "am" the element americium. Those
+are the first words a child learning to read meets. Everything else comes from
+Princeton WordNet, whose licence permits redistribution, with the sense chosen by
+tag count from a hand-tagged corpus rather than by database order.
+
+Every graded list — sight, beginner, elementary, middle and high — is fully
+defined. The college list, which is the long tail of the dictionary, is at 89%.
+
 ## Word lists and difficulty
 
 **Menu → Settings → Word list** chooses what you're guessing from:

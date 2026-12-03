@@ -12,6 +12,9 @@ tasks.register('syncSharedWordlists', Copy) {
     from sharedWordlists
     into generatedRaw.map { it.dir("raw") }
     include '**/*.dat'
+    // definitions_core.dat is an input to the definitions generator, not app
+    // data: its contents are already merged into definitions.dat.
+    exclude 'definitions_core.dat'
 }
 tasks.named('preBuild') { dependsOn 'syncSharedWordlists' }
 

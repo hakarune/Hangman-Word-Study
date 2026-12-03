@@ -60,6 +60,12 @@ jobs:
       - name: Check generated definitions are current
         run: python3 shared/tools/generate_definitions.py --check
 
+      # The generators filter as they build, but a filter only protects what it
+      # is run over. This checks the committed files, so a word or definition
+      # edited by hand is caught too.
+      - name: Audit shipped words and definitions for unsuitable content
+        run: python3 shared/tools/audit_content.py
+
       - name: Run JVM unit tests
         working-directory: android
         run: |

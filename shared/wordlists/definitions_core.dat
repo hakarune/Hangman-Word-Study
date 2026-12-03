@@ -1,0 +1,451 @@
+# Hand-written definitions, authoritative over WordNet.
+#
+# WordNet has no entry for a function word - "the", "and", "of", "she" - and
+# the entries it does have for short ones are the wrong sense entirely: "me" is
+# the state of Maine, "a" the angstrom, "am" the element americium, "ate" a
+# Greek goddess. Those are the first words a child learning to read meets, so
+# they are written out here instead, in language a five-year-old can use.
+#
+# This covers every word in wordlist_sight.dat. Format: word<TAB>definition.
+# Add to it freely; anything here wins over the generated glosses.
+a	Used before a naming word to mean one of something
+about	Having to do with; nearly
+after	Later than; following behind
+again	One more time
+all	Every one; the whole of it
+always	Every time; at all times
+am	The word "be" used with "I"
+an	Used before a vowel sound to mean one
+and	Along with; as well as
+any	One or some, it does not matter which
+apple	A round fruit with firm sweet flesh
+are	The word "be" used with "you", "we" or "they"
+around	On every side of; in a circle
+as	To the same amount; while
+ask	To put a question, or to say you want something
+at	In or near a place
+ate	Past tense of eat
+away	To or at another place
+baby	A very young child
+back	The side behind; to return
+ball	A round thing used in games
+be	To exist or to happen
+bear	A big heavy animal with thick fur
+because	For the reason that
+bed	A piece of furniture to sleep on
+been	Past form of be
+before	Earlier than; in front of
+bell	A metal cup that rings when struck
+best	Better than all the others
+better	More good than something else
+big	Large in size
+bird	An animal with feathers, wings and a beak
+birthday	The day each year when you were born
+black	The colour of night or coal
+blue	The colour of a clear sky
+boat	A small craft for travelling on water
+both	The two together
+box	A container with flat sides
+boy	A male child
+bread	A baked food made from flour
+bring	To carry something to a place
+brother	A boy with the same parents as you
+brown	The colour of earth or wood
+but	Apart from that; however
+buy	To get something by paying for it
+by	Beside; through the action of
+cake	A sweet food made from batter and baked
+call	To shout out, or to give a name to
+came	Past tense of come
+can	To be able to
+car	A road vehicle with four wheels
+carry	To hold something and take it along
+cat	A small furry pet that purrs
+chair	A seat with a back for one person
+chicken	A farm bird kept for eggs and meat
+children	More than one child
+clean	Free from dirt
+coat	A warm garment worn over clothes
+cold	Having a low temperature
+come	To move towards a place
+corn	A tall plant with yellow seeds on a cob
+could	Was able to
+cow	A large farm animal that gives milk
+cut	To divide with something sharp
+day	The time between sunrise and sunset
+did	Past tense of do
+do	To carry out an action
+does	The word "do" used with he, she or it
+dog	A friendly pet that barks
+doll	A toy shaped like a person
+done	Finished
+door	A panel that opens to let you in or out
+down	Towards a lower place
+draw	To make a picture with lines
+drink	To swallow liquid
+duck	A water bird with a flat beak
+eat	To take in food
+egg	A rounded shell holding a baby bird before it hatches
+eight	The number 8
+every	Each one of them
+eye	The part of the body you see with
+fall	To drop downwards
+far	A long way off
+farm	Land where crops are grown and animals kept
+farmer	A person who works on a farm
+fast	Moving quickly
+father	A male parent
+feet	More than one foot
+find	To come upon something you were looking for
+fire	The flame and heat of something burning
+first	Coming before all the others
+fish	An animal that lives and swims in water
+five	The number 5
+floor	The flat surface you walk on indoors
+flower	The coloured part of a plant that blooms
+fly	To move through the air
+for	Meant to be given to or used by
+found	Past tense of find
+four	The number 4
+from	Starting at; out of
+full	Holding as much as it can
+funny	Making you laugh
+game	Something you play for fun
+garden	Ground where flowers or vegetables grow
+gave	Past tense of give
+get	To take or receive
+girl	A female child
+give	To hand something over
+go	To move from one place to another
+goes	The word "go" used with he, she or it
+going	Moving towards a place
+good	Of a kind that pleases
+got	Past tense of get
+grass	The green plant that covers a lawn
+green	The colour of leaves and grass
+ground	The surface of the earth
+grow	To get bigger
+had	Past tense of have
+hand	The part of the body at the end of the arm
+has	The word "have" used with he, she or it
+have	To own or hold
+he	That boy or man
+head	The part of the body above the neck
+help	To make things easier for someone
+her	Belonging to that girl or woman
+here	In this place
+hill	A raised piece of land
+him	That boy or man
+his	Belonging to that boy or man
+hold	To keep something in your hand
+home	The place where you live
+horse	A large animal people ride
+hot	Having a high temperature
+house	A building people live in
+how	In what way
+hurt	To cause pain
+i	The word you use for yourself
+if	On the chance that
+in	Inside
+into	To the inside of
+is	The word "be" used with he, she or it
+it	That thing
+its	Belonging to that thing
+jump	To push off the ground with your legs
+just	Only; a moment ago
+keep	To go on having
+kind	Friendly and caring; a sort of thing
+kitty	A pet name for a cat
+know	To have something in your mind as true
+laugh	To make the sound of being amused
+leg	The part of the body you stand on
+let	To allow
+letter	A sign that stands for a sound; a note you send
+light	Brightness that lets you see; not heavy
+like	To be fond of; similar to
+little	Small
+live	To be alive; to have your home somewhere
+long	Measuring a lot from end to end
+look	To turn your eyes towards
+made	Past tense of make
+make	To build or create
+man	A grown male person
+many	A large number of
+may	To be allowed to
+me	The word you use for yourself after a verb
+men	More than one man
+milk	The white drink that comes from cows
+money	Coins and notes used to buy things
+morning	The early part of the day
+mother	A female parent
+much	A large amount of
+must	To have to
+my	Belonging to me
+myself	Me and nobody else
+name	What someone or something is called
+nest	The home a bird builds for its eggs
+never	Not at any time
+new	Made or got a short time ago
+night	The dark time when the sun is down
+no	Not so; not any
+not	In no way
+now	At this moment
+of	Belonging to; made from
+off	Away from; not on
+old	Having lived a long time
+on	Resting upon
+once	One time
+one	The number 1
+only	No more than
+open	Not shut
+or	Showing a choice between things
+our	Belonging to us
+out	Away from the inside
+over	Above; finished
+own	Belonging to yourself
+paper	Thin sheets for writing or drawing on
+party	A gathering of people having fun
+pick	To choose, or to pluck
+picture	A drawing, painting or photograph
+pig	A farm animal with a snout
+play	To take part in a game
+please	A polite word used when asking
+pretty	Pleasant to look at
+pull	To draw something towards you
+put	To place somewhere
+rabbit	A small animal with long ears
+rain	Water falling from the clouds
+ran	Past tense of run
+read	To look at words and understand them
+red	The colour of blood
+ride	To be carried along on something
+right	Correct; the side opposite left
+ring	A circle; to make a bell sound
+robin	A small bird with a red breast
+round	Shaped like a circle or ball
+run	To move quickly on your legs
+said	Past tense of say
+saw	Past tense of see
+say	To speak words
+school	A place where children learn
+see	To take in with your eyes
+seed	The small part of a plant a new one grows from
+seven	The number 7
+shall	Used to say what will happen
+she	That girl or woman
+sheep	A farm animal with a woolly coat
+shoe	A covering worn on the foot
+show	To let someone see
+sing	To make music with your voice
+sister	A girl with the same parents as you
+sit	To rest on your bottom
+six	The number 6
+sleep	To rest with your eyes closed
+small	Little in size
+snow	Soft white flakes that fall in cold weather
+so	For that reason; to such an amount
+some	An amount of, but not all
+song	A piece of music you sing
+soon	In a short time
+squirrel	A small bushy-tailed animal that climbs trees
+start	To begin
+stick	A thin piece of wood; to fix in place
+stop	To come to an end
+street	A road with houses along it
+sun	The bright star that gives us daylight
+table	A piece of furniture with a flat top
+take	To get hold of and carry away
+tell	To say something to someone
+ten	The number 10
+thank	To say you are grateful
+that	The one over there
+the	Used before a naming word for a certain one
+their	Belonging to them
+them	Those people or things
+then	At that time; next
+there	In that place
+these	The ones near us
+they	Those people or things
+thing	Any object you can name
+think	To use your mind
+this	The one near us
+those	The ones over there
+three	The number 3
+time	What clocks measure
+to	Towards
+today	This day
+together	With each other
+too	As well; more than enough
+top	The highest part
+toy	Something a child plays with
+tree	A tall plant with a trunk and branches
+try	To make an effort
+two	The number 2
+under	Below
+up	Towards a higher place
+upon	On
+us	Me and the others with me
+use	To put something to work
+very	To a great amount
+walk	To move along on your feet
+want	To wish for
+warm	Pleasantly hot
+was	Past tense of "be" with I, he, she or it
+wash	To clean with water
+watch	To look at for a while; a small clock worn on the wrist
+water	The clear liquid we drink
+way	A road or path; how something is done
+we	Me and the others with me
+well	In a good manner; a deep hole for water
+went	Past tense of go
+were	Past tense of "be" with you, we or they
+what	Used to ask which thing
+when	At what time
+where	In what place
+which	Used to ask about a choice
+white	The colour of snow
+who	Used to ask which person
+why	For what reason
+will	Going to happen
+wind	Air that is moving
+window	An opening with glass that lets light in
+wish	To want something to happen
+with	In the company of
+wood	The hard part of a tree
+work	Effort you put into a job
+would	Used to say what might happen
+write	To make letters and words
+yellow	The colour of the sun
+yes	Showing you agree
+you	The person being spoken to
+your	Belonging to you
+against	Touching; opposed to
+ain't	A non-standard short form of "is not" or "have not"
+although	Even though
+among	Surrounded by; shared out between
+amongst	Another spelling of among
+anybody	Any person at all
+anyone	Any person at all
+anything	Any thing at all
+anytime	At whatever moment
+aren't	Short for "are not"
+aye	An old word for yes
+beside	Next to
+can't	Short for "cannot"
+cattle	Cows and bulls kept on a farm
+couldn't	Short for "could not"
+didn't	Short for "did not"
+doesn't	Short for "does not"
+don't	Short for "do not"
+during	All through a stretch of time
+else	Other than that; instead
+everybody	Every person
+everyone	Every person
+everything	All the things there are
+gonna	A spoken short form of "going to"
+gotta	A spoken short form of "got to"
+groundwater	Water held under the ground
+hadn't	Short for "had not"
+hasn't	Short for "has not"
+haven't	Short for "have not"
+he'd	Short for "he had" or "he would"
+he'll	Short for "he will"
+he's	Short for "he is" or "he has"
+here's	Short for "here is"
+herself	That girl or woman and nobody else
+hey	A word used to call attention
+himself	That boy or man and nobody else
+housewares	Pots, pans and other goods for the home
+how's	Short for "how is"
+i'd	Short for "I had" or "I would"
+i'll	Short for "I will"
+i'm	Short for "I am"
+i've	Short for "I have"
+isn't	Short for "is not"
+it'd	Short for "it had" or "it would"
+it'll	Short for "it will"
+it's	Short for "it is" or "it has"
+itself	That thing and nothing else
+keyword	A word used to search for something
+let's	Short for "let us"
+master's	A university degree above a bachelor's
+mayn't	An old short form of "may not"
+mightn't	Short for "might not"
+motherboard	The main circuit board inside a computer
+mustn't	Short for "must not"
+needn't	Short for "need not"
+nor	And not; used after "neither"
+nor'easter	A storm with strong winds from the north-east
+offline	Not connected to a network
+onto	To a place on top of
+oops	A word said after a small mistake
+ought	Should
+oughtn't	Short for "ought not"
+ours	Belonging to us
+ourselves	Us and nobody else
+per	For each
+rehab	Treatment to help someone get well again
+remix	A new version of a piece of music
+roger	A word meaning "message received"
+sans	Without
+shan't	Short for "shall not"
+she'd	Short for "she had" or "she would"
+she'll	Short for "she will"
+she's	Short for "she is" or "she has"
+should	Ought to
+shouldn't	Short for "should not"
+since	From then until now; because
+something	A thing you cannot or need not name
+stat	A single piece of recorded information
+stats	Numbers that record facts about something
+than	Used when comparing two things
+that's	Short for "that is"
+thee	An old word for you
+themselves	Those people and nobody else
+there's	Short for "there is"
+they'd	Short for "they had" or "they would"
+they'll	Short for "they will"
+they're	Short for "they are"
+they've	Short for "they have"
+thru	An informal spelling of through
+thy	An old word for your
+toward	In the direction of
+towards	Another spelling of toward
+turbo	A fan that forces air into an engine to boost its power
+unless	Except if
+until	Up to the time that
+unto	An old word for to
+versus	Against, as in a match or a case
+via	By way of
+wanna	A spoken short form of "want to"
+wasn't	Short for "was not"
+we'd	Short for "we had" or "we would"
+we'll	Short for "we will"
+we're	Short for "we are"
+we've	Short for "we have"
+weren't	Short for "were not"
+what's	Short for "what is"
+whenever	At any time that
+where's	Short for "where is"
+whereas	While on the other hand
+whether	Used when there is a choice
+whilst	Another word for while
+who'd	Short for "who had" or "who would"
+who'll	Short for "who will"
+who're	Short for "who are"
+who's	Short for "who is" or "who has"
+who've	Short for "who have"
+whom	Used instead of "who" after a verb or preposition
+whose	Belonging to which person
+why'd	Short for "why did"
+without	Not having
+won't	Short for "will not"
+would've	Short for "would have"
+wouldn't	Short for "would not"
+y'all	A spoken short form of "you all"
+you'd	Short for "you had" or "you would"
+you'll	Short for "you will"
+you're	Short for "you are"
+you've	Short for "you have"
+yours	Belonging to you
+yourself	You and nobody else
