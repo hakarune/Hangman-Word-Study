@@ -48,10 +48,6 @@ public class RobotView extends FrameLayout {
     /** Indices into {@link #PARTS} that the losing face replaces. */
     private static final int EYE_L = 10, EYE_R = 11, MOUTH = 12;
 
-    public static int partCount() {
-        return PARTS.length;
-    }
-
     /** Where the figure sits inside the gallows, in viewport units of 425x900. */
     private static final float GALLOWS_SCALE = 0.60f;
     private static final float GALLOWS_DX = 100f / 425f;
@@ -396,17 +392,5 @@ public class RobotView extends FrameLayout {
         v.setScaleY(scale);
         v.setTranslationX(anchorX * (w - base[2] * scale) / 2f);
         v.setTranslationY((h - base[3] * scale) / 2f);
-    }
-
-    /** Re-reads the theme colour; call after the theme changes. */
-    public void refreshTint() {
-        int[] palette = palette(getContext());
-        gallows.setColorFilter(inkColour(getContext()));
-        for (int i = 0; i < layers.length; i++) {
-            layers[i].setColorFilter(palette[SLOT[i]]);
-        }
-        deadEyeL.setColorFilter(palette[0]);
-        deadEyeR.setColorFilter(palette[0]);
-        frown.setColorFilter(palette[0]);
     }
 }

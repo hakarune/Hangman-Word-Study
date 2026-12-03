@@ -33,9 +33,15 @@ import numpy as np
 from PIL import Image
 from scipy import ndimage
 
-ART = "art/theme art"
-DRAWABLE = "android/app/src/main/res/drawable-nodpi"
-VALUES = "android/app/src/main/res/values/theme_art.xml"
+# Paths are anchored to this file, not the working directory, so the generator
+# behaves the same wherever it is run from. The other generators already do this.
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(os.path.dirname(HERE))
+
+ART = os.path.join(ROOT, "art", "theme art")
+DRAWABLE = os.path.join(ROOT, "android", "app", "src", "main", "res", "drawable-nodpi")
+VALUES = os.path.join(ROOT, "android", "app", "src", "main", "res", "values",
+                      "theme_art.xml")
 
 FRAME_PX = 900      # a frame is the largest thing drawn; 900 covers a 1080p TV
 DECOR_PX = 560      # decorations render at roughly a sixth of the screen
@@ -239,7 +245,7 @@ def main():
         stale = [p for p, data in written.items()
                  if not os.path.exists(p) or open(p, "rb").read() != data]
         for p in stale:
-            print(f"  out of date: {p}", file=sys.stderr)
+            print(f"  out of date: {os.path.relpath(p, ROOT)}", file=sys.stderr)
         if stale:
             print(f"{len(stale)} file(s) differ from the artwork; "
                   f"re-run without --check", file=sys.stderr)
@@ -253,7 +259,7 @@ def main():
         with open(p, "wb") as fh:
             fh.write(data)
         total += len(data)
-        print(f"  {p}  {len(data) / 1024:.1f} KB")
+        print(f"  {os.path.relpath(p, ROOT)}  {len(data) / 1024:.1f} KB")
     print(f"  {len(written)} files, {total / 1024:.0f} KB total")
     return 0
 

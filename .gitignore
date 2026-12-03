@@ -15,3 +15,7 @@ local.properties
 # terms that belong in a GPLv3 repository - see CREDITS.md.
 shared/tools/frequency-list.txt
 shared/tools/wordnet/
+
+# Device screenshots used while testing. Useful to keep locally, but they are
+# multi-megabyte phone captures and were over half the size of the repository.
+screenshots/
