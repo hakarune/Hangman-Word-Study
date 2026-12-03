@@ -97,6 +97,9 @@ public class MainActivity extends AppCompatActivity {
             speakButton.setVisibility(View.GONE);
         }
         hintButton = findViewById(R.id.hint);
+        // Same state list as the keys, so a spent hint reads as spent rather than
+        // as a live button that happens to do nothing.
+        hintButton.setTextColor(keyTextColours());
         hintButton.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
@@ -296,8 +299,13 @@ public class MainActivity extends AppCompatActivity {
             GridLayout.LayoutParams params = new GridLayout.LayoutParams();
             params.width = 0;
             params.height = GridLayout.LayoutParams.WRAP_CONTENT;
+            // Columns are weighted so the keys share the width evenly. Rows are not:
+            // a row weight makes the grid claim whatever vertical space is going, and
+            // the keys grew to fill it. Pressing Hint showed this plainly - the hint
+            // button hides itself once used, and the grid ate the freed height and
+            // swelled until a single key filled the screen.
             params.columnSpec = GridLayout.spec(GridLayout.UNDEFINED, 1, 1f);
-            params.rowSpec = GridLayout.spec(GridLayout.UNDEFINED, 1, 1f);
+            params.rowSpec = GridLayout.spec(GridLayout.UNDEFINED);
             params.setGravity(Gravity.FILL_HORIZONTAL);
             params.setMargins(margin, margin, margin, margin);
             keyboard.addView(key, params);
@@ -360,8 +368,12 @@ public class MainActivity extends AppCompatActivity {
         if (!over && Prefs.showCategory(this)) {
             showClue(game.word());
         }
-        hintButton.setVisibility(!over && hintsLeft > 0 && game.hasHiddenLetter()
-                ? View.VISIBLE : View.GONE);
+        // Spent hints mark the button activated rather than hiding it, for the same
+        // reason used keys are marked rather than disabled: on a D-pad, a view that
+        // vanishes under the cursor throws focus somewhere unpredictable, and the
+        // space it frees reflows everything below it. useHint ignores a spent press.
+        hintButton.setVisibility(over ? View.GONE : View.VISIBLE);
+        hintButton.setActivated(!(hintsLeft > 0 && game.hasHiddenLetter()));
         switch (game.state()) {
             case WON:
                 wordView.setText(spaced(game.word()));
