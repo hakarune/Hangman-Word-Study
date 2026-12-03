@@ -80,6 +80,20 @@ rules; the generators apply them, and `shared/tools/audit_content.py` re-checks
 the committed files in CI so a word added by hand is caught too. The bias is
 towards removing too much: a missing word costs a player nothing.
 
+There are two standards in that file. `BLOCKED_WORDS` is explicit content.
+`CONTESTED_WORDS` is a second, separate list: subject matter that is not
+explicit but that a general-audience children's game has no reason to raise —
+gambling, alcohol, tobacco, the occult, graphic violence, and the social and
+political arguments adults are having. It is applied evenhandedly, with no side
+taken: "communist" and "conservative" both go, "patriarchy" and "supremacy"
+both go. A spelling game loses nothing by leaving the argument alone.
+
+Ordinary words that merely have a contested first sense are kept and defined in
+their plain meaning instead — "union" is the act of joining, "revolution" is one
+complete turn. Religious vocabulary is deliberately untouched: church, bible,
+pray, faith, angel, hymn, psalm, gospel and scripture are all present and
+defined plainly.
+
 This applies to the **built-in** lists only. Imported lists are never filtered —
 what belongs on your own device is your decision.
 

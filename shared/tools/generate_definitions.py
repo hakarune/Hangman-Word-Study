@@ -230,7 +230,11 @@ def base_forms(word, exceptions):
 
 def target_words():
     words = set()
-    for path in sorted(glob.glob(os.path.join(RAW, "wordlist_*.dat")) +
+    # wordlist.dat is the "All" selection and is deliberately listed separately:
+    # the wordlist_*.dat glob does not match it, so for a long time the largest
+    # list in the app - and the default one - was the only one with no
+    # definitions generated for it at all.
+    for path in sorted(glob.glob(os.path.join(RAW, "wordlist*.dat")) +
                        glob.glob(os.path.join(RAW, "category_*.dat"))):
         with open(path, encoding="utf-8") as fh:
             words |= {w for w in (l.strip().lower() for l in fh) if w}
@@ -248,8 +252,14 @@ def build():
     out = []
     stats = {"core": 0, "wordnet": 0, "unsafe": 0, "none": 0}
     for word in sorted(wanted):
-        if wordsafety.blocked_word(word):
+        if wordsafety.unsuitable_word(word):
             stats["unsafe"] += 1
+            continue
+        if word in wordsafety.CONTESTED_SENSE:
+            # An ordinary word whose first dictionary sense is the contested one.
+            # Keeping the word and giving it its plain meaning beats dropping it.
+            out.append((word, wordsafety.CONTESTED_SENSE[word]))
+            stats["core"] += 1
             continue
         if word in core:
             out.append((word, core[word]))

@@ -136,7 +136,7 @@ def load_bundled():
     with open(os.path.join(RAW, "wordlist.dat"), encoding="utf-8") as fh:
         words = [w for w in (line.strip().lower() for line in fh) if w]
     kept = [w for w in words
-            if not wordsafety.blocked_word(w) and w not in NOT_WORDS]
+            if not wordsafety.unsuitable_word(w) and w not in NOT_WORDS]
     removed = len(words) - len(kept)
     if removed:
         print(f"  removed {removed} words unfit for a children's game",
@@ -250,8 +250,8 @@ def check(lists, known):
         bad = [w for w in lists[name] if not w.isalpha()]
         assert not bad, f"{name} should be punctuation-free, found {bad[:5]}"
 
-    assert not [w for w in lists["all"] if wordsafety.blocked_word(w)], \
-        "the All list still contains a blocked word"
+    assert not [w for w in lists["all"] if wordsafety.unsuitable_word(w)], \
+        "the All list still contains an unsuitable word"
 
     graded = ["beginner", "elementary", "middle", "high", "college"]
     for i, a in enumerate(graded):

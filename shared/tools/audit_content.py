@@ -29,6 +29,8 @@ def main():
                 word = line.strip().lower()
                 if word and wordsafety.blocked_word(word):
                     problems.append(f"{name}:{n}: blocked word {word!r}")
+                elif word and wordsafety.contested_word(word):
+                    problems.append(f"{name}:{n}: contested word {word!r}")
 
     for name in ("definitions.dat", "definitions_core.dat"):
         path = os.path.join(RAW, name)
@@ -40,8 +42,8 @@ def main():
                 if not line or line.startswith("#"):
                     continue
                 word, _, text = line.partition("\t")
-                if wordsafety.blocked_word(word):
-                    problems.append(f"{name}:{n}: blocked headword {word!r}")
+                if wordsafety.unsuitable_word(word):
+                    problems.append(f"{name}:{n}: unsuitable headword {word!r}")
                 if wordsafety.blocked_text(text):
                     problems.append(f"{name}:{n}: {word!r} is defined using "
                                     f"{wordsafety.first_match(text)!r}")
