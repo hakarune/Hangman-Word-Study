@@ -22,10 +22,24 @@
         android:focusable="true"
         android:clickable="true" />
 
-    <LinearLayout
+    <!--
+      The right-hand column scrolls. On Android TV the whole column - clue, word,
+      status, two buttons and three rows of letters - is taller than a 1080p panel
+      once the overscan margins are taken off, and a LinearLayout simply clips what
+      does not fit: the first row of letters was cut in half and the other two were
+      not on screen at all, with no way to reach them. With a ScrollView the D-pad
+      scrolls a focused key into view, so every letter stays reachable whatever the
+      panel size. fillViewport keeps the column centred when it does all fit.
+    -->
+    <ScrollView
         android:layout_width="0dp"
         android:layout_height="match_parent"
         android:layout_weight="1"
+        android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
         android:orientation="vertical"
         android:gravity="center_vertical">
 
@@ -100,5 +114,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content" />
     </LinearLayout>
+
+    </ScrollView>
 
 </LinearLayout>

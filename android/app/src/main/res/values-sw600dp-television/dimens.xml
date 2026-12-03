@@ -1,13 +1,20 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- Overscan-safe margins. Android TV guidance is a 5%/10% inset, which is 27dp
-         vertical and 48dp horizontal on a 1080p panel. -->
+         vertical and 48dp horizontal on a 1080p panel.
+
+         The type and key sizes below are smaller than they first were. A 1080p TV
+         is 540dp tall; after the action bar and these margins about 430dp is left,
+         and at the old sizes the column needed roughly 540dp - so two and a half
+         rows of letters fell off the bottom of the screen. These fit. The column
+         scrolls as well, which is what guarantees the keys stay reachable on a
+         panel these estimates do not suit. -->
     <dimen name="screen_margin_h">48dp</dimen>
     <dimen name="screen_margin_v">27dp</dimen>
-    <dimen name="key_margin">6dp</dimen>
-    <dimen name="key_min_height">56dp</dimen>
-    <dimen name="key_text_size">26sp</dimen>
-    <dimen name="word_text_size">52sp</dimen>
-    <dimen name="wrong_text_size">24sp</dimen>
-    <dimen name="status_text_size">32sp</dimen>
+    <dimen name="key_margin">4dp</dimen>
+    <dimen name="key_min_height">44dp</dimen>
+    <dimen name="key_text_size">22sp</dimen>
+    <dimen name="word_text_size">38sp</dimen>
+    <dimen name="wrong_text_size">18sp</dimen>
+    <dimen name="status_text_size">22sp</dimen>
 </resources>
