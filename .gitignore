@@ -19,3 +19,6 @@ shared/tools/wordnet/
 # Device screenshots used while testing. Useful to keep locally, but they are
 # multi-megabyte phone captures and were over half the size of the repository.
 screenshots/
+
+# Personal word lists belong on the device, not in a public repository.
+my custom word lists/
