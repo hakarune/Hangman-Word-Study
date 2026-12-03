@@ -371,7 +371,7 @@ Version 2.0 was a ground-up rewrite. Everything here — the game logic, the wor
 the artwork, the build and the packaging — was written for this project.
 
 The repository moved from `Hangman-Android` once the app stopped being only a hangman
-game and only an Android one. The old repository is retired.
+game and only an Android one. The old repository has since been deleted.
 
 Several design choices are deliberate and worth knowing before changing them: minSdk
 stays at 21 so older e-ink readers keep working, which is why `androidx.core` is pinned;
