@@ -1,0 +1,13 @@
+{
+  "name": "word-study-web",
+  "private": true,
+  "description": "Word Study PWA. No build step - these are only the test dependencies.",
+  "license": "GPL-3.0-or-later",
+  "type": "module",
+  "scripts": {
+    "test": "node --test game.test.mjs app.test.mjs"
+  },
+  "devDependencies": {
+    "jsdom": "^27.0.0"
+  }
+}

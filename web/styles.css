@@ -1,0 +1,115 @@
+/* Everything themeable is a custom property, set from data/themes.json, which is
+   itself generated from the Android theme XML. One palette, two platforms. */
+:root {
+  --bg: #fffbf5; --ink: #1a1a1a; --bar: #90cAF9; --bar-icon: #1a1a1a;
+  --key-fill: #fff; --key-fill-used: #e4e0d8; --key-stroke: #4a5b6a;
+  --key-text: #1a1a1a; --key-text-used: #9a958b; --accent: #4a5b6a;
+  --gap: 8px;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; }
+body {
+  background: var(--bg); color: var(--ink);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  display: flex; flex-direction: column;
+  /* Safe areas matter on notched phones and when installed to the home screen. */
+  padding: env(safe-area-inset-top) env(safe-area-inset-right)
+           env(safe-area-inset-bottom) env(safe-area-inset-left);
+}
+.bar {
+  background: var(--bar); color: var(--bar-icon);
+  display: flex; align-items: center; gap: var(--gap);
+  padding: 10px 12px; flex: 0 0 auto;
+}
+.bar h1 { font-size: 1.05rem; margin: 0; flex: 1; font-weight: 600; }
+.bar-actions { display: flex; gap: 4px; }
+.icon {
+  background: transparent; border: 0; color: var(--bar-icon);
+  font-size: 1.25rem; line-height: 1; padding: 6px 8px; cursor: pointer;
+  border-radius: 6px; min-width: 40px; min-height: 40px;
+}
+.icon:hover, .icon:focus-visible { background: rgba(127, 127, 127, 0.25); }
+.icon[aria-pressed="false"] { opacity: 0.45; }
+
+main { flex: 1 1 auto; overflow-y: auto; padding: var(--gap); }
+.view { display: flex; flex-direction: column; gap: 6px; height: 100%; }
+[hidden] { display: none !important; }
+
+/* The scene: frame and characters behind, the figure inside the frame's window. */
+.scene { position: relative; flex: 1 1 auto; min-height: 150px; }
+.layer { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+.layer:not([src]) { display: none; }
+.backdrop { object-fit: cover; }
+.frame { transform: scale(0.86); }
+.decor { object-fit: contain; width: auto; height: 50%; top: auto; bottom: 0; inset-inline: auto; }
+.decor-left { left: 0; }
+.decor-right { right: 0; height: 44%; }
+.figure-wrap { position: absolute; display: grid; place-items: center; }
+.figure-wrap svg { width: 100%; height: 100%; }
+.card-inner { position: absolute; display: flex; flex-direction: column;
+  justify-content: center; gap: 4px; overflow: auto; padding: 6px; }
+
+.chip {
+  position: absolute; z-index: 2; background: var(--key-fill);
+  color: var(--key-text); border: 2px solid var(--key-stroke);
+  border-radius: 8px; padding: 6px 12px; font-weight: 700; cursor: pointer;
+  min-height: 40px;
+}
+.chip[data-spent="true"] { background: var(--key-fill-used); color: var(--key-text-used); }
+.chip-tl { top: 0; left: 0; }
+.chip-tr { top: 0; right: 0; }
+
+.clue { margin: 0; text-align: center; letter-spacing: 0.12em;
+  text-transform: uppercase; font-size: 0.8rem; opacity: 0.85; }
+.word { margin: 0; text-align: center; font-size: clamp(1.4rem, 7vw, 2.4rem);
+  font-weight: 700; letter-spacing: 0.1em; overflow-wrap: anywhere; }
+.status, .wrong { margin: 0; text-align: center; font-size: 0.95rem; }
+.wrong { opacity: 0.75; letter-spacing: 0.15em; text-transform: uppercase; }
+.definition { font-size: 0.95rem; opacity: 0.9; }
+.over { text-align: center; display: flex; flex-direction: column; gap: 6px; }
+
+.keys { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; flex: 0 0 auto; }
+@media (min-width: 600px) { .keys { grid-template-columns: repeat(9, 1fr); } }
+.keys button {
+  background: var(--key-fill); color: var(--key-text);
+  border: 2px solid var(--key-stroke); border-radius: 8px;
+  font-size: 1.05rem; font-weight: 700; padding: 10px 0; cursor: pointer;
+  text-transform: uppercase; min-height: 44px;
+}
+.keys button[data-used="true"] {
+  background: var(--key-fill-used); color: var(--key-text-used);
+}
+.keys button:focus-visible, .wide:focus-visible { outline: 3px solid var(--accent); }
+
+button, .filebtn, select, input[type="range"] { font: inherit; }
+.row { display: flex; gap: 6px; }
+.row > * { flex: 1; }
+.row > #card-speak { flex: 0 0 auto; min-width: 56px; }
+.row button, .wide, .filebtn {
+  background: var(--key-fill); color: var(--key-text);
+  border: 2px solid var(--key-stroke); border-radius: 8px;
+  padding: 10px 12px; cursor: pointer; min-height: 44px; text-align: center;
+}
+
+h2 { font-size: 1rem; margin: 14px 0 6px; opacity: 0.8; }
+.picker { display: flex; flex-wrap: wrap; gap: 6px; }
+.picker label {
+  border: 2px solid var(--key-stroke); border-radius: 999px;
+  padding: 7px 12px; cursor: pointer; background: var(--key-fill);
+  color: var(--key-text); font-size: 0.9rem;
+}
+.picker label:has(input:checked) { background: var(--accent); color: var(--bg); }
+.picker input { margin-inline-end: 6px; }
+.field, .check { display: flex; align-items: center; gap: 8px; margin: 8px 0; }
+.field select, .field input[type="range"] { flex: 1; }
+.help { font-size: 0.85rem; opacity: 0.8; margin: 6px 0; }
+.help a { color: inherit; }
+
+.toast {
+  position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%);
+  background: var(--ink); color: var(--bg); padding: 10px 16px;
+  border-radius: 999px; font-size: 0.9rem; z-index: 10; max-width: 90vw;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .toast { transition: opacity 0.2s; }
+}

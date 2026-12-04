@@ -1,0 +1,77 @@
+name: Deploy the web app
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'web/**'
+      - 'shared/**'
+      - 'android/app/src/main/res/values/themes*.xml'
+      - 'android/app/src/main/res/values/colors.xml'
+      - 'android/app/src/main/res/values/theme_art.xml'
+      - 'android/app/src/main/res/drawable-nodpi/**'
+      - 'android/app/src/main/res/raw/music_calm.ogg'
+      - '.github/workflows/pages.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Build and test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      # The word lists and theme palettes are read from shared/ and from the
+      # Android resources, so there is only ever one copy of either.
+      - name: Generate the web data and gather assets
+        run: python3 shared/tools/generate_web_data.py
+
+      - name: Install test dependencies
+        working-directory: web
+        run: npm install --no-audit --no-fund
+
+      - name: Test
+        working-directory: web
+        run: npm test
+
+      - name: Drop the test dependencies from what gets published
+        run: rm -rf web/node_modules web/package.json web/package-lock.json web/*.test.mjs
+
+      # Each deploy gets its own cache name, which is what retires the previous
+      # build: the service worker deletes every cache that is not the current one.
+      - name: Stamp the service worker cache
+        run: sed -i "s/word-study-v1/word-study-${GITHUB_SHA::8}/" web/sw.js
+
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: web
+
+  deploy:
+    name: Deploy
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

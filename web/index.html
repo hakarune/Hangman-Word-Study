@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#90CAF9">
+<meta name="description" content="Word Study - spelling and vocabulary practice with hangman and flash cards.">
+<title>Word Study</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Word Study">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="bar">
+  <h1 id="title">Word Study</h1>
+  <div class="bar-actions">
+    <button id="btn-music" class="icon" title="Music" aria-label="Background music">♪</button>
+    <button id="btn-theme" class="icon" title="Next theme" aria-label="Next theme">◑</button>
+    <button id="btn-cards" class="icon" title="Flash cards" aria-label="Flash cards">▤</button>
+    <button id="btn-settings" class="icon" title="Settings" aria-label="Settings">⚙</button>
+  </div>
+</header>
+
+<main>
+  <!-- Game -->
+  <section id="view-game" class="view">
+    <div id="scene" class="scene">
+      <img id="scene-backdrop" class="layer backdrop" alt="">
+      <img id="scene-frame" class="layer frame" alt="">
+      <div id="figure-wrap" class="figure-wrap"><svg id="figure" viewBox="0 0 120 160" aria-label="Hangman figure"></svg></div>
+      <img id="scene-left" class="layer decor decor-left" alt="">
+      <img id="scene-right" class="layer decor decor-right" alt="">
+      <button id="btn-hint" class="chip chip-tl">Hint</button>
+      <button id="btn-speak" class="chip chip-tr" aria-label="Read aloud">🔊</button>
+    </div>
+    <p id="clue" class="clue"></p>
+    <p id="word" class="word"></p>
+    <p id="status" class="status"></p>
+    <p id="wrong" class="wrong"></p>
+    <div id="over" class="over" hidden>
+      <p id="over-text"></p>
+      <p id="over-def" class="definition"></p>
+      <button id="btn-again" class="wide">New word</button>
+    </div>
+    <div id="keys" class="keys" role="group" aria-label="Letters"></div>
+  </section>
+
+  <!-- Flash cards -->
+  <section id="view-cards" class="view" hidden>
+    <div id="card-scene" class="scene">
+      <img id="card-backdrop" class="layer backdrop" alt="">
+      <img id="card-frame" class="layer frame" alt="">
+      <div id="card-inner" class="card-inner">
+        <p id="card-progress" class="clue"></p>
+        <p id="card-front" class="word"></p>
+        <p id="card-back" class="status"></p>
+      </div>
+      <img id="card-left" class="layer decor decor-left" alt="">
+      <img id="card-right" class="layer decor decor-right" alt="">
+    </div>
+    <div class="row">
+      <button id="card-prev">Previous</button>
+      <button id="card-speak" aria-label="Read aloud">🔊</button>
+      <button id="card-next">Next</button>
+    </div>
+    <div class="row">
+      <button id="card-flip">Show meaning</button>
+      <button id="card-direction">Word first</button>
+    </div>
+  </section>
+
+  <!-- Settings -->
+  <section id="view-settings" class="view" hidden>
+    <h2>Word lists</h2>
+    <div id="list-picker" class="picker"></div>
+
+    <h2>Your lists</h2>
+    <div id="custom-lists" class="picker"></div>
+    <p class="help">Import a <code>.csv</code> with a header row of
+      <code>word,definition,category</code> (any order, any subset), or a plain
+      <code>.txt</code> with one word per line.</p>
+    <div class="row">
+      <label class="filebtn">Import a list<input id="import" type="file" accept=".csv,.txt,text/csv,text/plain" hidden></label>
+      <button id="export">Export selected</button>
+    </div>
+
+    <h2>Game</h2>
+    <label class="field">Guesses
+      <select id="opt-guesses">
+        <option value="6">6 - classic</option>
+        <option value="10">10</option>
+        <option value="12">12</option>
+        <option value="14">14</option>
+        <option value="16" selected>16</option>
+      </select>
+    </label>
+    <label class="field">Theme <select id="opt-theme"></select></label>
+    <label class="check"><input id="opt-clue" type="checkbox" checked> Show a clue while playing</label>
+    <label class="check"><input id="opt-tts" type="checkbox" checked> Read words aloud</label>
+    <label class="check"><input id="opt-music" type="checkbox"> Background music</label>
+    <label class="field">Music volume <input id="opt-volume" type="range" min="0" max="100" value="35"></label>
+    <label class="check"><input id="opt-shuffle" type="checkbox" checked> Shuffle flash cards</label>
+
+    <h2>About</h2>
+    <p class="help" id="about"></p>
+    <p class="help">Word Study is free software under the GPL-3.0-or-later.
+      <a href="https://github.com/hakarune/Hangman-Word-Study">Source and releases</a>.</p>
+  </section>
+</main>
+
+<div id="toast" class="toast" hidden></div>
+<script type="module" src="app.js"></script>
+</body>
+</html>
