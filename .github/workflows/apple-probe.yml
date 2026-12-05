@@ -1,0 +1,22 @@
+# Does this repository get a free Mac with a working Apple toolchain?
+#
+# The answer decides whether an iOS build needs a Mac on a desk or can be done
+# entirely in CI. Run by hand; it builds nothing.
+name: Apple toolchain probe
+
+on:
+  workflow_dispatch:
+
+jobs:
+  probe:
+    runs-on: macos-latest
+    steps:
+      - name: What is on this runner
+        run: |
+          echo "macOS:    $(sw_vers -productVersion)"
+          echo "arch:     $(uname -m)"
+          echo "swift:    $(swift --version 2>&1 | head -1)"
+          echo "xcode:    $(xcodebuild -version | tr '\n' ' ')"
+          echo
+          echo "Installed SDKs:"
+          xcodebuild -showsdks | sed 's/^/  /'
