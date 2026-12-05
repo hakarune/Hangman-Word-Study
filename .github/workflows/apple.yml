@@ -1,0 +1,47 @@
+name: Apple
+
+on:
+  push:
+    branches: [main]
+    paths: ['apple/**', 'shared/**', '.github/workflows/apple.yml']
+  pull_request:
+    paths: ['apple/**']
+  workflow_dispatch:
+
+jobs:
+  build:
+    name: Build and test (${{ matrix.platform }})
+    runs-on: macos-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - platform: iOS
+            scheme: WordStudyKit_iOS
+            destination: 'platform=iOS Simulator,name=iPhone 17,OS=latest'
+          - platform: tvOS
+            scheme: WordStudyKit_tvOS
+            destination: 'platform=tvOS Simulator,name=Apple TV,OS=latest'
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Install XcodeGen
+        run: brew install xcodegen
+
+      # The .xcodeproj is generated from project.yml and never committed: a
+      # pbxproj cannot be reviewed, conflicts constantly, and cannot be
+      # maintained from a machine without Xcode.
+      - name: Generate the project
+        working-directory: apple
+        run: xcodegen generate
+
+      - name: Build and test
+        working-directory: apple
+        run: |
+          set -o pipefail
+          xcodebuild test \
+            -project WordStudy.xcodeproj \
+            -scheme "${{ matrix.scheme }}" \
+            -destination "${{ matrix.destination }}" \
+            CODE_SIGNING_ALLOWED=NO \
+            | tail -40

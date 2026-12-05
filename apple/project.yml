@@ -1,0 +1,64 @@
+# XcodeGen spec. The .xcodeproj is generated, never committed: a pbxproj is
+# unreadable in review, conflicts on every merge, and cannot be maintained from
+# a machine with no Xcode on it. This file can.
+name: WordStudy
+options:
+  bundleIdPrefix: io.github.hakarune
+  deploymentTarget:
+    iOS: "16.0"
+    tvOS: "16.0"
+  createIntermediateGroups: true
+
+settings:
+  base:
+    MARKETING_VERSION: "1.0.0"
+    CURRENT_PROJECT_VERSION: "1"
+    SWIFT_VERSION: "5.9"
+    # No team is set here. Signing is supplied by CI or by Xcode on a real
+    # machine, so the project builds for a simulator with no account at all.
+    CODE_SIGNING_ALLOWED: "NO"
+
+targets:
+  WordStudyKit_iOS:
+    type: framework
+    platform: iOS
+    sources: [Sources/WordStudyKit]
+    settings:
+      base:
+        PRODUCT_NAME: WordStudyKit
+        PRODUCT_BUNDLE_IDENTIFIER: io.github.hakarune.wordstudy.kit
+
+  WordStudyKit_tvOS:
+    type: framework
+    platform: tvOS
+    sources: [Sources/WordStudyKit]
+    settings:
+      base:
+        PRODUCT_NAME: WordStudyKit
+        PRODUCT_BUNDLE_IDENTIFIER: io.github.hakarune.wordstudy.kit
+
+  WordStudyKitTests_iOS:
+    type: bundle.unit-test
+    platform: iOS
+    sources: [Tests/WordStudyKitTests]
+    dependencies:
+      - target: WordStudyKit_iOS
+
+  WordStudyKitTests_tvOS:
+    type: bundle.unit-test
+    platform: tvOS
+    sources: [Tests/WordStudyKitTests]
+    dependencies:
+      - target: WordStudyKit_tvOS
+
+schemes:
+  WordStudyKit_iOS:
+    build:
+      targets: { WordStudyKit_iOS: all }
+    test:
+      targets: [WordStudyKitTests_iOS]
+  WordStudyKit_tvOS:
+    build:
+      targets: { WordStudyKit_tvOS: all }
+    test:
+      targets: [WordStudyKitTests_tvOS]
