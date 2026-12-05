@@ -17,16 +17,21 @@ jobs:
       matrix:
         include:
           - platform: iOS
-            scheme: WordStudyKit_iOS
+            scheme: WordStudy_iOS
             destination: 'platform=iOS Simulator,name=iPhone 17,OS=latest'
           - platform: tvOS
-            scheme: WordStudyKit_tvOS
+            scheme: WordStudy_tvOS
             destination: 'platform=tvOS Simulator,name=Apple TV,OS=latest'
     steps:
       - uses: actions/checkout@v7
 
       - name: Install XcodeGen
         run: brew install xcodegen
+
+      # Word lists, palettes and artwork come from shared/ and the Android
+      # resources, so the app bundle has no second copy of any of it.
+      - name: Stage the bundle resources
+        run: python3 shared/tools/generate_apple_resources.py
 
       # The .xcodeproj is generated from project.yml and never committed: a
       # pbxproj cannot be reviewed, conflicts constantly, and cannot be

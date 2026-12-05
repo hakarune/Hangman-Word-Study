@@ -51,6 +51,57 @@ targets:
     dependencies:
       - target: WordStudyKit_tvOS
 
+  WordStudy_iOS:
+    type: application
+    platform: iOS
+    sources:
+      - path: Sources/WordStudy
+      - path: Resources
+        buildPhase: resources
+        optional: true
+    dependencies:
+      - target: WordStudyKit_iOS
+        embed: true
+    info:
+      path: Generated/Info-iOS.plist
+      properties:
+        CFBundleDisplayName: Word Study
+        UILaunchScreen: {}
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+        UISupportedInterfaceOrientations~ipad:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationPortraitUpsideDown
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+    settings:
+      base:
+        PRODUCT_NAME: Word Study
+        PRODUCT_BUNDLE_IDENTIFIER: io.github.hakarune.wordstudy
+        TARGETED_DEVICE_FAMILY: "1,2"
+
+  WordStudy_tvOS:
+    type: application
+    platform: tvOS
+    sources:
+      - path: Sources/WordStudy
+      - path: Resources
+        buildPhase: resources
+        optional: true
+    dependencies:
+      - target: WordStudyKit_tvOS
+        embed: true
+    info:
+      path: Generated/Info-tvOS.plist
+      properties:
+        CFBundleDisplayName: Word Study
+    settings:
+      base:
+        PRODUCT_NAME: Word Study
+        PRODUCT_BUNDLE_IDENTIFIER: io.github.hakarune.wordstudy
+
 schemes:
   WordStudyKit_iOS:
     build:
@@ -60,5 +111,15 @@ schemes:
   WordStudyKit_tvOS:
     build:
       targets: { WordStudyKit_tvOS: all }
+    test:
+      targets: [WordStudyKitTests_tvOS]
+  WordStudy_iOS:
+    build:
+      targets: { WordStudy_iOS: all }
+    test:
+      targets: [WordStudyKitTests_iOS]
+  WordStudy_tvOS:
+    build:
+      targets: { WordStudy_tvOS: all }
     test:
       targets: [WordStudyKitTests_tvOS]

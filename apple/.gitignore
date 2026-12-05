@@ -1,4 +1,5 @@
 WordStudy.xcodeproj/
+Generated/
 Resources/
 *.xcuserstate
 DerivedData/
