@@ -34,12 +34,7 @@ final class Store: ObservableObject {
     }
 
     var theme: Theme {
-        library.themes.first { $0.id == themeID } ?? library.themes.first
-            ?? Theme(id: "light", label: "Light", bg: "#FFFBF5", ink: "#1A1A1A",
-                     bar: "#90CAF9", barIcon: "#1A1A1A", keyFill: "#FFFFFF",
-                     keyFillUsed: "#E4E0D8", keyStroke: "#4A5B6A", keyText: "#1A1A1A",
-                     keyTextUsed: "#9A958B", accent: "#4A5B6A", frame: nil,
-                     decorLeft: nil, decorRight: nil, backdrop: nil, frameInsets: nil)
+        library.themes.first { $0.id == themeID } ?? library.themes.first ?? .fallback
     }
 
     func cycleTheme() {
