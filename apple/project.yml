@@ -20,7 +20,10 @@ settings:
 
 targets:
   WordStudyKit_iOS:
-    type: framework
+    # A static library, not a framework: a framework has to carry an Info.plist
+    # and be embedded and signed, which buys nothing for code that only ever
+    # ships inside these two apps.
+    type: library.static
     platform: iOS
     sources: [Sources/WordStudyKit]
     settings:
@@ -29,7 +32,7 @@ targets:
         PRODUCT_BUNDLE_IDENTIFIER: io.github.hakarune.wordstudy.kit
 
   WordStudyKit_tvOS:
-    type: framework
+    type: library.static
     platform: tvOS
     sources: [Sources/WordStudyKit]
     settings:
@@ -61,7 +64,6 @@ targets:
         optional: true
     dependencies:
       - target: WordStudyKit_iOS
-        embed: true
     info:
       path: Generated/Info-iOS.plist
       properties:
@@ -92,7 +94,6 @@ targets:
         optional: true
     dependencies:
       - target: WordStudyKit_tvOS
-        embed: true
     info:
       path: Generated/Info-tvOS.plist
       properties:
